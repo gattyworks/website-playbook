@@ -22,7 +22,7 @@ People paste links into ChatGPT and Claude and ask what they are. You can't judg
 
 1. Before the test, write five lines: what it is, who it is for, the price, how to get it, and what is not proven.
 2. Send the `cold-reader` agent, which comes with this playbook, to the live address. If agents are not available, use a new session with nothing but the link.
-3. Compare its answer with your five lines. Fix the page wherever they differ. Never answer by adding hidden text that people can't see the meaning of.
+3. Compare its answer with your five lines. Fix the page wherever they differ. Don't tell machines one thing and people another.
 4. Run it again after the release.
 
 What it found on our own site:
