@@ -49,6 +49,10 @@ Each one happened to us, or came close enough that the code now guards against i
 | Pill text was too faint to read | The page's link and small text colors won over the pill's own | Give a button its own text color, and measure it on every page that shows it |
 | Wordmark files would not open | A web font address inside the SVG held a bare `&` | Use outlines, and open every kit file before release |
 | "Reduced motion passes" was only read in the code | The browser tool could not switch it on | `audit.mjs` switches it on for real |
+| Labels never showed when pointing at an icon | A part with `opacity: 0` lay on top. It was invisible, but it still caught the mouse and the keyboard | Hide it with `visibility: hidden` too. Ask `document.elementsFromPoint` what is on top |
+| A clip never started on some phones | The phone said it could play the first file, and then couldn't | Name the codec in `type`, and switch to the other file on an error or a long wait |
+| A style changed something far away | Two parts shared a short class name, such as `next`, `done` or `tick` | Give each part its own prefix |
+| Going back to the top took eight swipes | A long scroll scene had to be passed again | Shorten it once it is out of sight, without moving what people are reading |
 
 ## Working with the owner
 - They said "more transparent" and we changed the blur. Transparent means less tint. Change one thing, show it, and ask.
