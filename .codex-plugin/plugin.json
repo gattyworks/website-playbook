@@ -5,7 +5,7 @@
   "author": { "name": "GattyWorks", "url": "https://gattyworks.com" },
   "homepage": "https://github.com/gattyworks/website-playbook",
   "repository": "https://github.com/gattyworks/website-playbook",
-  "license": "MIT",
+  "license": "LicenseRef-MIT-Commons-Clause",
   "keywords": ["website", "design", "blog", "review", "launch"],
   "skills": "./skills/",
   "interface": {

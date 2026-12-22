@@ -1,0 +1,57 @@
+/* Loading. Which one to use is in references/components.md. Colors come from tokens.css.
+   Only opacity and transform move, so the page stays smooth while it is busy. */
+.bones { position: relative; width: 100%; }
+.bones i { position: absolute; background: color-mix(in srgb, var(--heading) 11%, var(--canvas)); }
+.wait-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.refreshing { opacity: .6; }
+
+:where(.icon) { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The spinner takes the color of the words beside it. Add .accent when it stands alone. */
+.spinner { display: inline-block; flex: none; width: 1.25em; height: 1.25em; border: .14em solid color-mix(in srgb, currentColor 24%, transparent); border-top-color: currentColor; border-radius: 50%; vertical-align: -.25em; }
+.spinner.accent { color: var(--accent); width: 32px; height: 32px; border-width: 3px; }
+
+/* A button keeps its size while it works. */
+.button[aria-busy="true"], .button.done { position: relative; cursor: default; }
+.button > .busy-mark { position: absolute; inset: 0; display: grid; place-items: center; }
+.button > .busy-label { display: inline-flex; align-items: center; gap: 8px; }
+.button:is(.spinning, .done) > .busy-label { opacity: 0; }
+
+.progress { display: grid; gap: 8px; font-size: .9375rem; }
+.progress-track { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--heading) 11%, var(--canvas)); }
+.progress-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: translateX(calc(-100% + var(--done, 0) * 100%)); }
+
+/* A picture. Set --tint to its main color, or put a tiny copy in --tiny. The space is held by width and height. */
+.picture { display: block; overflow: hidden; background: var(--tiny, none) center / cover var(--tint, var(--surface)); }
+.picture img { display: block; width: 100%; height: auto; }
+.picture.waiting img { opacity: 0; }
+
+/* The brand loader. The logo fills from below. Set --logo to a one-color SVG. */
+.logo-loader { position: relative; width: 72px; aspect-ratio: 1; overflow: hidden; background: color-mix(in srgb, var(--accent) 20%, var(--canvas)); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.logo-loader::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateY(45%); }
+/* The pattern loader. Nine tiles take turns, from one corner to the other. */
+.tile-loader { display: grid; grid-template-columns: repeat(3, 14px); gap: 5px; color: var(--accent); }
+.tile-loader i { aspect-ratio: 1; border-radius: 4px; background: currentColor; opacity: .25; }
+.tile-loader i:nth-child(3n + 2) { border-radius: 50%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bones i { animation: bone 1.6s ease-in-out var(--late, 0s) infinite; }
+  @keyframes bone { 50% { opacity: .45; } }
+  .spinner { animation: spin 760ms linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .progress-track i { transition: transform 300ms ease-out; }
+  .logo-loader::after { animation: fill 1.5s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  @keyframes fill { from { transform: translateY(100%); } to { transform: none; } }
+  .tile-loader i { animation: tile 1.2s ease-in-out infinite; }
+  .tile-loader i:nth-child(2), .tile-loader i:nth-child(4) { animation-delay: 90ms; }
+  .tile-loader i:nth-child(3), .tile-loader i:nth-child(5), .tile-loader i:nth-child(7) { animation-delay: 180ms; }
+  .tile-loader i:nth-child(6), .tile-loader i:nth-child(8) { animation-delay: 270ms; }
+  .tile-loader i:nth-child(9) { animation-delay: 360ms; }
+  @keyframes tile { 0%, 60%, 100% { opacity: .25; } 25% { opacity: 1; } }
+}
+/* With reduced motion nothing turns or travels. A slow fade still says it is working. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .tile-loader, .logo-loader { animation: breathe 2s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .45; } }
+}
+.picture img, .refreshing { transition: opacity 200ms ease-out; }
+@media (forced-colors: active) { .bones i, .tile-loader i { background: GrayText; } .progress-track { border: 1px solid; } .progress-track i { background: Highlight; } }

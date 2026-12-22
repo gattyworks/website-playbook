@@ -77,6 +77,7 @@ Say any of these in a website project:
 | "Apply the playbook, step 4 only." | Only the blog |
 | "What looks off on this page?" | Design feedback, while you are still designing |
 | "Review this page with the 16 principles." | A tested review, before release |
+| "This page needs a loader." | The right one for the job: a placeholder, a spinner, a bar or nothing |
 | "Make App Store screenshots for my app." | Only the pictures |
 
 Your agent keeps a record in `docs/playbook.md` in your project, so the next session carries on where this one stopped.
@@ -174,4 +175,4 @@ Found a mistake that could happen on any site? That is the best thing to send. S
 - [Nudge](skills/nudge) is the original skill from [shiftnudge.com/skill](https://shiftnudge.com/skill), © 2026 Studio MDS, LLC, shared unchanged. It has its own terms and can't be sold. Our sixteen principles review uses the same names with our own tests.
 - Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
 
-[MIT](LICENSE), except the two folders in [NOTICE](NOTICE.md). © 2026 [GattyWorks](https://gattyworks.com)
+Free for everyone to use, change and share, and not for sale. The websites you make with it are yours to sell. [MIT with the Commons Clause](LICENSE), except the two folders in [NOTICE](NOTICE.md). © 2026 [GattyWorks](https://gattyworks.com)

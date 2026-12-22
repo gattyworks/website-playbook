@@ -2,6 +2,8 @@
 
 **Goal:** the thing the owner approved is exactly what is live, and there is a way back.
 
+Run `speed.mjs` on the build before you ask for the yes. Limits are in [speed.md](speed.md).
+
 ## Before
 1. Show the owner a local preview or screenshots on phone and desktop. **Wait for a clear yes.** An earlier yes covers only what they saw.
 2. Fetch, bring in the latest main and test again. Someone else may have released.

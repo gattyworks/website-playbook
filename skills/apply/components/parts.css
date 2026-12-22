@@ -1,0 +1,64 @@
+/* Small parts with one shared feel. The rules behind them are in references/components.md.
+   Colors come from tokens.css. Springs are plain CSS, so nothing needs a library. */
+:root {
+  /* Settles without a bounce. For panels, highlights and size changes. */
+  --settle: cubic-bezier(.22, .9, .24, 1);
+  /* One small bounce. Only for a moment worth noticing, such as a finished step. */
+  --land: cubic-bezier(.3, 1.4, .42, 1);
+}
+/* So a part looks right without the starter's site.css. The site's own styles still win. */
+:where(.icon) { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:where(.choice, .answer, .copy, .toasts) :where(*) { box-sizing: border-box; }
+/* Every control gives a little when pressed. */
+.press { transition: transform 120ms ease-out, background-color 140ms; }
+.press:active { transform: scale(.97); }
+
+/* One choice from a few. A single highlight glides between them. parts.js places it. */
+.choice { position: relative; display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; min-width: 0; margin: 0; padding: 4px; border: 0; border-radius: 18px; background: var(--surface); }
+.choice label { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 14px; color: var(--text); font-weight: 600; cursor: pointer; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice label:has(:checked) { color: var(--heading); }
+.choice label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice-mark { position: absolute; top: 0; left: 0; width: 1px; border-radius: 14px; background: var(--canvas); box-shadow: 0 1px 3px #0002; transform-origin: 0 50%; }
+/* Before the script runs, the chosen one simply has the background. */
+.choice:not(.ready) label:has(:checked) { background: var(--canvas); }
+
+/* A question, and its answer as a second card tucked in below. */
+.answer summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border-radius: 20px; background: var(--surface); color: var(--heading); font-weight: 650; cursor: pointer; list-style: none; }
+.answer summary::-webkit-details-marker { display: none; }
+.answer summary .icon { margin-left: auto; }
+.answer[open] summary .icon { transform: rotate(180deg); }
+.answer > div { position: relative; margin: 8px 0 10px 40px; padding: 16px 20px; border-radius: 8px 20px 20px; background: var(--surface); }
+.answer > div::before { content: ""; position: absolute; left: -20px; top: -8px; width: 12px; height: 32px; border: solid color-mix(in srgb, var(--heading) 24%, transparent); border-width: 0 0 2px 2px; border-bottom-left-radius: 12px; }
+.answer::details-content { display: flow-root; }
+
+/* Copy. Both words hold the space, so the button never changes width. */
+.copy { display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 8px; }
+.copy > span { display: grid; } .copy > span > * { grid-area: 1 / 1; }
+.copy .after, .copy.copied .before { opacity: 0; transform: scale(.8); }
+.copy.copied .after { opacity: 1; transform: none; }
+
+/* A short message at the bottom. It waits while you point at it or focus it. */
+.toasts { position: fixed; inset: auto 0 max(16px, env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto; padding: 0 16px; width: 100%; max-width: 460px; border: 0; background: none; display: grid; gap: 8px; pointer-events: none; overflow: visible; }
+.toast { position: static; transform: none; width: auto; max-width: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 6px 8px 6px 20px; border-radius: 18px; background: var(--heading); color: var(--canvas); box-shadow: 0 12px 32px #0003; pointer-events: auto; }
+.toast button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: inherit; font-weight: 650; cursor: pointer; }
+
+/* A number that changes. Its width stays put. */
+.count-up { display: inline-block; font-variant-numeric: tabular-nums; }
+
+/* Lines of a heading or list that arrive once, one after another. Set --i on each. */
+@media (prefers-reduced-motion: no-preference) {
+  .choice-mark { transition: transform 240ms var(--settle), width 240ms var(--settle), height 240ms var(--settle); }
+  .choice:not(.moved) .choice-mark { transition: none; }
+  .answer summary .icon { transition: transform 220ms var(--settle); }
+  .answer { interpolate-size: allow-keywords; }
+  .answer::details-content { height: 0; opacity: 0; overflow: clip; transition: height 280ms var(--settle), opacity 180ms, content-visibility 280ms allow-discrete; }
+  .answer[open]::details-content { height: auto; opacity: 1; }
+  .copy :is(.before, .after) { transition: opacity 140ms, transform 180ms var(--settle); }
+  .toast { transition: opacity 240ms, transform 280ms var(--settle); }
+  @starting-style { .toast { opacity: 0; transform: translateY(16px) scale(.97); } }
+  .toast.leaving { opacity: 0; transform: translateY(8px); transition-duration: 120ms; }
+  .arrive { animation: arrive 480ms var(--settle) calc(var(--i, 0) * 70ms) backwards; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(16px); } }
+}
+@media (forced-colors: active) { .choice label:has(:checked) { outline: 2px solid; } .toast { border: 1px solid; } }

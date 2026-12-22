@@ -18,6 +18,8 @@
 | Size menu | Each picture offers named sizes with pixels, plus a custom width. Flips up when there is no room. Arrow keys work. A tap outside only closes it |
 | Message | One short toast at a time. Errors stay on the page beside the control and say what to do next |
 
+For small parts and loaders, use [components.md](components.md). Then go through the checks in [design-guides.md](design-guides.md).
+
 Starter: `src/layout.html`, `site.css`, `ui.js`, `size-menu.js`. Set choices, links and contacts in `site.json`.
 
 ## Large downloads

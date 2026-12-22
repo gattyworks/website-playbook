@@ -13,6 +13,8 @@
 
 These values beat a general skill that says something else. A shorter site rule beats these.
 
+Small parts have ready motion in [components.md](components.md).
+
 ## Times that worked
 | Movement | Time |
 | --- | --- |
@@ -41,6 +43,8 @@ Watch at normal speed, then slowed down. Press twice quickly. Press Escape mid-w
 `blog.mjs` (step 4) confirms that the glide happened and that reduced motion stops it. It cannot say whether the glide looks right. The audit looks for movement only as a page loads, so also open the menu, a dialog and any moving part with reduced motion on.
 
 Count every movement on the pages you are checking, including scroll effects and the shared header.
+
+Then run `speed.mjs` and read [speed.md](speed.md). A page full of motion must still be light.
 
 ## Done when
 You can say why each movement exists, closing a dialog halfway turns around, quick presses end in the right state, and nothing travels with reduced motion on load or after a press.
