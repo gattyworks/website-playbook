@@ -1,0 +1,53 @@
+<!-- { "title": "Design · Sample", "description": "The design guide. Try the colors, type, shapes and motion, then download the brand kit." } -->
+<main id="content" class="page guide">
+  <div class="wrap">
+    <div class="guide-title">
+      <h1>Design</h1>
+      <a class="button" download href="/assets/brand-kit.zip">Brand kit {{download}}</a>
+    </div>
+    <div class="guide-show"><img src="/assets/mark.svg" width="120" height="120" alt="The {{name}} mark" /></div>
+    <div class="guide-bar">
+      <button type="button" class="button quiet" aria-haspopup="dialog" aria-controls="sections">Sections · <span id="guide-now">Identity</span></button>
+    </div>
+    <div class="guide-book">
+      <aside>
+        <div id="guide-directory">
+          <label for="find-section">On this page</label>
+          <input class="field" id="find-section" type="search" placeholder="Find a section" autocomplete="off" />
+          <nav aria-label="Design sections">
+            <a href="#identity">Identity</a><a href="#color">Color</a><a href="#type">Type</a><a href="#spacing">Shape and spacing</a><a href="#shapes">Shapes</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#tokens">Tokens</a><a href="#downloads">Downloads</a><a href="#changes">Changes</a>
+          </nav>
+          <p id="no-section" role="status" hidden>No match. Try “color”.</p>
+        </div>
+      </aside>
+      <div class="guide-chapters">
+        <section id="identity"><h2>One mark</h2><p>Say what the mark is made from, the smallest size it works at and how much space it needs.</p>
+          <div class="guide-row"><button class="button quiet" type="button" data-save='{"name":"mark","title":"Mark","url":"/assets/mark.svg","width":512,"height":512,"vector":true,"max":4096,"sizes":[["Large",2048],["Medium",1024],["App icon",512],["Favicon",64]]}'>PNG {{down}}</button><a class="button quiet" download href="/assets/mark.svg">SVG {{download}}</a></div></section>
+        <section id="color"><h2>Color</h2><p>Pick a color to see its job and copy its values.</p>
+          <div class="guide-swatches">{{swatches}}</div>
+          <div class="guide-panel"><b id="tone-name"></b><p id="tone-use"></p><div id="tone-values" class="guide-row"></div></div>
+          <h3>Contrast checker</h3>
+          <div class="guide-pair"><label>Text<input type="color" id="contrast-text" value="#ffffff" /></label><label>Background<input type="color" id="contrast-back" value="#16181d" /></label></div>
+          <div id="contrast-sample" class="guide-panel">Let’s talk</div><p id="contrast-ratio" role="status"></p></section>
+        <section id="type"><h2>Type</h2><p>Name each family, its job and its license.</p>
+          <input class="guide-specimen" id="type-try" aria-label="Try the display type" value="Type here" autocomplete="off" spellcheck="false" maxlength="60" />
+          <label>Size <input type="range" id="type-size" min="24" max="140" value="72" /></label></section>
+        <section id="spacing"><h2>Shape and spacing</h2><p>When one rounded shape sits inside another, take the gap off the outer radius.</p><div class="guide-scale">{{spaces}}</div></section>
+        <section id="shapes"><h2>Shapes</h2><p>Pick one to copy its SVG.</p><div class="guide-shapes">{{shapeGrid}}</div></section>
+        <section id="motion"><h2>Motion</h2><p>Things that show where they came from may move. Words only fade.</p>
+          <div class="guide-track"><i id="motion-puck"></i></div>
+          <div class="guide-row"><select class="field" id="motion-pick" aria-label="Movement"><option value="380">Picture glides · 380ms</option><option value="320">Dialog opens · 320ms</option><option value="200">Dialog closes · 200ms</option></select><button class="button quiet" id="motion-play" type="button">Play</button></div>
+          <p id="motion-status" role="status"></p></section>
+        <section id="components"><h2>Components</h2><p>These are the real controls, not copies.</p>
+          <div class="guide-row"><button class="button" type="button">Main action</button><button class="button quiet" type="button">Quiet action</button><button class="button" type="button" disabled>Not now</button><button class="button quiet" type="button" aria-haspopup="dialog" aria-controls="contact">Open a dialog</button></div></section>
+        <section id="voice"><h2>Voice</h2><p>Give three sentences you would say and three you would not.</p></section>
+        <section id="tokens"><h2>Tokens</h2><input class="field" id="find-token" type="search" aria-label="Find a token" placeholder="Find a token" autocomplete="off" />
+          <div class="guide-tokens" tabindex="0" role="group" aria-label="Token list">{{tokenRows}}</div><p id="no-token" role="status" hidden>No token matches.</p></section>
+        <section id="downloads"><h2>Downloads</h2><p>The kit holds the mark, the tokens and this guide in words.</p><a class="button quiet" download href="/assets/tokens.json">tokens.json {{download}}</a></section>
+        <section id="changes"><h2>Changes</h2><p>Date each change. List what still needs a person with a real device.</p></section>
+      </div>
+    </div>
+    <output class="toast" id="notice" aria-live="polite"></output>
+  </div>
+</main>
+<dialog id="sections" class="sheet-dialog" aria-labelledby="sections-title"><div class="sheet"><div class="sheet-top"><h2 id="sections-title">Sections</h2>{{closeButton}}</div></div></dialog>

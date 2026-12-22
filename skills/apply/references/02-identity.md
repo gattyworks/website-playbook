@@ -1,0 +1,43 @@
+# 2. Identity and design guide
+
+**Goal:** a look that belongs to this business, written once in tokens and shown on a public /design page.
+
+Read [two-brands.md](two-brands.md) first.
+
+## Find the look
+1. Start from the thing itself: the product, tool, place, material or action. Fidgets came from one glass switch. The Ads Manager came from a mark made of four bars.
+2. Choose one of each and give the reason: canvas, one leading color with one job, display type, reading type, a set of 6 or more shapes, one kind of light or depth.
+3. Hide the name and logo. Could this be a competitor's site? If yes, go again.
+4. Show the owner two or three real directions on one screen each, not a mood board. Let them choose.
+
+## Tokens
+- `src/tokens.json` is the only place a value is set. Three levels: plain values, roles such as `action` and `heading`, then parts. The build writes the CSS.
+- Give each color a sentence with its job and what never goes on it. Measure contrast on the real background: 4.5 to 1 for text, 3 to 1 for large text and control edges.
+- Keep brand colors apart from meaning colors such as error and success. Add a second cue to every status.
+- Host fonts yourself, keep the license file beside them and use `font-display: swap`.
+- When rounded things nest, inner radius is outer radius minus the gap.
+
+## The /design page
+Order that works: title with **Brand kit** and **Copy prompt** beside it, a big mark, then sections.
+
+Identity, color, type, shape and spacing, icons or shapes, motion, layout, components, voice, tokens, downloads, checks and changes, design prompt.
+
+- A section list with search stays beside the content. At 920px and below it becomes a sticky bar that opens a bottom sheet.
+- Everything is usable: pick a color to copy its values, check two colors, type in the specimen, replay a movement, copy a shape.
+- Show the site's **real** controls, never pictures or copies of them.
+- Keep long rules behind a disclosure so the page stays short.
+- The kit is a ZIP made by the build: marks, fonts with licenses, tokens and `DESIGN.md`.
+- "Checks and changes" lists what still needs a person. That honesty is part of the design.
+
+Starter: `src/pages/design.html`, `public/assets/design.js`, `src/shapes.mjs`, `DESIGN.md`.
+
+## The design prompt
+Some sites share a prompt that asks an AI agent to build a guide like theirs. On ours, **Copy prompt** opens a small form that asks for an email address and we send it (step 8). If you do the same, keep the prompt text out of the public page and its scripts. Skip this unless the owner wants those requests.
+
+## Done when
+- One token file feeds both the site and the guide.
+- /design works at 390px, by keyboard, and its downloads open and match their previews.
+- `DESIGN.md` says what to do and gives numbers, and a new session could follow it.
+- The hidden-name test passes, in the owner's opinion.
+
+**Skills:** `frontend-design`, `better-colors`, `better-typography`, `anti-ai-slop-ui`, `design-systems:design-token`.

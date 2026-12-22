@@ -1,0 +1,8 @@
+{
+  "name": "website-playbook",
+  "description": "The GattyWorks website playbook",
+  "owner": { "name": "GattyWorks" },
+  "plugins": [
+    { "name": "website-playbook", "source": "./", "description": "Build and check a website step by step." }
+  ]
+}

@@ -1,0 +1,34 @@
+# 3. Core pages and components
+
+**Goal:** the main action is obvious, and every shared part works everywhere.
+
+## First screen
+- The main action is visible without scrolling and does not move while things load.
+- One idea, one line that only this business could write, one action. No row of three generic cards.
+- At 320px wide and in short landscape the action is still reachable.
+
+## Shared parts
+| Part | What good looks like |
+| --- | --- |
+| Header | Mark on the left, one menu button on the right. Clear at the top, frosted after a few pixels of scroll |
+| Menu | Opens as a panel. Two bars turn into a cross **under the same finger**. Main links are large, policy links are one quiet line. The current page is marked |
+| Footer | As tall as its content. A line with some character, page links, one contact button, policies, a small credit |
+| Contact | Asks what brings the person here, two or three choices, then WhatsApp or email. Each choice writes a matching message. Say "You choose when to send it" |
+| Dialog | Native `<dialog>`. Closes with X, Escape and a tap outside. Focus goes in and comes back. The page behind does not scroll |
+| Size menu | Each picture offers named sizes with pixels, plus a custom width. Flips up when there is no room. Arrow keys work. A tap outside only closes it |
+| Message | One short toast at a time. Errors stay on the page beside the control and say what to do next |
+
+Starter: `src/layout.html`, `site.css`, `ui.js`, `size-menu.js`. Set choices, links and contacts in `site.json`.
+
+## Large downloads
+Resizing up makes a blurry picture. Save a double-size file beside each picture and use that for the large choices. Give an SVG its final width before drawing it to PNG. Keep the longest side to 4096px.
+
+## Widths
+Check 320, 390, 768, 1024, 1440 and 2560px, plus 844 by 390. No sideways scroll. Touch targets are 44px. Enlarge text to 200%. Try a very long name.
+
+Give every component its own class prefix. See [mistakes.md](mistakes.md) for why.
+
+## Done when
+The audit shows nothing high for step 3, you have pressed every control yourself with a mouse and a keyboard, and long words, no results, slow loading and failed loading all look intended.
+
+**Skills:** `better-layout`, `better-ui`, `better-writing`, `better-accessibility`.

@@ -1,0 +1,44 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  starter:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: skills/apply/starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: skills/apply/starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node build.mjs
+      - name: Start the starter site
+        run: |
+          node serve.mjs 4173 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -sSf -o /dev/null http://localhost:4173/
+      - run: node ../scripts/audit.mjs http://localhost:4173 --project . --strict
+      - run: node ../scripts/blog.mjs http://localhost:4173/blog
+      - run: node ../scripts/shots.mjs shots.config.mjs --site http://localhost:4173
+      - run: node ../scripts/live.mjs http://localhost:4173 http://localhost:4173

@@ -1,0 +1,68 @@
+# 10. Reviews
+
+**Goal:** find what is wrong before a visitor does, with evidence for each claim.
+
+## How much
+| Change | Do |
+| --- | --- |
+| Words or one color | The affected page at 390 and 1440px, and the tests |
+| A component or page | Audit script, plus the 16 principles on the affected task |
+| Checking a part that already exists | The step's own check, plus the 16 principles on that part's main task. Report, and change nothing unless asked |
+| New site or redesign | All of the above, plus the skills below, the 15 criteria and the five viewpoints |
+
+Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).
+
+## The 16 principles
+Names from the public [Shift Nudge list](https://shiftnudge.com/skill). The tests are ours. If the project has an `interface-principles` skill, use that.
+
+1. **Typography.** The right font loaded, line breaks read well, and text at 200% does not clip. The audit doubles the text size at 390px. Sizes set in `px` ignore a reader's browser setting, so use `rem`.
+2. **Grids.** Edges line up. No sideways scroll at any width.
+3. **Color.** Measured contrast in each state. Never color alone.
+4. **Communication.** Each label makes sense by itself. Errors say how to recover.
+5. **Proportion.** The task gets more room than the decoration.
+6. **Clarity.** The main action and current state are clear without hovering.
+7. **Precision.** Icons, baselines, borders and focus rings line up.
+8. **Order.** Reading order, visual order and Tab order agree.
+9. **Affordance.** Buttons look pressable, with hover, focus, pressed and disabled states. 44px for touch.
+10. **Motion.** It has a reason, can be interrupted and respects reduced motion.
+11. **Efficiency.** Few steps for the common task, and nothing sends twice.
+12. **Restraint.** One main call to action. Remove what repeats.
+13. **Visuals.** Sharp, relevant, right shape, with alt text. Survives a missing file.
+14. **Universal.** Long names, touch without hover, landscape, slow network.
+15. **Accessibility.** Names, roles, states, Escape and visible focus.
+16. **Responsibility.** Honest status, privacy, and nothing that cannot be undone without a warning.
+
+## The 15 criteria
+Score each from 0 to 10 with evidence.
+
+Visitor purpose. Hierarchy. Reading comfort. Contrast. Navigation. Controls and states. Keyboard. Screen reader. Responsive layout. Touch targets. Motion. Imagery and originality. Color and brand fit. Speed and failure. Trust and accuracy.
+
+9 or more needs direct evidence and no real problem. A missing check is **not tested**, never a pass. An average cannot hide an open problem. The target is above 9.5.
+
+## Five viewpoints
+Use a separate agent for each on the same commit, and do not share scores between them. They are **viewpoints and not real people**, so never present them as customer reviews.
+
+- **Backend engineer.** What happens when a font, picture or request fails?
+- **Product designer.** Would I know whose site this is without the name?
+- **UI engineer.** Every state, by keyboard and touch, including halfway through.
+- **Security reviewer.** Forms, headers, outside scripts and secrets. Findings only, with no taste score.
+- **Business owner.** Do I understand the offer, and does the main action really work?
+
+## Skills
+These are made by other people and installed separately. `better-*` is in [jakubkrehel/skills](https://github.com/jakubkrehel/skills). `anti-ai-slop-ui` is in [rwcod/anti-ai-slop-ui](https://github.com/rwcod/anti-ai-slop-ui). Names with a colon, such as `design-systems:design-token`, come from Claude Code plugins. The playbook works without them and says what was not reviewed.
+
+| Skill | Use it for | Keep as evidence |
+| --- | --- | --- |
+| `better-interface` | One ranked review. It runs the other `better-*` skills | Its report, with anything not reviewed |
+| `better-motion` | Values and interruption | What changed, by movement |
+| `anti-ai-slop-ui` | Generic signals (4 or less) and distinctiveness (above 9.5) | Both numbers and the reasons |
+| `design-slop` | Patterns that look machine made | Severity and place. It has no score |
+| `web-perf` | Load speed on the live site | Numbers with device and network |
+| `security-review` | Forms, workers and sign-in | Findings and what was out of reach |
+
+Severity: **high** blocks a task, hides content, misleads or shuts someone out. **Medium** makes the task slower or less clear. **Low** is polish.
+
+Each finding ends as fixed and rechecked, rejected with a reason, or open. A tool's warning is a lead, not a verdict. Do not weaken a deliberate brand choice just to please a tool.
+
+## Done when
+For a check only: every finding is written with evidence. Otherwise no high or medium finding is open unless the owner accepted it by name. Fixes were rechecked on the final commit. The untested list is written down.

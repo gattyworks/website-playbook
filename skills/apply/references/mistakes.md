@@ -1,0 +1,52 @@
+# Mistakes that cost time
+
+Each one happened to us, or came close enough that the code now guards against it. The last column is what we do now.
+
+## Layout and styles
+| What happened | Why | Now |
+| --- | --- | --- |
+| A new page changed how an old one looked | Two parts used one short class name such as `.marks`, `.icon` or `.menu` | Every part has its own prefix. Page styles load only on their pages. Look at other pages after a CSS change |
+| The page scrolled sideways on phones | A grid column, long word, code block or menu grew past the screen | `minmax(0, 1fr)`, `min-width: 0`, `overflow-wrap`. Measure at 320px with menus open |
+| Text at 320px was cut although 390px was fine | A fixed-width button or caption | Let buttons wrap. Test 320px and 200% text |
+| The page jumped when a dialog opened | The scrollbar vanished | `scrollbar-gutter: stable` |
+| A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |
+| One wheel step bounced back to the same screen | Scroll snapping judged only the position | Respect the direction, act after scrolling stops, and leave reading pages alone |
+
+## Pictures
+| What happened | Why | Now |
+| --- | --- | --- |
+| A toy covered a word, and all checks passed | The script checked edges and not overlaps | `shots.mjs` reports each overlap, and a person looks at every picture |
+| Dark shapes vanished on the dark version | One transparent cutout used on every background | Check each picture on each background |
+| Large downloads were blurry | A small file was enlarged | Keep a double-size source. Size an SVG before drawing it |
+| An old logo stayed after release | The same file name was cached | The build adds a content hash to each address. The font preload and the CSS must use the same one |
+
+## Motion
+| What happened | Why | Now |
+| --- | --- | --- |
+| Animations looked broken, froze or took seconds in tests | The tab was **hidden**, so the browser slowed it down | Test in a front tab. In headless Chrome use separate windows and turn background throttling off |
+| Many animation tests failed together, but each passed alone | Too many at once on one computer | Run timing tests one or two at a time |
+| A section link looked wrong in a test and right by eye | It was measured during a smooth scroll | Turn smooth scrolling off, or wait 3 seconds |
+| Every page change animated | The transition rule was in the shared stylesheet | Keep it in the blog's stylesheet |
+| The console showed aborted transitions | A second click interrupted the first | Skip the first one and catch its `ready` promise |
+| The glide worked only sometimes | The new page painted before its picture was in the document | `rel="expect"` makes the first paint wait for it |
+| Back lost the reader's search | It relied on the browser keeping the page in memory | Keep search and layout in `history.state` |
+| A gliding picture showed double | Old and new were both visible | Hide the old one at once and let the new one fill the box |
+| The whole page froze while cards moved | The root was captured too | Drop the root's name during a layout change |
+
+## Release and testing
+| What happened | Why | Now |
+| --- | --- | --- |
+| Live HTML never matched the build | **Cloudflare adds a script** to HTML, with a new value each time | `live.mjs` takes it out first. `Cache-Control: no-transform` also stops it |
+| Nobody could tell which version was live | No version on the site | `/version.json` is made by every build. Delete the old output first, so a stale one cannot survive |
+| Our strict security policy blocked the bot check | Its host was missing from the policy | Add script, frame and connect hosts, then test the real form |
+| The form worked locally and failed live | The live hostname was missing from the captcha widget | Add the hostname before release and send one real request |
+| The host's dashboard showed no branches | An ad blocker blocked its request | Check the browser console before reinstalling anything |
+| A second session overwrote work | Two sessions shared a folder | One branch and one worktree each. Fetch again before a merge |
+| A held post opened through `..%2F` | The gate compared text before undoing the encoding, and asset addresses skipped it | Undo the encoding fully, settle `..`, and send every request through the gate |
+| The worker would not start | `compatibility_date` was newer than the installed tool | Use a date the installed version supports |
+| "Reduced motion passes" was only read in the code | The browser tool could not switch it on | `audit.mjs` switches it on for real |
+
+## Working with the owner
+- They said "more transparent" and we changed the blur. Transparent means less tint. Change one thing, show it, and ask.
+- We asked again about things already decided. Keep decisions in `docs/playbook.md`.
+- We called something done when only the build had passed. Say what was seen, and where.

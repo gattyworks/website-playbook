@@ -1,0 +1,73 @@
+---
+name: apply
+description: Runs the GattyWorks website playbook on a site, step by step - business, identity and /design guide, core pages, blog, motion, images, policy pages, forms, search, reviews and release. Use when someone says "apply the playbook", starts or relaunches a website, asks what a site still needs, wants a blog, design page, link previews, policy pages or a launch check done the usual way, or asks to match the quality of Fidgets or GattyWorks Ads Manager.
+argument-hint: "[site address or project folder] [step number]"
+---
+
+# Website playbook
+
+Work through eleven steps. Each has a reason to skip it, a done-when and a reference file. Read a reference only when you reach its step.
+
+The standard comes from two finished sites, [Fidgets](https://fidgets.abhiigatty.com) and [GattyWorks Ads Manager](https://ads.gattyworks.com). They share a philosophy and look nothing alike. Read [two-brands.md](references/two-brands.md) when you reach step 2, not before. **Copy the thinking and never the look.**
+
+## Start here
+
+1. Read the project's own `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` and `docs/playbook.md`. A written decision there beats this playbook. If someone named a step, do only that step and what it needs. **If they asked only to check, change nothing in the project**, skip the record and report.
+2. Check for other work in the folder: `git status`, open branches and worktrees. Use a branch of your own. If the folder is not a git repository, say so and offer to start one.
+3. If a site exists, run it locally and audit it:
+   ```sh
+   node "${CLAUDE_SKILL_DIR}/scripts/audit.mjs" http://localhost:4173 --project . --shots <scratch folder>
+   ```
+   It needs Node 22 and Chrome, and installs nothing. It reads pages and opens dialogs. It never sends a form. For a site with no local copy, give it the live address.
+4. **Look at the screenshots it saved**, one phone and one desktop size for each page. The script cannot judge looks.
+5. Copy [templates/playbook.md](templates/playbook.md) to `docs/playbook.md` in the project. Mark each step do, check, skip or ask, with the reason. Fill the lines at the top with your best guess and write "not confirmed" beside each. This file is how the next session knows where things stand.
+6. Show the list to the owner in a few plain lines. Ask only what the site cannot tell you, in one message. Wait for the answers to step 1. Work that no answer could change, such as a broken picture, can start now.
+
+The audit's verdict is a first guess. `do` means work was found. `check` means it looks done, so confirm the done-when. `ask` means the owner decides. `skip` means nothing on the site needs it. When only the owner can know, such as whether anyone will write a blog or whether this is going live, use `ask`.
+
+## The steps
+
+| # | Step | Skip when | Done when |
+| --- | --- | --- | --- |
+| 1 | [Understand](references/01-understand.md) | Never. It can be five lines | The owner agreed one sentence each for who it is for, what they can do here and the one main action |
+| 2 | [Identity and design guide](references/02-identity.md) | The brand is fixed and written down. Then only check it | Tokens live in one file, /design works on a phone, the kit downloads, and the site is still recognizable with its name hidden |
+| 3 | [Core pages and components](references/03-pages.md) | Never | The main action works by touch and keyboard at 320 to 2560px, and every dialog closes with Escape and gives focus back |
+| 4 | [Blog](references/04-blog.md) | Nobody will write. An empty blog looks abandoned | List, article, search, both layouts, art and side shapes work, and a scheduled post is 404 until its time |
+| 5 | [Motion](references/05-motion.md) | Never skip the reduced motion check | Each movement has a reason, can be interrupted, and stops with reduced motion |
+| 6 | [Images](references/06-images.md) | Never skip link previews. Story and square sizes are optional | A person looked at every picture, no picture covers a word, and each main page has its own preview |
+| 7 | [Policy pages](references/07-policies.md) | Keep Privacy if anything is recorded or sent. Skip pages no fact needs | Every sentence traces to a file, header or the owner's word |
+| 8 | [Metrics and forms](references/08-forms.md) | No form and no analytics | One real request was sent on the live site and found in the records, with the owner's OK |
+| 9 | [Search and answer engines](references/09-search.md) | The site is private | Every public page has its own title, description, address and data, and a made up address returns 404 |
+| 10 | [Reviews](references/10-reviews.md) | Never. Scale it to the change | Each of the 16 principles has evidence, a result and a retest. Untested is written as untested |
+| 11 | [Release](references/11-release.md) | Nothing is going live | The owner said yes, the live commit is the merged commit, and live matches the build |
+
+Order matters for 1, 2, 10 and 11. Steps 3 to 9 can move around. For a site of a few pages, steps 1, 2, 3, 6, 9, 10 and 11 are usually enough, plus 7 and 8 if it has a form.
+
+## Starting from nothing
+
+Copy `${CLAUDE_SKILL_DIR}/starter/` into the project, then `npm start` and open http://localhost:4173. It has no packages to install. It includes the shell, dialogs, contact drafts, blog, design guide, size menu, email request form, scheduled posts, tests and a Cloudflare Worker.
+
+It is plain on purpose. **If the finished site still looks like the starter, step 2 is not done.** `npm test` fails on leftover starter words and color once `site.json` has a real address.
+
+For a site on another stack, keep that stack. Take the pieces you need from the starter and rename them in the project's style.
+
+## Rules for every step
+
+- Show work before it goes public. Building, testing and committing to a branch are fine. Ask before a merge, a deploy, a public repository, a real message or a real form entry, unless the owner already said yes to that exact thing.
+- Write to the owner in short plain sentences. Name the thing they will see, not the technique.
+- Use the owner's words when they describe a visual problem. Turn them into one visible change and check it with them.
+- Claims must be true. Never invent a number, review, client, deadline or legal promise.
+- Never put keys, account ids, private numbers or client names in the code, pages, pictures or reports.
+- Fix the shared source, not the one page where you noticed it.
+- "Checked" means you saw it in a browser or in test output. Say what you could not check: usually real phones, Safari and screen readers.
+- Read [mistakes.md](references/mistakes.md) before steps 4, 5, 6 and 11. Each one already cost us time.
+
+## Finding the skills a step names
+
+1. If the skill is in this session's list, load it.
+2. If not, look for `<name>/SKILL.md` under `.agents/skills` or `.claude/skills` in the project, and read that file.
+3. If neither exists, tell the owner once where to get it ([10-reviews.md](references/10-reviews.md) has the links). Do not install it yourself. Carry on, use the checklist in the step's reference and write "not reviewed with <name>". Do not make up what the skill would have said.
+
+## After each step
+
+Update its row in `docs/playbook.md` with the result, the evidence and what is still open. If you hit a new mistake that any site could repeat, tell the owner. They can suggest it at https://github.com/gattyworks/website-playbook/issues.

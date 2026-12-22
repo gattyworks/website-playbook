@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    {{robots}}
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:type" content="{{kind}}" />
+    <meta property="og:site_name" content="{{name}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    {{social}}
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="alternate" type="application/rss+xml" title="{{name}}" href="/feed.xml" />
+    <link rel="stylesheet" href="/assets/tokens.css" />
+    <link rel="stylesheet" href="/assets/site.css" />
+    {{extra}}
+    <script defer src="/assets/ui.js"></script>
+    <script type="application/ld+json">{{schema}}</script>
+  </head>
+  <body class="{{bodyClass}}">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="site-brand" href="/"><img src="/assets/mark.svg" width="28" height="28" alt="" />{{name}}</a>
+      <button class="bars" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu"><i></i><i></i></button>
+    </header>
+    {{main}}
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-line">{{footerLine}}</p>
+        <nav aria-label="Pages">{{nav}}</nav>
+        <button class="button" type="button" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button>
+        <nav class="footer-slim" aria-label="Policies">{{policies}}</nav>
+        <small>© {{year}} {{owner}}</small>
+      </div>
+    </footer>
+    <dialog id="menu" class="sheet-dialog menu-dialog" aria-label="Menu">
+      <div class="sheet">
+        <button class="bars" type="button" aria-label="Close menu" data-close><i></i><i></i></button>
+        <nav aria-label="Site"><a href="/">Home</a>{{nav}}</nav>
+        <button class="button" type="button" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button>
+        <nav class="footer-slim" aria-label="Policies in menu">{{policies}}</nav>
+      </div>
+    </dialog>
+    <dialog id="contact" class="sheet-dialog" aria-labelledby="contact-title">
+      <div class="sheet">
+        <div class="sheet-top"><h2 id="contact-title">Let’s talk</h2>{{closeButton}}</div>
+        <fieldset class="choices"><legend>What brings you here?</legend>{{topics}}</fieldset>
+        <div class="contact-routes">{{routes}}</div>
+        <small>This opens a draft. You choose when to send it.</small>
+      </div>
+    </dialog>
+    {{requestDialog}}
+  </body>
+</html>

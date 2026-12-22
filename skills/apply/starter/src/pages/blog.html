@@ -1,0 +1,26 @@
+<!-- { "title": "Blog · Sample", "description": "Notes on the work, written by the people who do it." } -->
+<main id="content" class="page journal">
+  <div class="wrap">
+    <div class="blog-head">
+      <div>
+        <p class="eyebrow">/ Blog</p>
+        <h1>What we learned <em>doing it.</em></h1>
+        <p class="lead">Notes on the work, written by the people who do it.</p>
+      </div>
+      <div class="tiles" aria-hidden="true">{{tiles}}</div>
+    </div>
+    <div class="blog-tools" hidden>
+      <div class="blog-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 5 5" /></svg>
+        <input id="blog-search" type="search" aria-label="Search articles" placeholder="Search articles" autocomplete="off" maxlength="80" enterkeyhint="search" />
+      </div>
+      <div class="views" role="group" aria-label="Article layout">
+        <button type="button" data-view="list" aria-label="List" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1" /></svg><span>List</span></button>
+        <button type="button" data-view="blocks" aria-label="Blocks" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z" /></svg><span>Blocks</span></button>
+      </div>
+    </div>
+    <p class="note-count" role="status"></p>
+    <div class="stories" data-layout="blocks">{{stories}}</div>
+    <p class="stories-empty" id="stories-end">Nothing here yet.</p>
+  </div>
+</main>

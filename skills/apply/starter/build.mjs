@@ -1,0 +1,165 @@
+// Builds dist/ with Node alone. Run node build.mjs.
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { crc32 } from "node:zlib";
+import { art, shapes, tiles } from "./src/shapes.mjs";
+import { publishTime } from "./worker.mjs";
+
+const site = JSON.parse(readFileSync("site.json", "utf8"));
+const read = (path) => readFileSync(path, "utf8");
+const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+rmSync("dist", { recursive: true, force: true });
+mkdirSync("dist/blog", { recursive: true });
+mkdirSync(".build", { recursive: true });
+cpSync("public", "dist", { recursive: true });
+mkdirSync("dist/assets/art", { recursive: true });
+
+// tokens.json is the only place these values are set.
+const tokens = Object.entries(JSON.parse(read("src/tokens.json"))).flatMap(([tier, group]) =>
+  Object.entries(group).map(([name, token]) => ({
+    tier, name, type: token.$type, use: token.$description,
+    value: Array.isArray(token.$value) ? `cubic-bezier(${token.$value.join(", ")})`
+      : token.$value.replace(/^\{\w+\.(.+)\}$/, "var(--$1)"),
+  })));
+writeFileSync("dist/assets/tokens.css", ":root {\n" + tokens.map((t) => `  --${t.name}: ${t.value};\n`).join("") + "}\n");
+cpSync("src/tokens.json", "dist/assets/tokens.json");
+if (existsSync("DESIGN.md")) cpSync("DESIGN.md", "dist/DESIGN.md");
+const color = Object.fromEntries(tokens.filter((t) => t.value.startsWith("#")).map((t) => [t.name, t.value]));
+
+// Content is an HTML file that starts with a JSON comment.
+function load(path) {
+  const [, head, body] = read(path).match(/^<!--\s*(\{[\s\S]*?\})\s*-->\s*([\s\S]*)$/) ?? [];
+  if (!head) throw Error(path + " must start with a JSON comment");
+  return { ...JSON.parse(head), body };
+}
+const slugOf = (text) => text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const posts = readdirSync("src/posts").filter((f) => f.endsWith(".html")).map((file) => {
+  const slug = file.slice(0, -5), post = load("src/posts/" + file);
+  // Leave publishAt out for a draft. A date without a time and timezone stops the build.
+  if (post.publishAt !== undefined && Number.isNaN(publishTime(post.publishAt)))
+    throw Error(file + ': publishAt needs a real time and timezone, like "2026-12-22T10:00:00+05:30"');
+  const index = [];
+  const body = post.body.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, text) => {
+    const id = slugOf(text);
+    if (index.some(([other]) => other === id)) throw Error(file + ": two headings share the id " + id);
+    index.push([id, text]);
+    return `<h2 id="${id}">${text}</h2>`;
+  });
+  writeFileSync(`dist/assets/art/${slug}.svg`, art(slug, color));
+  return { ...post, slug, body, index, day: post.publishAt?.slice(0, 10) ?? "" };
+}).sort((a, b) => (b.publishAt ? publishTime(b.publishAt) : Infinity) - (a.publishAt ? publishTime(a.publishAt) : Infinity));
+
+// Anything about a post sits between these marks. worker.mjs removes it until its time comes.
+const hold = (post, html) => `<!--post:${post.slug}-->${html}<!--/post-->`;
+const date = (post) => post.day
+  ? `<time datetime="${post.day}">${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(post.day))}</time>` : "Draft";
+const icon = (path) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const icons = { left: icon("M15 5l-7 7 7 7"), right: icon("M9 5l7 7-7 7"), down: icon("M5 9l7 7 7-7"), download: icon("M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"), copy: icon("M9 9h12v12H9zM15 6V3H3v12h3") };
+const closeButton = `<button class="round" type="button" aria-label="Close" data-close>${icon("m6 6 12 12M6 18 18 6")}</button>`;
+const links = (list) => list.map(([href, label]) => `<a href="${href}">${escape(label)}</a>`).join("");
+const swatches = tokens.filter((t) => t.type === "color" && t.tier === "primitive");
+
+const shared = {
+  ...Object.fromEntries(["name", "tagline", "owner", "email", "footerLine"].map((key) => [key, escape(site[key])])),
+  ...icons, closeButton, year: new Date().getUTCFullYear(), nav: links(site.nav), policies: links(site.policies), tiles: tiles(),
+  topics: site.topics.map((t, i) => `<label><input type="radio" name="topic"${i ? "" : " checked"} data-subject="${escape(t.subject)}" data-message="${escape(t.message)}" />${escape(t.label)}</label>`).join(""),
+  routes: (site.whatsapp ? `<a class="button" data-route="whatsapp" href="https://wa.me/${site.whatsapp}">WhatsApp</a>` : "") +
+    `<a class="button" data-route="email" href="mailto:${site.email}">Email</a>`,
+  requestDialog: site.request.endpoint ? render(read("src/request.html"), { closeButton, email: escape(site.email), ...Object.fromEntries(Object.entries(site.request).map(([k, v]) => [k, escape(v)])) }) +
+    '<script defer src="/assets/request.js"></script>' : "",
+  latest: posts.map((p) => hold(p, `<li><a href="/blog/${p.slug}">${escape(p.title)}</a><span>${date(p)}</span></li>`)).join(""),
+  stories: posts.map((p) => hold(p, `<article class="story" style="--art:art-${p.slug};--title:title-${p.slug};--copy:copy-${p.slug}">
+    <a href="/blog/${p.slug}" aria-labelledby="story-${p.slug}"><img src="/assets/art/${p.slug}.svg" width="1200" height="480" alt="" />
+    <div><p class="eyebrow">${escape(p.topic)} · ${date(p)}</p><h2 id="story-${p.slug}">${escape(p.title)}</h2><p>${escape(p.summary)}</p><span class="story-read">Read the note ${icons.right}</span></div></a></article>`)).join(""),
+  swatches: swatches.map((t) => `<button type="button" data-color="${t.value}" data-use="${escape(t.use)}" aria-pressed="false"><i style="background:${t.value}"></i><b>${t.name}</b><small>${t.value.toUpperCase()}</small></button>`).join(""),
+  spaces: tokens.filter((t) => t.name.startsWith("space-")).map((t) => `<span><i style="width:${t.value};height:${t.value}"></i>${t.value}</span>`).join(""),
+  tokenRows: tokens.map((t) => `<button type="button" data-copy="--${t.name}: ${escape(t.value)};" data-kind="${t.tier} ${t.type}"><span>--${t.name}</span><code>${escape(t.value)}</code></button>`).join(""),
+  shapeGrid: Object.entries(shapes).map(([name, s]) => `<button type="button" id="shape-${name}" data-svg aria-label="Copy ${name} SVG"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${s.path}"/></svg>${name}</button>`).join(""),
+};
+function render(html, data) {
+  return html.replace(/{{(\w+)}}/g, (_, key) => {
+    if (data[key] === undefined) throw Error("Nothing to put in {{" + key + "}}");
+    return data[key];
+  });
+}
+// A plain ZIP. The date is fixed so a rebuild gives the same file.
+function zip(files) {
+  const parts = [], directory = [];
+  let offset = 0;
+  for (const [name, source] of files) {
+    const data = readFileSync(source), label = Buffer.from(name), meta = Buffer.alloc(26), tail = Buffer.alloc(14);
+    meta.writeUInt16LE(20, 0); meta.writeUInt16LE(0x21, 8); meta.writeUInt32LE(crc32(data), 10);
+    meta.writeUInt32LE(data.length, 14); meta.writeUInt32LE(data.length, 18); meta.writeUInt16LE(label.length, 22);
+    tail.writeUInt32LE(offset, 10);
+    parts.push(Buffer.from("PK\x03\x04"), meta, label, data);
+    directory.push(Buffer.from("PK\x01\x02\x14\x00"), meta, tail, label);
+    offset += 30 + label.length + data.length;
+  }
+  const index = Buffer.concat(directory), end = Buffer.alloc(22);
+  end.write("PK\x05\x06", "latin1"); end.writeUInt16LE(files.length, 8); end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(index.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...parts, index, end]);
+}
+writeFileSync("dist/assets/brand-kit.zip", zip([["mark.svg", "public/assets/mark.svg"], ["tokens.json", "src/tokens.json"], ["tokens.css", "dist/assets/tokens.css"], ...(existsSync("DESIGN.md") ? [["DESIGN.md", "DESIGN.md"]] : [])]));
+
+// A new version in the address means nobody keeps an old file.
+const versions = {};
+const version = (html) => html.replace(/(href|src)="(\/assets\/[^"?#]+)"/g, (_, attr, file) => {
+  versions[file] ??= createHash("sha256").update(readFileSync("dist" + file)).digest("hex").slice(0, 10);
+  return `${attr}="${file}?v=${versions[file]}"`;
+});
+
+function page(path, { title, description, main, bodyClass = "", kind = "website", extra = "", hidden, schema = {} }) {
+  const canonical = site.origin + (path === "index" ? "/" : "/" + path);
+  const preview = [`/assets/og/${path.replace("/", "-")}.jpg`, "/assets/og/index.jpg"].find((file) => existsSync("dist" + file));
+  if (!preview && path === "index") console.warn("No link preview yet. Make /assets/og/index.jpg (step 6).");
+  const social = preview ? `<meta property="og:image" content="${site.origin + preview}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${escape(title)}" />
+    <meta name="twitter:card" content="summary_large_image" />` : "";
+  writeFileSync(`dist/${path}.html`, version(render(read("src/layout.html"), {
+    ...shared, title: escape(title), description: escape(description), canonical, kind, social, extra, bodyClass,
+    robots: hidden ? '<meta name="robots" content="noindex" />' : "", main: render(main, shared),
+    schema: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: canonical,
+      publisher: { "@type": "Organization", name: site.owner, url: site.origin + "/" }, ...schema }).replaceAll("<", "\\u003c"),
+  })));
+}
+// The first paint waits for this part, so a slow page still has a picture to glide to.
+const expect = (id) => `<link rel="expect" href="#${id}" blocking="render" />`;
+const css = (name) => `<link rel="stylesheet" href="/assets/${name}.css" />`;
+const js = (name) => `<script defer src="/assets/${name}.js"></script>`;
+const pages = readdirSync("src/pages").map((file) => [file.slice(0, -5), load("src/pages/" + file)]);
+for (const [path, { body, ...meta }] of pages)
+  page(path, { ...meta, main: body, extra: path === "blog" ? expect("stories-end") + css("blog") + js("blog") : path === "design" ? css("design") + js("size-menu") + js("design") : "" });
+for (const post of posts)
+  page("blog/" + post.slug, {
+    title: post.title + " · " + site.name, description: post.summary, kind: "article", extra: expect("note-art") + css("blog") + js("blog"),
+    schema: { "@type": "BlogPosting", headline: post.title, ...(post.publishAt ? { datePublished: post.publishAt } : {}) },
+    main: `<main id="content" class="page journal"><article class="wrap prose" style="--art:art-${post.slug};--title:title-${post.slug}">
+      <a class="go-back" href="/blog" aria-label="Back to blog">${icons.left}Back</a>
+      <aside class="page-rail">${post.index.length ? `<details class="page-index"><summary>On this page</summary><nav aria-label="On this page">${post.index.map(([id, text]) => `<a href="#${id}">${text}</a>`).join("")}</nav></details>` : ""}
+      <div class="tiles" aria-hidden="true">${tiles()}</div></aside>
+      <p class="eyebrow">${escape(post.topic)} · ${date(post)}</p><h1>${escape(post.title)}</h1>
+      <img class="note-art" id="note-art" src="/assets/art/${post.slug}.svg" width="1200" height="480" alt="${escape(post.artAlt ?? "")}" />
+      ${post.body}</article></main>`,
+  });
+
+const open = pages.filter(([, meta]) => !meta.hidden).map(([path]) => (path === "index" ? "/" : "/" + path));
+writeFileSync("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+  open.map((path) => `<url><loc>${site.origin + path}</loc></url>`).join("") +
+  posts.map((p) => hold(p, `<url><loc>${site.origin}/blog/${p.slug}</loc></url>`)).join("") + "</urlset>\n");
+writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${escape(site.name)}</title><link>${site.origin}/blog</link><description>${escape(site.tagline)}</description>` +
+  posts.map((p) => hold(p, `<item><title>${escape(p.title)}</title><link>${site.origin}/blog/${p.slug}</link><guid>${site.origin}/blog/${p.slug}</guid><description>${escape(p.summary)}</description>${p.publishAt ? `<pubDate>${new Date(p.publishAt).toUTCString()}</pubDate>` : ""}</item>`)).join("") + "</channel></rss>\n");
+writeFileSync("dist/llms.txt", `# ${site.name}\n\n> ${site.tagline}\n\n` + pages.filter(([, m]) => !m.hidden).map(([path, m]) => `- [${m.title}](${site.origin}${path === "index" ? "/" : "/" + path}): ${m.description}\n`).join("") +
+  posts.map((p) => hold(p, `- [${p.title}](${site.origin}/blog/${p.slug}): ${p.summary}\n`)).join(""));
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`);
+
+// A build always names the commit it came from.
+const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
+writeFileSync("dist/version.json", JSON.stringify({ commit: git("rev-parse", "HEAD"), builtAt: new Date().toISOString() }));
+writeFileSync(".build/data.mjs", "export const schedule = " + JSON.stringify(Object.fromEntries(posts.map((p) => [p.slug, p.publishAt ?? null]))) +
+  ";\nexport const endpoint = " + JSON.stringify(site.request.endpoint && new URL(site.request.endpoint).origin) + ";\n");
+
+console.log(`Built ${pages.length} pages and ${posts.length} posts.`);

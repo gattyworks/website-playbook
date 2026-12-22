@@ -1,0 +1,13 @@
+<dialog id="request" class="sheet-dialog" aria-labelledby="request-title" data-endpoint="{{endpoint}}" data-sitekey="{{sitekey}}" data-project="{{project}}">
+  <div class="sheet">
+    <div class="sheet-top"><h2 id="request-title">Where should we send it?</h2>{{closeButton}}</div>
+    <form>
+      <label>Email address<input class="field" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" /></label>
+      <div class="bot-check"></div>
+      <button class="button" type="submit">Send it to me</button>
+      <small>We save your request so we can reply. <a href="/privacy">Privacy</a></small>
+    </form>
+    <p role="status"></p>
+    <a class="request-fallback" hidden href="mailto:{{email}}">Email {{email}}</a>
+  </div>
+</dialog>

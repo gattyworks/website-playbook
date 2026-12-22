@@ -1,0 +1,89 @@
+// npm test. Checks the built site and the clock that holds scheduled posts.
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { assets } from "./serve.mjs";
+import { cleanPath, handle, publishTime } from "./worker.mjs";
+
+const site = JSON.parse(readFileSync("site.json", "utf8"));
+const file = (path) => readFileSync("dist/" + path, "utf8");
+const html = readdirSync("dist", { recursive: true }).map((p) => p.replaceAll("\\", "/")).filter((p) => p.endsWith(".html"));
+const due = "2026-06-01T10:00:00+05:30", now = Date.parse(due);
+const ask = (path, schedule, at = now, init) => handle(new Request("https://x.test" + path, init), { ASSETS: assets }, { schedule }, at);
+const [slug] = readdirSync("src/posts").map((name) => name.slice(0, -5));
+
+test("every page has one title, one h1, a canonical address, data and unique ids", () => {
+  for (const path of html) {
+    const page = file(path);
+    assert.equal(page.match(/<h1[ >]/g)?.length, 1, path);
+    assert.equal(page.match(/rel="canonical"/g)?.length, 1, path);
+    JSON.parse(page.match(/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.doesNotMatch(page, /\{\{\w+\}\}/, path);
+    const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, path + " repeats an id");
+    for (const [, id] of page.matchAll(/(?:aria-controls|aria-labelledby|for)="([^"]+)"|href="#([^"]+)"/g)) if (id) assert.ok(ids.includes(id), path + " points to missing #" + id);
+  }
+});
+test("links inside the site lead somewhere", () => {
+  for (const path of html)
+    for (const [, link] of file(path).matchAll(/(?:href|src)="(\/[^"?#]*)/g))
+      assert.ok(["", ".html", "index.html"].some((end) => link + end !== "/" && existsSync("dist" + link + end) && /\.\w+$/.test(link + end)), path + " links to " + link);
+});
+test("only blog pages load the gliding styles", () => {
+  for (const path of html) assert.equal(file(path).includes("/assets/blog.css"), path.startsWith("blog"), path);
+});
+test("every article lists its own sections and shares art with its card", () => {
+  for (const path of html.filter((p) => p.startsWith("blog/"))) {
+    const page = file(path);
+    assert.deepEqual([...(page.split('class="page-index"')[1] ?? "").split("</nav>")[0].matchAll(/href="#([^"]+)"/g)].map((m) => m[1]),
+      [...page.matchAll(/<h2 id="([\w-]+)">/g)].map((m) => m[1]).filter((id) => !/-title$/.test(id)), path);
+    assert.ok(file("blog.html").includes(page.match(/--art:art-[\w-]+/)[0]));
+  }
+});
+test("publish times need a real date, a time and a timezone", () => {
+  for (const bad of [undefined, null, "", "2026-06-01", "2026-02-30T00:00:00Z", "2026-06-01T24:00:00Z", "2026-06-01T10:00:00"]) assert.ok(Number.isNaN(publishTime(bad)), String(bad));
+  assert.equal(publishTime("2028-02-29T00:00:00Z"), Date.UTC(2028, 1, 29));
+});
+test("a scheduled post appears on time and not before", async () => {
+  const schedule = { [slug]: due };
+  assert.equal((await ask("/blog/" + slug, schedule, now - 1)).status, 404);
+  assert.equal((await ask("/blog/" + slug, schedule, now)).status, 200);
+  for (const path of ["/", "/blog", "/sitemap.xml", "/feed.xml", "/llms.txt"]) {
+    assert.ok(!(await (await ask(path, schedule, now - 1)).text()).includes(slug), path + " gives it away early");
+    assert.ok((await (await ask(path, schedule, now)).text()).includes(slug), path);
+  }
+});
+test("no spelling of the address gets past the clock", async () => {
+  for (const path of [`/blog/${slug}/`, `/blog/${slug}.html`, `/%62log/${slug}`, `/blog%2F${slug}`, `/blog/%25${slug.charCodeAt(0).toString(16)}${slug.slice(1)}`, `//blog//${slug}`, `/blog/${slug}/index.html`, `/blog/${slug}?sh=b`, `/assets%2F..%2Fblog%2F${slug}`, `/assets/..%2fblog/${slug}`, `/x/%2e%2e/blog/${slug}`, `/blog/x/..%2f${slug}`, "/blog/constructor", "/%zz"]) {
+    const response = await ask(path, { [slug]: due }, now - 1);
+    assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get("Cache-Control"), "no-store");
+  }
+  assert.equal(cleanPath("/blog/a/index.html"), "/blog/a");
+});
+test("?sh=a shows held posts and drafts, stays out of search and carries through links", async () => {
+  const list = await ask("/blog?sh=a", { [slug]: null }, now), body = await list.text();
+  assert.ok(body.includes(`href="/blog/${slug}?sh=a"`));
+  assert.match(body, /class="held">Draft/);
+  const article = await ask(`/blog/${slug}?sh=a`, { [slug]: null }, now);
+  assert.equal(article.status, 200);
+  assert.equal(article.headers.get("X-Robots-Tag"), "noindex, nofollow");
+  assert.equal(article.headers.get("Cache-Control"), "no-store");
+  assert.ok((await article.text()).includes('class="go-back" href="/blog?sh=a"'));
+  assert.equal((await ask("/blog/nothing?sh=a", {}, now)).status, 404);
+  assert.ok(!(await (await ask("/sitemap.xml?sh=a", { [slug]: null }, now)).text()).includes(slug));
+});
+test("the build names its commit and the kit holds its files", () => {
+  assert.ok("commit" in JSON.parse(file("version.json")));
+  const kit = readFileSync("dist/assets/brand-kit.zip");
+  assert.ok(kit.readUInt16LE(kit.length - 12) >= 3);
+});
+// If the site starts storing something, this fails until the privacy page says so.
+test("the site stores nothing on the device", () => {
+  for (const name of readdirSync("public/assets").filter((n) => n.endsWith(".js")))
+    assert.doesNotMatch(file("assets/" + name), /localStorage|sessionStorage|document\.cookie|indexedDB|sendBeacon/, name);
+});
+test("the starter was made yours before release", { skip: site.origin === "https://example.com" && "still the starter" }, () => {
+  assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);
+  assert.notEqual(JSON.parse(readFileSync("src/tokens.json", "utf8")).primitive.mark?.$value, "#2457d6", "Choose this brand's own color");
+});

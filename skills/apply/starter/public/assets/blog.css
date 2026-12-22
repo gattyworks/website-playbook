@@ -1,0 +1,94 @@
+/* The blog list and its articles. Only pages that load this file glide into each other. */
+.go-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 16px; padding: 0 18px 0 13px; border-radius: var(--radius-pill); background: var(--surface); color: var(--heading); font-size: 1rem; font-weight: 650; text-decoration: none; }
+.go-back:is(:hover, :active) { background: var(--action); color: var(--on-action); }
+.journal .prose h1 { margin-top: 12px; font-size: clamp(2.375rem, 6.2vw, 4.25rem); }
+.journal .prose h2 { font-size: clamp(1.5625rem, 3vw, 2.125rem); }
+.held { padding: 3px 8px; border-radius: 6px; background: var(--accent); color: white; }
+.note-art { margin-top: 28px; }
+.story img, .note-art { display: block; width: 100%; height: auto; border-radius: var(--radius-panel); aspect-ratio: 5 / 2; background: var(--surface); }
+
+.page-rail { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 16px; }
+.page-rail .tiles { flex: none; grid-template-columns: repeat(4, 32px); gap: 4px; margin-left: auto; }
+.page-rail .tiles span:nth-child(n + 5) { display: none; }
+.page-index { min-width: 0; font-size: 0.9375rem; line-height: 1.35; }
+.page-index summary { display: flex; align-items: center; gap: 8px; list-style: none; min-height: 44px; margin-top: -6px; color: var(--heading); font-weight: 700; cursor: pointer; }
+.page-index summary::-webkit-details-marker { display: none; }
+.page-index summary::before { content: ""; width: 7px; height: 7px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.page-index[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.page-index nav { display: grid; }
+.page-index a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; text-decoration: none; }
+.page-index a:hover { text-decoration: underline; }
+.page-index a[aria-current] { color: var(--accent); font-weight: 700; }
+@media (min-width: 1200px) {
+  /* The guide and the shapes sit outside the text column and stay put. */
+  .page-rail { --side: min(190px, (100vw - 700px) / 2 - 48px); position: absolute; inset: 0 calc(-1 * var(--side) - 28px); margin: 0; pointer-events: none; }
+  .page-index, .page-rail .tiles { position: sticky; top: 104px; width: var(--side); pointer-events: auto; }
+  .page-index { max-height: calc(100dvh - 120px); overflow: auto; }
+  .page-rail .tiles { grid-template-columns: repeat(2, 1fr); gap: 6px; width: min(var(--side), 168px); }
+  .page-rail .tiles span:nth-child(n + 5) { display: block; }
+}
+
+.blog-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(24px, 5vw, 64px); align-items: end; }
+.blog-head h1 { margin-top: 14px; }
+.blog-tools { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.blog-search { position: relative; flex: 0 1 340px; min-width: 0; }
+.blog-search svg { position: absolute; left: 16px; top: 14px; width: 20px; height: 20px; pointer-events: none; }
+.blog-search svg, .views svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.blog-search input { width: 100%; height: 48px; padding: 0 16px 0 46px; border: 1px solid #7d8086; border-radius: var(--radius-pill); background: var(--canvas); color: var(--heading); font-size: 1rem; }
+.views { position: relative; isolation: isolate; flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: var(--radius-pill); background: var(--surface); }
+.views::before { content: ""; position: absolute; z-index: -1; inset: 2px auto 2px 2px; width: calc(50% - 2px); border-radius: var(--radius-pill); background: var(--action); }
+.views:has([data-view="blocks"][aria-pressed="true"])::before { transform: translateX(100%); }
+.views button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: none; font-size: 0.9375rem; font-weight: 650; cursor: pointer; }
+.views button[aria-pressed="true"] { color: var(--on-action); }
+.views svg { width: 18px; height: 18px; }
+.note-count { min-height: 26px; margin-top: 12px; font-size: 0.9375rem; }
+.stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; margin-top: 12px; }
+.stories:has(.story) + .stories-empty { display: none; }
+.story > a { display: grid; align-content: start; gap: 18px; height: 100%; border-radius: var(--radius-panel); text-decoration: none; }
+.story h2 { margin: 8px 0 10px; font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
+.story p { font-size: 1rem; line-height: 1.5; }
+.story a:is(:hover, :focus-visible) h2 { color: var(--accent); }
+.story-read { display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; color: var(--accent); font-size: 1rem; font-weight: 650; }
+.stories[data-layout="list"] { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.stories[data-layout="list"] .story + .story { border-top: 1px solid var(--surface); }
+.stories[data-layout="list"] .story > a { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 4vw, 48px); padding: 28px 0; }
+.stories[data-layout="list"] h2 { font-size: clamp(1.75rem, 3.6vw, 2.625rem); }
+@media (max-width: 900px) { .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .blog-head { grid-template-columns: minmax(0, 1fr); } .blog-head .tiles { grid-template-columns: repeat(6, 40px); order: -1; } }
+@media (max-width: 560px) {
+  .stories { grid-template-columns: minmax(0, 1fr); }
+  .views button span { display: none; }
+  .views button { padding: 0; }
+  /* The phone list trades wide pictures and summaries for short rows. */
+  .stories[data-layout="list"] .story > a { grid-template-columns: 104px minmax(0, 1fr); padding: 16px 0; }
+  .stories[data-layout="list"] img { aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-control); }
+  .stories[data-layout="list"] h2 { margin-bottom: 0; font-size: 1.3125rem; }
+  .stories[data-layout="list"] :is(p:not(.eyebrow), .story-read) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .views::before { transition: transform 260ms var(--ease-enter); }
+  /* The picture glides between the list and its article. Words only fade. */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .journal :is(.note-art, .story img) { view-transition-name: var(--art); view-transition-class: art; }
+  .journal :is(.prose h1, .story h2) { view-transition-name: var(--title); view-transition-class: title; }
+  ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(.22, .75, .18, 1); }
+  ::view-transition-group(.art) { overflow: clip; border-radius: var(--radius-panel); }
+  ::view-transition-old(.art) { opacity: 0; animation: none; }
+  ::view-transition-new(.art) { height: 100%; object-fit: cover; animation: none; mix-blend-mode: normal; }
+  ::view-transition-group(.title) { animation-duration: 150ms; animation-timing-function: step-end; }
+  ::view-transition-old(.title), ::view-transition-old(*):only-child { animation: journal-fade 90ms ease-out reverse both; }
+  ::view-transition-new(.title), ::view-transition-new(*):only-child { animation: journal-fade 140ms 220ms ease-out both; }
+  ::view-transition-old(root) { animation-duration: 135ms; }
+  ::view-transition-new(root) { animation-duration: 200ms; }
+  @keyframes journal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Changing the layout moves cards in place and leaves the page alone. */
+  .switching, .switching .site-header, .switching .story h2 { view-transition-name: none; }
+  .switching .story a > div { view-transition-name: var(--copy); view-transition-class: copy; }
+  .switching::view-transition { pointer-events: none; }
+  .switching::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+  .switching::view-transition-old(.copy) { width: auto; animation: journal-fade 80ms ease-out reverse both; }
+  .switching::view-transition-new(.copy) { width: auto; animation: journal-fade 240ms 200ms ease-out both; }
+}

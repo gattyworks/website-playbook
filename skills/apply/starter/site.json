@@ -1,0 +1,16 @@
+{
+  "name": "Sample",
+  "origin": "https://example.com",
+  "tagline": "One plain sentence about what this business does.",
+  "owner": "Your Business",
+  "email": "hello@example.com",
+  "whatsapp": "",
+  "footerLine": "Say something only this business would say.",
+  "nav": [["/blog", "Blog"], ["/design", "Design"]],
+  "policies": [["/privacy", "Privacy"]],
+  "topics": [
+    { "label": "I have a project in mind", "subject": "A project", "message": "Hi, I found your site and I have a project in mind. Can we talk?" },
+    { "label": "I have a question", "subject": "A question", "message": "Hi, I found your site and I have a question." }
+  ],
+  "request": { "endpoint": "", "sitekey": "", "project": "" }
+}

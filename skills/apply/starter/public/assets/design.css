@@ -1,0 +1,53 @@
+/* The design guide only. Every class starts with guide-. */
+.guide-title, .guide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guide-title { justify-content: space-between; }
+.guide-show { display: grid; place-items: center; margin: 28px 0 clamp(32px, 5vw, 64px); padding: clamp(36px, 7vw, 88px); border-radius: 28px; background: var(--surface); }
+.guide-bar { display: none; }
+.guide-book { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.guide-book aside { position: sticky; top: 92px; max-height: calc(100dvh - 110px); overflow: auto; padding: 4px; }
+#guide-directory label { display: block; margin-bottom: 6px; color: var(--heading); font-weight: 700; font-size: 0.9375rem; }
+#guide-directory nav { display: grid; margin-top: 8px; }
+#guide-directory nav a { display: flex; align-items: center; min-height: 36px; font-size: 0.9375rem; text-decoration: none; }
+#guide-directory nav a[aria-current] { color: var(--accent); font-weight: 700; }
+#sections #guide-directory nav a { min-height: 44px; }
+.guide-chapters section { padding: 40px 0; border-top: 1px solid var(--surface); }
+.guide-chapters section:first-child { padding-top: 0; border: 0; }
+.guide-chapters section:focus { outline: none; }
+.guide-chapters :is(p, h3, label) { margin-top: 12px; }
+.guide-chapters .guide-row, .guide-panel, .guide-swatches, .guide-shapes, .guide-scale, .guide-track, .guide-tokens { margin-top: 20px; }
+.guide-row .field { width: auto; flex: 1 1 200px; min-width: 0; }
+.guide-swatches, .guide-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 12px; }
+.guide-swatches button, .guide-shapes button { padding: 0; border: 0; border-radius: var(--radius-control); background: none; text-align: left; font-size: 0.9375rem; cursor: pointer; }
+.guide-swatches i { display: block; height: 72px; margin-bottom: 8px; border: 1px solid #0002; border-radius: var(--radius-control); }
+.guide-swatches :is(b, small) { display: block; }
+.guide-swatches [aria-pressed="true"] i { outline: 2px solid var(--heading); outline-offset: 3px; }
+.guide-shapes button { display: grid; justify-items: center; gap: 10px; padding: 18px 8px; background: var(--surface); color: var(--heading); }
+.guide-shapes svg { width: 44px; }
+.guide-panel { padding: 22px; border-radius: var(--radius-panel); background: var(--surface); }
+.guide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.guide-pair input { display: block; width: 100%; height: 44px; padding: 4px; border: 1px solid #7d8086; border-radius: var(--radius-control); background: none; }
+#contrast-sample { font: 700 1.75rem var(--font-display); text-align: center; }
+.guide-specimen { width: 100%; margin-top: 16px; padding: 8px 0; border: 0; border-bottom: 1px solid #7d8086; border-radius: 0; background: none; color: var(--heading); font: 700 4.5rem/1.2 var(--font-display); }
+#type-size { width: 100%; height: 44px; accent-color: var(--accent); }
+.guide-scale { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; font-size: 0.875rem; }
+.guide-scale span { display: grid; justify-items: center; gap: 6px; }
+.guide-scale i { background: var(--accent); border-radius: 3px; }
+.guide-track { padding: 8px; border-radius: var(--radius-pill); background: var(--surface); }
+#motion-puck { display: block; width: 88px; height: 48px; border-radius: var(--radius-pill); background: var(--accent); }
+.guide-tokens { max-height: 380px; overflow: auto; border-block: 1px solid var(--surface); }
+.guide-tokens button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; align-items: center; padding: 6px 10px; border: 0; background: none; text-align: left; font-size: 0.9375rem; cursor: pointer; overflow-wrap: anywhere; }
+.guide-tokens button:hover { background: var(--surface); }
+.size-menu { position: fixed; inset: auto; width: 268px; max-height: calc(100dvh - 24px); margin: 0; padding: 6px; overflow: auto; overscroll-behavior: contain; border: 1px solid #0002; border-radius: 18px; background: var(--canvas); box-shadow: 0 16px 48px #0003; }
+.size-menu button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: var(--heading); font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.size-menu span { color: var(--text); font-size: 0.875rem; font-weight: 450; font-variant-numeric: tabular-nums; }
+.size-menu button:focus { outline: none; background: var(--action); color: var(--on-action); }
+.size-menu button:focus span { color: inherit; }
+.size-custom { display: grid; gap: 12px; }
+@media (max-width: 920px) {
+  .guide-book { grid-template-columns: minmax(0, 1fr); }
+  .guide-book aside { display: none; }
+  .guide-bar { display: block; position: sticky; top: 72px; z-index: 2; margin-bottom: 24px; }
+  html:has(.guide) { scroll-padding-top: 140px; }
+}
+@media (prefers-reduced-motion: no-preference) { .size-menu:popover-open { animation: size-menu-in 160ms cubic-bezier(.2, .8, .3, 1); } @keyframes size-menu-in { from { opacity: 0; transform: scale(.96); } } }
+@media (forced-colors: active) { .size-menu button:focus { outline: 2px solid; } }
