@@ -6,7 +6,7 @@
 1. **One thing moves.** Decide what never moves. It is usually the main action.
 2. **Objects travel, words fade.** Letters that slide and resize are hard to read and look blurry.
 3. **It can turn around.** Closing halfway through opening reverses from where it is. Use transitions for this, not keyframes. Page and layout glides are the exception: the browser cannot reverse them, so a second press finishes the first at once and starts the next. The right final state is what matters there.
-4. **Leaving is faster than arriving.**
+4. **Leaving is faster than arriving.** And it does leave. Nothing that opens smoothly may snap shut, or the other way round.
 5. **Things seen often move least.** No movement on typing, and none on a menu used all day.
 6. **Reduced motion keeps the information.** Remove travel, scale and rotation. Keep a short fade, and let people still drag.
 7. **Nothing runs unseen.** Loops stop when hidden and continue without a jump. A loop that lasts over 5 seconds needs a way to pause it.

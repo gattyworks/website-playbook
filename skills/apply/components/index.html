@@ -52,8 +52,8 @@
 </div></main>
 <script type="module">
 import { wait, busy, progress } from "./load.js";
-import { choices, copies, counts, say } from "./parts.js";
-choices(); copies(); counts();
+import { choices, copies, counts, folds, say } from "./parts.js";
+choices(); copies(); counts(); folds();
 document.getElementById("undo").onclick = () => say("Link removed", { action: "Undo", run: () => say("It’s back") });
 const later = (ms, value) => new Promise((done) => setTimeout(done, ms, value));
 const shapes = await (await fetch("example-bones.json")).json(), list = document.getElementById("stories");

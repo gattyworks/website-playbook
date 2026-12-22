@@ -93,3 +93,33 @@ export function counts(root = document) {
   }, { threshold: .6 });
   root.querySelectorAll(".count-up").forEach((el) => seen.observe(el));
 }
+
+// Opens and closes a <details> smoothly in every browser. Only the height and the answer move.
+// Press again halfway and it turns around from where it is. Without this script, details still open at once.
+export function folds(root = document, pick = "details.answer") {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), all = [...root.querySelectorAll(pick)], going = new Map();
+  const ease = "cubic-bezier(.22, .8, .24, 1)";
+  // The browser closes the others in a group at once. Here they close smoothly, so the group is kept in data.
+  for (const box of all) if (box.name || box.getAttribute("name")) { box.dataset.group = box.getAttribute("name"); box.removeAttribute("name"); }
+  function turn(box, open) {
+    const head = box.querySelector("summary"), body = head.nextElementSibling, from = box.offsetHeight, was = going.get(box);
+    if ((was?.open ?? box.open) === open) return;
+    was?.moves.forEach((move) => move.cancel());
+    box.classList.toggle("closing", !open);
+    if (calm.matches) { box.open = open; return; }
+    box.open = true;
+    const to = open ? box.offsetHeight : head.offsetHeight, time = open ? 320 : 220;
+    const moves = [
+      box.animate({ height: [from + "px", to + "px"], overflow: ["clip", "clip"] }, { duration: time, easing: ease }),
+      body.animate(open ? { opacity: [was ? .5 : 0, 1], transform: ["translateY(-10px)", "none"] } : { opacity: [1, 0], transform: ["none", "translateY(-6px)"] }, { duration: open ? time : 140, easing: ease, fill: "forwards" }),
+    ];
+    going.set(box, { open, moves });
+    moves[0].onfinish = () => { moves[1].cancel(); box.open = open; box.classList.remove("closing"); going.delete(box); };
+  }
+  for (const box of all) box.querySelector("summary").addEventListener("click", (event) => {
+    event.preventDefault();
+    const open = !(going.get(box)?.open ?? box.open);
+    if (open && box.dataset.group) all.filter((other) => other !== box && other.dataset.group === box.dataset.group).forEach((other) => turn(other, false));
+    turn(box, open);
+  });
+}

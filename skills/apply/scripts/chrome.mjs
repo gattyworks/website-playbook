@@ -98,8 +98,15 @@ export async function launch({ software = false } = {}) {
         for (const type of ["keyDown", "keyUp"])
           await call("Input.dispatchKeyEvent", { type, key, code, windowsVirtualKeyCode: keyCode });
       },
-      shot: async (format = "png", quality) =>
-        Buffer.from((await call("Page.captureScreenshot", { format, quality })).data, "base64"),
+      // A busy computer sometimes refuses the first try.
+      async shot(format = "png", quality) {
+        for (let tries = 1; ; tries++) {
+          try { return Buffer.from((await call("Page.captureScreenshot", { format, quality })).data, "base64"); } catch (error) {
+            if (tries === 5) throw error;
+            await new Promise((done) => setTimeout(done, 400 * tries));
+          }
+        }
+      },
       close: () => send("Target.closeTarget", { targetId }),
     };
     return page;

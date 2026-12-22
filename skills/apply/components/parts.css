@@ -27,10 +27,10 @@
 .answer summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border-radius: 20px; background: var(--surface); color: var(--heading); font-weight: 650; cursor: pointer; list-style: none; }
 .answer summary::-webkit-details-marker { display: none; }
 .answer summary .icon { margin-left: auto; }
-.answer[open] summary .icon { transform: rotate(180deg); }
+.answer[open]:not(.closing) summary .icon { transform: rotate(180deg); }
 .answer > div { position: relative; margin: 8px 0 10px 40px; padding: 16px 20px; border-radius: 8px 20px 20px; background: var(--surface); }
 .answer > div::before { content: ""; position: absolute; left: -20px; top: -8px; width: 12px; height: 32px; border: solid color-mix(in srgb, var(--heading) 24%, transparent); border-width: 0 0 2px 2px; border-bottom-left-radius: 12px; }
-.answer::details-content { display: flow-root; }
+.answer { display: flow-root; }
 
 /* Copy. Both words hold the space, so the button never changes width. */
 .copy { display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 8px; }
@@ -51,9 +51,6 @@
   .choice-mark { transition: transform 240ms var(--settle), width 240ms var(--settle), height 240ms var(--settle); }
   .choice:not(.moved) .choice-mark { transition: none; }
   .answer summary .icon { transition: transform 220ms var(--settle); }
-  .answer { interpolate-size: allow-keywords; }
-  .answer::details-content { height: 0; opacity: 0; overflow: clip; transition: height 280ms var(--settle), opacity 180ms, content-visibility 280ms allow-discrete; }
-  .answer[open]::details-content { height: auto; opacity: 1; }
   .copy :is(.before, .after) { transition: opacity 140ms, transform 180ms var(--settle); }
   .toast { transition: opacity 240ms, transform 280ms var(--settle); }
   @starting-style { .toast { opacity: 0; transform: translateY(16px) scale(.97); } }

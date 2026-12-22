@@ -49,6 +49,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | Pill text was too faint to read | The page's link and small text colors won over the pill's own | Give a button its own text color, and measure it on every page that shows it |
 | Wordmark files would not open | A web font address inside the SVG held a bare `&` | Use outlines, and open every kit file before release |
 | "Reduced motion passes" was only read in the code | The browser tool could not switch it on | `audit.mjs` switches it on for real |
+| Answers snapped open on iPhone and were smooth on a computer | The movement used `::details-content` and `interpolate-size`, which Safari didn't have | Move the height with `element.animate`, as `folds()` does. Look at which browsers have a feature before you rely on it |
+| A picture looked fine and its words were too faint | We checked only for words that touch something | Measure every word against the real pixels behind it |
 | Labels never showed when pointing at an icon | A part with `opacity: 0` lay on top. It was invisible, but it still caught the mouse and the keyboard | Hide it with `visibility: hidden` too. Ask `document.elementsFromPoint` what is on top |
 | A clip never started on some phones | The phone said it could play the first file, and then couldn't | Name the codec in `type`, and switch to the other file on an error or a long wait |
 | A style changed something far away | Two parts shared a short class name, such as `next`, `done` or `tick` | Give each part its own prefix |

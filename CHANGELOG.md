@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.8.0 - 23 December 2026
+
+- **A standard for the Shots page.** Tabs for landscape, portrait, square and carousel, several sizes for each, one picture in every style, and at least two carousels in three shapes.
+- **Every picture explains itself:** what it is, who made it and where to find it.
+- Ready code for the page: tabs, sizes, resizing in the browser, and one file for a whole carousel.
+- **Answers open and close smoothly in every browser,** iPhone too, and turn around when pressed halfway.
+- The Chrome helper tries again when a busy computer refuses a capture.
+
 ## 1.7.0 - 23 December 2026
 
 - **Design score.** Every design page now shows a score out of 100 with its evidence. The build works it out from `src/checks.json`. Untested checks earn nothing, and a check can't pass without evidence.
