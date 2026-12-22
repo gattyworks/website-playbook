@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.2.0 - 23 December 2026
+
+- **Nudge**, the original Shift Nudge skill by MDS, is included unchanged under its own license.
+- **Reviews** now use Nudge while designing, and our tested sixteen principles before release.
+- **The design prompt** we use to build a /design page is included.
+- `NOTICE.md` lists other people's work and its terms.
+
 ## 1.1.0 - 23 December 2026
 
 - **Works in Codex** and other agents, as well as Claude Code.

@@ -68,7 +68,7 @@ For a site on another stack, keep that stack. Take the pieces you need from the 
 ## Finding the skills a step names
 
 1. If the skill is in this session's list, load it.
-2. `sixteen-principles` and `app-store-screenshots` come with this playbook, in the folders beside this one.
+2. `nudge`, `sixteen-principles` and `app-store-screenshots` come with this playbook, in the folders beside this one.
 3. For any other, look for `<name>/SKILL.md` under `.agents/skills` or `.claude/skills` in the project, and read that file.
 4. If it is nowhere, tell the owner once where to get it ([10-reviews.md](references/10-reviews.md) has the links). Do not install it yourself. Carry on, use the checklist in the step's reference and write "not reviewed with <name>". Do not make up what the skill would have said.
 

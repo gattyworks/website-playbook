@@ -75,7 +75,8 @@ Say any of these in a website project:
 | "Apply the playbook." | The full run, from the first look to release |
 | "What does this site still need?" | A check and a list |
 | "Apply the playbook, step 4 only." | Only the blog |
-| "Review this page with the 16 principles." | Only the design review |
+| "What looks off on this page?" | Design feedback, while you are still designing |
+| "Review this page with the 16 principles." | A tested review, before release |
 | "Make App Store screenshots for my app." | Only the pictures |
 
 Your agent keeps a record in `docs/playbook.md` in your project, so the next session carries on where this one stopped.
@@ -100,12 +101,15 @@ Every step says **when to skip it** and **when it is done**. There is also a lis
 
 Every site shares one skeleton. The header, menu, first screen, shapes and movement are [choices you make each time](skills/apply/references/choices.md), so no two sites look alike. There are no finished looks to copy, on purpose.
 
+Only want a design page? Paste the [design prompt](skills/apply/templates/design-prompt.md) into any AI agent.
+
 ## The skills
 
 | Skill | What it does |
 | --- | --- |
 | [Website playbook](skills/apply/SKILL.md) | The eleven steps |
-| [Sixteen principles](skills/sixteen-principles/SKILL.md) | A design review with evidence for each point. In Claude Code it can also run as a separate reviewer |
+| [Nudge](skills/nudge/SKILL.md) | The original Shift Nudge skill by MDS. Says what looks off in a design, and asks good questions |
+| [Sixteen principles](skills/sixteen-principles/SKILL.md) | Our tests for the same 16 principles, with evidence for each. In Claude Code it can also run as a separate reviewer |
 | [App store screenshots](skills/app-store-screenshots/SKILL.md) | ASO Shots by ceorkm. Copy, 18 styles and exact store sizes |
 
 ## Tools
@@ -163,7 +167,7 @@ Found a mistake that could happen on any site? That is the best thing to send. S
 ## Credits
 
 - [App store screenshots](skills/app-store-screenshots) is a full copy of the skill in [aso-shots](https://github.com/ceorkm/aso-shots) by ceorkm, kept under its [MIT license](skills/app-store-screenshots/LICENSE). Our picture step follows its process.
-- The 16 review principle names come from the public [Shift Nudge](https://shiftnudge.com/skill) list. The tests are ours.
+- [Nudge](skills/nudge) is the original skill from [shiftnudge.com/skill](https://shiftnudge.com/skill), © 2026 Studio MDS, LLC, shared unchanged. It has its own terms and can't be sold. Our sixteen principles review uses the same names with our own tests.
 - Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
 
-[MIT](LICENSE) © 2026 [GattyWorks](https://gattyworks.com)
+[MIT](LICENSE), except the two folders in [NOTICE](NOTICE.md). © 2026 [GattyWorks](https://gattyworks.com)

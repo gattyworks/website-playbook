@@ -30,7 +30,7 @@ node ../scripts/blog.mjs http://localhost:4173/blog
 - Keep `SKILL.md` short. Detail belongs in a reference file.
 - No packages in the starter or the tools.
 - The starter stays plain. It is a base and not a style.
-- `skills/app-store-screenshots` is an unchanged copy. Send fixes to its author.
+- `skills/nudge` and `skills/app-store-screenshots` are unchanged copies. Never edit them. Send fixes to their authors.
 - No client names, keys, private addresses or invented results.
 - Say what you tested, and in which browser.
 
