@@ -15,6 +15,7 @@ Ready parts in [`components/`](../components). Plain CSS and JavaScript, no libr
 | Leaving is shorter | About half the time and half the distance |
 | Things that arrive together follow each other | 55 to 75ms apart, under half a second in total |
 | One highlight | It glides between choices. It does not fade out and in |
+| **Everything that opens also closes smoothly** | Answers, menus, pop-ups, tabs and lists. 280 to 320ms to open, about 220ms to close. When one closes as another opens, both move together. Check it in Safari too |
 | Nothing jumps | Hold the space first: both words in a copy button, a picture's width and height, digits of equal width |
 | Corners fit inside each other | Inner radius = outer radius minus the gap |
 | Shadows mean floating | Menus, dialogs and messages only. Cards use a color or a thin line |
@@ -28,7 +29,7 @@ Ready parts in [`components/`](../components). Plain CSS and JavaScript, no libr
 | --- | --- | --- |
 | `.press` | Any button or card you can press | parts.css |
 | `.choice` | One of two to five options that all fit | parts |
-| `.answer` | Questions. The answer is its own card, tucked in below | parts.css |
+| `.answer` | Questions. The answer is its own card, tucked in below. `folds()` makes it open and close smoothly in every browser | parts |
 | `.copy` | Code, colors, links | parts |
 | `say()` | A short message, with Undo where it helps. It waits while someone reads it | parts.js |
 | `.count-up` | One true number that matters. Not a row of them | parts |

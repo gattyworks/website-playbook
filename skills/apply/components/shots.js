@@ -18,7 +18,7 @@
     tab.onkeydown = ({ key }) => { const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[key]; if (to !== undefined) pick((to + tabs.length) % tabs.length, true); };
   });
   const wanted = panels.findIndex((panel) => "#" + panel.id === location.hash);
-  if (wanted > 0) { pick(wanted); scrollTo({ top: 0, behavior: "instant" }); }
+  if (wanted > 0) { pick(wanted); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); }
 
   const box = document.querySelector("#sizes"), list = box.querySelector(".size-list"), said = box.querySelector(".saved");
   // Draws the picture at the size asked for. A different shape is cut evenly from both edges.

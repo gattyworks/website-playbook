@@ -79,5 +79,22 @@ try {
     return out;
   });
   assert.deepEqual(faults, []);
+  // An answer grows step by step, turns around halfway, and closes the one beside it.
+  const fold = await page.run(async () => {
+    document.documentElement.style.fontSize = "";
+    const [one, two] = document.querySelectorAll("details.answer"), rest = (ms) => new Promise((done) => setTimeout(done, ms)), sizes = new Set(), shut = one.offsetHeight;
+    one.querySelector("summary").click();
+    for (const end = performance.now() + 900; performance.now() < end; await new Promise(requestAnimationFrame)) sizes.add(one.offsetHeight);
+    const full = one.offsetHeight;
+    two.querySelector("summary").click();
+    await rest(1200);
+    const swapped = !one.open && two.open;
+    two.querySelector("summary").click();
+    await rest(30);
+    two.querySelector("summary").click();
+    await rest(1200);
+    return { grew: full > shut + 20, steps: sizes.size, swapped, turned: two.open };
+  });
+  assert.ok(fold.grew && fold.steps > 3 && fold.swapped && fold.turned, "answers: " + JSON.stringify(fold));
   console.log("Components: all checks pass");
 } finally { await browser.close(); server.close(); }
