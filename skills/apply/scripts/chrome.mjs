@@ -15,13 +15,14 @@ const places = [
   "/usr/bin/chromium-browser",
 ];
 
-export async function launch() {
+// software: draw WebGL without a graphics card. Only for pages you made yourself.
+export async function launch({ software = false } = {}) {
   const binary = places.find((path) => path && existsSync(path));
   if (!binary) throw Error("Chrome was not found. Set CHROME to its full path.");
   const profile = mkdtempSync(join(tmpdir(), "playbook-chrome-"));
   const child = spawn(binary, [
     "--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile,
-    "--no-first-run", "--enable-gpu", "--no-default-browser-check", "--hide-scrollbars",
+    "--no-first-run", "--enable-gpu", "--no-default-browser-check", "--hide-scrollbars", ...(software ? ["--enable-unsafe-swiftshader"] : []),
     // A tab behind another one barely draws, so screenshots and animations stall.
     "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding", "about:blank",
   ], { stdio: ["ignore", "ignore", "pipe"] });

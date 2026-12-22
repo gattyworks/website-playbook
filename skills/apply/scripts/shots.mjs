@@ -14,7 +14,7 @@ const config = (await import(pathToFileURL(file).href)).default;
 const sizes = { story: [1080, 1920], square: [1080, 1080], wide: [1920, 1080], preview: [1200, 630], ...config.sizes };
 const backdrop = readFileSync(new URL("backdrop.js", import.meta.url), "utf8");
 const escape = (text) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-const browser = await launch();
+const browser = await launch({ software: true });
 const problems = [], notes = [], made = [];
 try {
   // 1. Photograph each part of the site at three times its size, with nothing behind it.

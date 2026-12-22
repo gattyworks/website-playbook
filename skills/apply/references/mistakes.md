@@ -16,6 +16,7 @@ Each one happened to us, or came close enough that the code now guards against i
 | What happened | Why | Now |
 | --- | --- | --- |
 | A toy covered a word, and all checks passed | The script checked edges and not overlaps | `shots.mjs` reports each overlap, and a person looks at every picture |
+| The glow failed on a test server | It has no graphics card | The picture tool turns on software drawing |
 | Dark shapes vanished on the dark version | One transparent cutout used on every background | Check each picture on each background |
 | Large downloads were blurry | A small file was enlarged | Keep a double-size source. Size an SVG before drawing it |
 | An old logo stayed after release | The same file name was cached | The build adds a content hash to each address. The font preload and the CSS must use the same one |
