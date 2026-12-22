@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
-## Unreleased
+## 1.4.0 - 23 December 2026
 
 - **Copy prompt** is an optional pop-up on the design page. Turn it off, let it open an email draft, or save requests with a form. GattyWorks projects use the form with Metrics.
 - A preview of the form never writes to live records.
