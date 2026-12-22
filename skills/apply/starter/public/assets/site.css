@@ -120,3 +120,10 @@ html:has(dialog[open]) { overflow: hidden; }
   }
 }
 @media (forced-colors: active) { .bars i { background: ButtonText; } .button { border-color: ButtonText; } }
+
+/* A button that fills while it sends. The fill carries the same words, so they change color exactly where the edge passes. */
+:where(button):has(> .filling) { position: relative; overflow: hidden; } .filling { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--accent); color: white; clip-path: inset(0 100% 0 0); }
+/* The thank-you starts with a green check. */
+.sent::before { content: ""; display: block; width: 56px; aspect-ratio: 1; margin: 0 auto 14px; border-radius: 50%; background: #17a35b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M29 52 44 67 72 36' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover; }
+.sent { text-align: center; font-weight: 650; color: var(--heading); }
+.hidden-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -22,6 +22,9 @@ For small parts and loaders, use [components.md](components.md). Then go through
 
 Starter: `src/layout.html`, `site.css`, `ui.js`, `size-menu.js`. Set choices, links and contacts in `site.json`.
 
+## Links that leave
+A link to another service, such as GitHub or WhatsApp, opens in a new tab, so people don't lose their place. Links between the owner's own sites stay in the same tab. The starter's build does this, and tells screen readers. List the owner's other sites in `site.json` as `ours`.
+
 ## Large downloads
 Resizing up makes a blurry picture. Save a double-size file beside each picture and use that for the large choices. Give an SVG its final width before drawing it to PNG. Keep the longest side to 4096px.
 

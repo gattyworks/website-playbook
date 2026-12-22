@@ -125,3 +125,9 @@ test("the starter was made yours before release", { skip: site.origin === "https
   assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);
   assert.notEqual(JSON.parse(readFileSync("src/tokens.json", "utf8")).primitive.mark?.$value, "#2457d6", "Choose this brand's own color");
 });
+test("links to other services open in a new tab", () => {
+  const { origin, ours = [] } = JSON.parse(readFileSync("site.json", "utf8")), own = [new URL(origin).hostname, ...ours];
+  for (const name of readdirSync("dist", { recursive: true }).filter((n) => n.endsWith(".html")))
+    for (const [link, attributes, host] of readFileSync("dist/" + name, "utf8").matchAll(/<a ([^>]*?href="https?:\/\/([^"\/?#]+)[^>]*)>/g))
+      if (!own.some((o) => host === o || host.endsWith("." + o)) && !attributes.includes("data-same")) assert.match(attributes, /target="_blank"/, name + " " + link);
+});

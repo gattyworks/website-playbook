@@ -16,6 +16,8 @@
 .button > .busy-label { display: inline-flex; align-items: center; gap: 8px; }
 .button:is(.spinning, .done) > .busy-label { opacity: 0; }
 
+/* A button that fills while it sends. The fill carries the same words, so they change color exactly where the edge passes. */
+:where(button):has(> .filling) { position: relative; overflow: hidden; } .filling { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: var(--accent); color: white; clip-path: inset(0 100% 0 0); }
 .progress { display: grid; gap: 8px; font-size: .9375rem; }
 .progress-track { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--heading) 11%, var(--canvas)); }
 .progress-track i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: translateX(calc(-100% + var(--done, 0) * 100%)); }

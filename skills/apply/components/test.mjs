@@ -79,6 +79,9 @@ try {
     return out;
   });
   assert.deepEqual(faults, []);
+  await page.run(() => document.getElementById("send").click());
+  await until(() => { const layer = document.querySelector("#send .filling"); return layer && parseFloat(getComputedStyle(layer).clipPath.split(" ")[1]) < 70; }, "the button fills while it sends");
+  await until(() => !document.querySelector(".filling") && document.getElementById("send").textContent.includes("Thank you"), "the full button turns into a thank-you");
   // An answer grows step by step, turns around halfway, and closes the one beside it.
   const fold = await page.run(async () => {
     document.documentElement.style.fontSize = "";

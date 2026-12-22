@@ -1,5 +1,22 @@
 // Asks for an email address, checks for bots with Turnstile, then records one request.
 // Nothing outside this site loads until someone presses send.
+// Fills a button from left to right while something is being sent. It moves at the usual pace, waits near the end
+// if it takes longer, and only reaches the end when the work is really done.
+function fill(button, words, usual = 2600) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return async () => {};
+  const layer = Object.assign(document.createElement("span"), { className: "filling", textContent: words }), at = (left) => ({ clipPath: `inset(0 ${left}% 0 0)` });
+  layer.setAttribute("aria-hidden", "true");
+  button.append(layer);
+  let move = layer.animate([at(100), at(14)], { duration: usual, easing: "cubic-bezier(.3, .45, .45, 1)", fill: "forwards" });
+  move.onfinish = () => { move = layer.animate([at(14), at(3)], { duration: usual * 5, easing: "ease-out", fill: "forwards" }); };
+  return async (worked) => {
+    const now = { clipPath: getComputedStyle(layer).clipPath };
+    move.onfinish = null;
+    await layer.animate([now, at(worked ? 0 : 100)], { duration: 260, easing: "ease-out", fill: "forwards" }).finished;
+    if (worked) await new Promise((done) => setTimeout(done, 140));
+    layer.remove();
+  };
+}
 {
   const box = document.querySelector("#request"), form = box.querySelector("form");
   const submit = form.querySelector('[type="submit"]'), status = box.querySelector('[role="status"]');
@@ -25,7 +42,10 @@
     const timer = setTimeout(abort, 60000);
     box.addEventListener("close", abort, { once: true });
     submit.disabled = true;
-    status.textContent = "Sending…";
+    status.textContent = "";
+    status.classList.remove("sent");
+    const end = fill(submit, "Sending…");
+    let worked = false;
     try {
       await Promise.race([loadCheck(), stopped]);
       const turnstile = await Promise.race([verify(), stopped]);
@@ -35,13 +55,17 @@
       });
       // Say thank you only after the server says it saved the request.
       if (!response.ok || (await response.json()).ok !== true) throw Error("Not saved");
+      worked = true;
+      await end(true);
       form.reset();
       form.hidden = true;
       fallback.hidden = true;
-      status.textContent = "Got it. We’ll email you.";
+      status.classList.add("sent");
+      status.textContent = "Got it. We’ll email you. Thank you!";
     } catch {
       status.textContent = "That didn’t go through. Try again, or email us.";
     } finally {
+      if (!worked) await end(false);
       clearTimeout(timer);
       box.removeEventListener("close", abort);
       if (check.childElementCount) window.turnstile?.remove(check);
