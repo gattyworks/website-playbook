@@ -17,9 +17,23 @@
 ## For answers
 Put the answer in the first two sentences under a heading that is a real question. State facts with units, dates and places. Keep the business name, address and phone the same everywhere. Important words must be in the HTML and not appear only after a script runs. Pictures of text do not count.
 
+## Ask someone who knows nothing
+People paste links into ChatGPT and Claude and ask what they are. You can't judge that yourself, because you know the site too well.
+
+1. Before the test, write five lines: what it is, who it is for, the price, how to get it, and what is not proven.
+2. Send the `cold-reader` agent, which comes with this playbook, to the live address. If agents are not available, use a new session with nothing but the link.
+3. Compare its answer with your five lines. Fix the page wherever they differ. Don't tell machines one thing and people another.
+4. Run it again after the release.
+
+What it found on our own site:
+- Icons in a sentence vanished. "A playbook for [icons]" was read as "a playbook for ." Put the names in the text for screen readers and assistants.
+- A clever headline said nothing to a search engine. Keep it on the page, and let the title say what the thing is.
+- It asked what we had not said: does it work with Wix, what does it cost to run, which guides do you mean?
+- `llms.txt` should say how a **person** gets the thing, what the assistant may do for them and what it must leave to them.
+
 Never promise a ranking or a mention. Metadata makes a page eligible and nothing more.
 
 ## Done when
-The audit shows nothing above low for step 9. A test opens every sitemap address and follows every inside link. After release, the owner submits the sitemap in Search Console, since that is their account.
+The cold reader's answer matches your five lines. The audit shows nothing above low for step 9. A test opens every sitemap address and follows every inside link. After release, the owner submits the sitemap in Search Console, since that is their account.
 
 **Skills:** `searchfit-seo:on-page-seo`, `searchfit-seo:schema-markup`, `searchfit-seo:ai-visibility`, `accessible-content:link-text-design`.
