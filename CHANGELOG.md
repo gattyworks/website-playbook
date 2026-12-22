@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.5.0 - 23 December 2026
+
+- **The do-not-copy notice is for machines by default.** Visitors no longer see it. It stays in the page source, `llms.txt`, `robots.txt`, structured data and the brand kit. Set `protect.show` to `true` to show it to people as well.
+
 ## 1.4.0 - 23 December 2026
 
 - **Copy prompt** is an optional pop-up on the design page. Turn it off, let it open an email draft, or save requests with a form. GattyWorks projects use the form with Metrics.

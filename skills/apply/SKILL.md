@@ -37,7 +37,7 @@ The audit's verdict is a first guess. `do` means work was found. `check` means i
 | 4 | [Blog](references/04-blog.md) | Nobody will write. An empty blog looks abandoned | List, article, search, both layouts, art and side shapes work, and a scheduled post is 404 until its time |
 | 5 | [Motion](references/05-motion.md) | Never skip the reduced motion check | Each movement has a reason, can be interrupted, and stops with reduced motion |
 | 6 | [Images](references/06-images.md) | Never skip link previews. Story and square sizes are optional | A person looked at every picture, no picture covers a word, and each main page has its own preview |
-| 7 | [Policy pages](references/07-policies.md) | Keep Privacy if anything is recorded or sent. Skip pages no fact needs | Every sentence traces to a file, header or the owner's word, and the site says plainly whether it may be copied |
+| 7 | [Policy pages](references/07-policies.md) | Keep Privacy if anything is recorded or sent. Skip pages no fact needs | Every sentence traces to a file, header or the owner's word, and AI tools can read whether the site may be copied |
 | 8 | [Metrics and forms](references/08-forms.md) | No form and no analytics | One real request was sent on the live site and found in the records, with the owner's OK |
 | 9 | [Search and answer engines](references/09-search.md) | The site is private | Every public page has its own title, description, address and data, and a made up address returns 404 |
 | 10 | [Reviews](references/10-reviews.md) | Never. Scale it to the change | Each of the 16 principles has evidence, a result and a retest. Untested is written as untested |

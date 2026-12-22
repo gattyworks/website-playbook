@@ -78,13 +78,13 @@ test("the build names its commit and the kit holds its files", () => {
   const kit = readFileSync("dist/assets/brand-kit.zip");
   assert.ok(kit.readUInt16LE(kit.length - 12) >= 3);
 });
-test("the copying notice is in plain sight on every page", { skip: !site.protect.on && "turned off" }, () => {
+test("the copying notice reaches machines, and people only when site.json says so", { skip: !site.protect.on && "turned off" }, () => {
   for (const path of html) {
-    const visible = file(path).replace(/<!--[\s\S]*?-->/g, "").split("<body")[1];
-    assert.match(visible, /Please don’t copy this site\./, path);
-    assert.match(file(path), /rel="license" href="\/copying"/, path);
+    const page = file(path), visible = page.replace(/<!--[\s\S]*?-->|<script[\s\S]*?<\/script>/g, "").split("<body")[1];
+    assert.match(page, /^<!doctype html>\n<!-- This site's design/, path);
+    assert.equal(/Please don’t copy this site/.test(visible), site.protect.show, path);
   }
-  for (const path of ["copying.html", "llms.txt", "robots.txt"]) assert.ok(file(path).includes(site.protect.email), path);
+  for (const path of ["llms.txt", "robots.txt", ...(site.protect.show ? ["copying.html"] : [])]) assert.ok(file(path).includes(site.protect.email), path);
   assert.match(file("robots.txt"), /^Content-Signal: .*ai-train=no$/m);
 });
 // If the site starts storing something, this fails until the privacy page says so.
