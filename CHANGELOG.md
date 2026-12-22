@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.8.1 - 23 December 2026
+
+- The README shows eight of the pictures the playbook can make, in landscape and portrait.
+
 ## 1.8.0 - 23 December 2026
 
 - **A standard for the Shots page.** Tabs for landscape, portrait, square and carousel, several sizes for each, one picture in every style, and at least two carousels in three shapes.
