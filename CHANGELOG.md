@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.3.0 - 23 December 2026
+
+- **Glow.** Pictures can have a still, silky, grainy light behind the object, drawn by our own small shader in your colors.
+- **Carousels** are one wide strip cut into slides. A line, the glow and any object run from slide to slide, and the tool checks that they meet.
+- The picture tool now stops when words are too faint on a glow or when the line runs through them.
+
 ## 1.2.0 - 23 December 2026
 
 - **Nudge**, the original Shift Nudge skill by MDS, is included unchanged under its own license.

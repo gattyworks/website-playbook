@@ -136,8 +136,12 @@ Part of the result for a small test bakery with faults added on purpose:
 | --- | --- |
 | `audit.mjs` | Checks a site at five widths and says which steps apply |
 | `blog.mjs` | Uses a blog like a reader: search, layouts, Back and section links |
-| `shots.mjs` | Makes pictures from the real site, and reports anything that covers a word |
+| `shots.mjs` | Makes pictures from the real site: glowing backgrounds, and carousels with one line running through every slide. Reports anything that covers a word |
 | `live.mjs` | Compares the live site with the approved build, page by page |
+
+<img src="design/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
+
+A carousel made by `shots.mjs`. One line and one glow run through every slide.
 
 ## Starter site
 
