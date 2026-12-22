@@ -65,6 +65,8 @@ It photographs parts of the site, fits the words, checks edges, missing pictures
 ## Link previews
 Use a full `https://` address, 1200 × 630, JPEG or PNG and well under 600KB, with alt text. Apps keep old previews for days, so change the file name when the picture changes. Policy pages can share the home preview.
 
+Check the weight with [speed.md](speed.md).
+
 ## Done when
 A person has looked at every picture. Sizes are measured, not assumed. Previews load from the live address.
 

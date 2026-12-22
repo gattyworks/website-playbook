@@ -32,6 +32,24 @@ You are writing the policy pages for <site>, <what it is>.
 | Cookies | Only with several cookies. Otherwise use one paragraph in Privacy |
 | Refunds, data processing agreement | Only when you sell something, or handle customer data for others |
 
+## What each page covers
+Go through the list. Write a short section for each line that is true for this site, and leave out the rest. Cover a lot, in few words.
+
+- **Privacy:** who runs the site, what is recorded and when, why, contact drafts, visiting, cookies, who else sees it, other countries, how long, people's choices, children, safety, changes.
+- **Terms:** agreeing, what people get, parts made by others, what they make is theirs, tools they bring, no promises, responsibility, reuse, other names, forms, links out, paid work, changes, questions.
+- **Security:** a word to the finder, how to report, what to include, rules while looking, what it covers, what happens next, before going public, rewards.
+
+Ask the owner before you add a governing law, a time to reply, a delete date, or a promise not to take legal action.
+
+**Layout:** the title in the accent color. The updated date right under it, not at the end. A few of the site's own shapes beside it. "On this page" beside the text on a wide screen, folded above it on a phone.
+
+## A kind word to whoever finds a problem
+The person reading Security may be deciding what to do with what they found. Respect them, and remind them who gets hurt. This is ours:
+
+> If you got this far, you're good at this. You may well be the strongest one out there. The people who use our sites may not be. Right now they can't protect themselves from what you've found, and we're trying to do that for them. Tell us quietly, give us time to fix it, and you've helped protect every one of them.
+
+Be honest about rewards. If there is no program, say so and say why: "We can't promise one. We're a small team. If your report helps, we'll thank you, and we'll see if there's something we can offer." Use the owner's real reason.
+
 ## May people copy it?
 Most owners want the site found and quoted, but not cloned. Read [protect.md](protect.md) and set it up unless the owner says no.
 

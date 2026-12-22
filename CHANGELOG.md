@@ -5,6 +5,12 @@ Versions follow [semantic versioning](https://semver.org).
 ## 1.5.0 - 23 December 2026
 
 - **The do-not-copy notice is for machines by default.** Visitors no longer see it. It stays in the page source, `llms.txt`, `robots.txt`, structured data and the brand kit. Set `protect.show` to `true` to show it to people as well.
+- **The license is now MIT with the Commons Clause.** It is still free to use, change and share, for client work too. It can't be sold. Websites made with it can. Versions 1.4.0 and earlier stay under plain MIT.
+- **Components.** Ready parts that share one feel: choices, answers, copy, messages and arriving lines. No library.
+- **Loading.** One table picks the right loader. `bones.mjs` measures the real page and makes a placeholder of the same shape.
+- **Speed.** `speed.mjs` loads a page like a cheap phone, scrolls it and compares weight and smoothness with clear limits.
+- **Design guides.** Checks from the public guides of Apple, Google, IBM and Microsoft.
+- Policy pages have a layout, a fuller list of topics and kinder words for people who report a security problem.
 
 ## 1.4.0 - 23 December 2026
 

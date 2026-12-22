@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Components</title>
+<!-- Starter values, so this page works alone. A real site has its own tokens.css. -->
+<style>
+:root { --canvas: #fff; --surface: #eef0f3; --text: #4d525c; --heading: #16181d; --accent: #2457d6; --action: #16181d; --on-action: #fff; --radius-control: 14px; --radius-panel: 20px; --radius-pill: 999px; --font-display: system-ui, sans-serif; --font-text: system-ui, sans-serif; }
+</style>
+<link rel="stylesheet" href="../starter/public/assets/site.css">
+<link rel="stylesheet" href="load.css">
+<link rel="stylesheet" href="parts.css">
+<style>
+.demo { display: grid; gap: 20px; margin-top: 56px; }
+.demo > p { max-width: 58ch; }
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.demo-stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 24px; min-height: 340px; }
+.demo-stories article b { display: block; margin-top: 16px; color: var(--heading); }
+.demo-stories .art { aspect-ratio: 5 / 2; border-radius: 24px; background: var(--accent); }
+</style>
+</head>
+<body>
+<main class="page"><div class="wrap">
+<h1>Components</h1>
+<p class="lead">Each part works alone, uses the site’s own colors and has no library.</p>
+
+<section class="demo" id="loading"><h2>Loading</h2>
+<h3>Placeholder with the real shape</h3>
+<p>Quick work shows nothing. Slow work shows shapes measured from the real cards.</p>
+<div class="demo-row"><button class="button quiet" data-load="150">Quick, 0.15 seconds</button><button class="button quiet" data-load="2500">Slow, 2.5 seconds</button></div>
+<div class="demo-stories" id="stories"></div>
+<h3>Working button</h3>
+<div class="demo-row"><button class="button" id="save">Save changes</button><button class="button quiet" id="fail">Try something that fails</button><span id="said" role="status"></span></div>
+<h3>Work you can count</h3>
+<div id="bar"></div>
+<h3>Brand and pattern</h3>
+<div class="demo-row"><span class="spinner accent"></span><span class="logo-loader" style="--logo:url(../starter/public/assets/mark.svg)"></span><span class="tile-loader"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+</section>
+<section class="demo" id="parts"><h2>Parts</h2>
+<h3>One of a few</h3>
+<fieldset class="choice"><legend class="wait-words">Layout</legend><label><input type="radio" name="layout" checked>List</label><label><input type="radio" name="layout">Blocks</label><label><input type="radio" name="layout">Timeline</label></fieldset>
+<h3>Questions</h3>
+<div>
+<details class="answer" name="demo"><summary>Is it free?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div>Yes. The answer is its own card, tucked in below the question.</div></details>
+<details class="answer" name="demo" style="margin-top:8px"><summary>Can it turn around halfway?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div>Yes. Press it again while it opens.</div></details>
+</div>
+<h3>Copy and messages</h3>
+<div class="demo-row"><button class="button quiet press copy" type="button" data-copy="#2457d6"><span aria-hidden="true"><svg class="icon before" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><svg class="icon after" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span><span class="before">Copy color</span><span class="after">Copied</span></span></button><button class="button quiet press" type="button" id="undo">Remove a link</button><b class="count-up" style="font-size:2rem;color:var(--heading)">1,240</b></div>
+</section>
+</div></main>
+<script type="module">
+import { wait, busy, progress } from "./load.js";
+import { choices, copies, counts, say } from "./parts.js";
+choices(); copies(); counts();
+document.getElementById("undo").onclick = () => say("Link removed", { action: "Undo", run: () => say("It’s back") });
+const later = (ms, value) => new Promise((done) => setTimeout(done, ms, value));
+const shapes = await (await fetch("example-bones.json")).json(), list = document.getElementById("stories");
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-load]");
+  if (!button) return;
+  list.replaceChildren();
+  await wait(list, later(+button.dataset.load), { bones: shapes.story, count: 3, label: "Loading stories" });
+  list.innerHTML = "<article><div class=art></div><b>A story that has arrived</b></article>".repeat(3);
+});
+document.getElementById("save").onclick = (event) => busy(event.currentTarget, () => later(1600), { label: "Saving", done: "Saved" });
+document.getElementById("fail").onclick = (event) => busy(event.currentTarget, () => later(900).then(() => { throw Error(); })).catch(() => { document.getElementById("said").textContent = "It didn’t save. Try again."; });
+const bar = progress(document.getElementById("bar"), "Sending 5 photos");
+bar.set(2 / 5, "2 of 5 photos sent");
+</script>
+</body>
+</html>
