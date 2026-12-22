@@ -19,6 +19,8 @@ The process follows [aso-shots](https://github.com/ceorkm/aso-shots) (MIT, by ce
 | Wide | 1920 × 1080 | Slides and headers |
 | Article art | 1200 × 480 | Blog list and article |
 
+For a page where people can save pictures, follow [shots-page.md](shots-page.md). It has the tabs, sizes, styles and carousels every site should have.
+
 ## Rules
 - One idea and one colored line in each picture. Three to five words, benefit first.
 - Claims are true. No invented ratings, users or logos.
