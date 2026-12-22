@@ -32,6 +32,9 @@ You are writing the policy pages for <site>, <what it is>.
 | Cookies | Only with several cookies. Otherwise use one paragraph in Privacy |
 | Refunds, data processing agreement | Only when you sell something, or handle customer data for others |
 
+## May people copy it?
+Most owners want the site found and quoted, but not cloned. Read [protect.md](protect.md) and set it up unless the owner says no.
+
 ## Easy to miss
 - The host: IP address, bot checks, cookies it may set and error reports (`nel` and `report-to` headers).
 - Analytics added by the host's dashboard and not by your code.

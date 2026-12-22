@@ -2,7 +2,7 @@
 
 **Goal:** a look that belongs to this business, written once in tokens and shown on a public /design page.
 
-Read [two-brands.md](two-brands.md) first.
+Read [two-brands.md](two-brands.md) first, then make the choices in [choices.md](choices.md).
 
 ## Find the look
 1. Start from the thing itself: the product, tool, place, material or action. Fidgets came from one glass switch. The Ads Manager came from a mark made of four bars.

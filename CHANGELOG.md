@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.1.0 - 23 December 2026
+
+- **Works in Codex** and other agents, as well as Claude Code.
+- **Sixteen principles** is now a full skill, with a separate reviewer in Claude Code.
+- **App store screenshots** is included, copied from aso-shots by ceorkm under its MIT license.
+- **Choices.** One skeleton, and a page of choices for the header, menu, first screen and more.
+- **Do not copy.** The starter can tell people and AI tools, in plain sight, that a site is not licensed for copying. The playbook also tells agents not to clone other people's sites.
+- The README has no badges.
+
 ## 1.0.0 - 23 December 2026
 
 First public release.

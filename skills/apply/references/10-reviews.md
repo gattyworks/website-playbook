@@ -13,7 +13,7 @@
 Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).
 
 ## The 16 principles
-Names from the public [Shift Nudge list](https://shiftnudge.com/skill). The tests are ours. If the project has an `interface-principles` skill, use that.
+**Run the `sixteen-principles` skill**, which comes with this playbook. For a new site or a release, let a fresh reviewer do it: in Claude Code use the `design-reviewer` agent, and elsewhere start a new session with only that skill and the address. The names come from the public [Shift Nudge list](https://shiftnudge.com/skill). The tests are ours. In short:
 
 1. **Typography.** The right font loaded, line breaks read well, and text at 200% does not clip. The audit doubles the text size at 390px. Sizes set in `px` ignore a reader's browser setting, so use `rem`.
 2. **Grids.** Edges line up. No sideways scroll at any width.
@@ -49,7 +49,7 @@ Use a separate agent for each on the same commit, and do not share scores betwee
 - **Business owner.** Do I understand the offer, and does the main action really work?
 
 ## Skills
-These are made by other people and installed separately. `better-*` is in [jakubkrehel/skills](https://github.com/jakubkrehel/skills). `anti-ai-slop-ui` is in [rwcod/anti-ai-slop-ui](https://github.com/rwcod/anti-ai-slop-ui). Names with a colon, such as `design-systems:design-token`, come from Claude Code plugins. The playbook works without them and says what was not reviewed.
+`sixteen-principles` is included. The ones below are made by other people and installed separately. `better-*` is in [jakubkrehel/skills](https://github.com/jakubkrehel/skills). `anti-ai-slop-ui` is in [rwcod/anti-ai-slop-ui](https://github.com/rwcod/anti-ai-slop-ui). Names with a colon, such as `design-systems:design-token`, come from Claude Code plugins. The playbook works without them and says what was not reviewed.
 
 | Skill | Use it for | Keep as evidence |
 | --- | --- | --- |

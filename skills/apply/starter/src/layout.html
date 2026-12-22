@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+{{notice}}<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -14,6 +14,7 @@
     <meta property="og:description" content="{{description}}" />
     {{social}}
     <link rel="icon" href="/assets/mark.svg" />
+    {{license}}
     <link rel="alternate" type="application/rss+xml" title="{{name}}" href="/feed.xml" />
     <link rel="stylesheet" href="/assets/tokens.css" />
     <link rel="stylesheet" href="/assets/site.css" />
@@ -34,7 +35,7 @@
         <nav aria-label="Pages">{{nav}}</nav>
         <button class="button" type="button" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button>
         <nav class="footer-slim" aria-label="Policies">{{policies}}</nav>
-        <small>© {{year}} {{owner}}</small>
+        <small>© {{year}} {{owner}}.{{footerNotice}}</small>
       </div>
     </footer>
     <dialog id="menu" class="sheet-dialog menu-dialog" aria-label="Menu">
