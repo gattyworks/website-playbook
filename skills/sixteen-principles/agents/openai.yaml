@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sixteen Principles Review"
+  short_description: "Review an interface with evidence"
+  default_prompt: "Use $sixteen-principles to review this page on phone and desktop."

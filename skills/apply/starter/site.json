@@ -12,5 +12,6 @@
     { "label": "I have a project in mind", "subject": "A project", "message": "Hi, I found your site and I have a project in mind. Can we talk?" },
     { "label": "I have a question", "subject": "A question", "message": "Hi, I found your site and I have a question." }
   ],
+  "protect": { "on": true, "holder": "Your Business", "email": "hello@example.com" },
   "request": { "endpoint": "", "sitekey": "", "project": "" }
 }

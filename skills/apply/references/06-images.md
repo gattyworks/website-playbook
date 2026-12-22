@@ -2,7 +2,7 @@
 
 **Goal:** pictures of the real thing that make sense at thumbnail size.
 
-The process follows [aso-shots](https://github.com/ceorkm/aso-shots) (MIT, by ceorkm), adapted from app stores to websites. Nothing from that project is copied here.
+The process follows [aso-shots](https://github.com/ceorkm/aso-shots) (MIT, by ceorkm), adapted from app stores to websites. **For App Store or Google Play pictures, use the full skill**, which comes with this playbook as `app-store-screenshots`. It has 18 styles, copy rules and exact store sizes.
 
 ## Process
 1. **Words first.** Write a table: picture, one idea, headline, small line. Agree it with the owner before designing.
@@ -42,4 +42,4 @@ Use a full `https://` address, 1200 × 630, JPEG or PNG and well under 600KB, wi
 ## Done when
 A person has looked at every picture. Sizes are measured, not assumed. Previews load from the live address.
 
-**Skills:** `aso-shots`, if installed, for real app store sets.
+**Skills:** `app-store-screenshots`, included, for app stores and for ideas on headlines and styles.

@@ -1,0 +1,20 @@
+{
+  "name": "website-playbook",
+  "version": "1.1.0",
+  "description": "Step by step playbook for building and checking a website. Includes a starter site, checking tools, a 16-point design review and app store screenshots.",
+  "author": { "name": "GattyWorks", "url": "https://gattyworks.com" },
+  "homepage": "https://github.com/gattyworks/website-playbook",
+  "repository": "https://github.com/gattyworks/website-playbook",
+  "license": "MIT",
+  "keywords": ["website", "design", "blog", "review", "launch"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Website Playbook",
+    "shortDescription": "Build and check a website, step by step",
+    "longDescription": "Eleven steps from understanding the business to a checked release, with a starter site, checking tools, a 16-point design review and app store screenshots.",
+    "developerName": "GattyWorks",
+    "category": "Design",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Apply the website playbook to this site.", "What does this website still need?", "Review this page with the 16 principles."]
+  }
+}

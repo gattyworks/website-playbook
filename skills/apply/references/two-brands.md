@@ -34,6 +34,8 @@ Open both before designing: [Fidgets](https://fidgets.abhiigatty.com/design) and
 Fill in the last column with the owner. **If more than three rows match a site we already made, choose again.** Two sites side by side should look like two companies with the same standards.
 
 ## Do not carry over
+Both sites are protected. Look, learn and leave everything there.
+
 Orange on charcoal. The six-color shape set. Stacked letters. Glass toys. The big footer wordmark, unless the name earns it. Those exact slogans. The credit line, unless it is your own project.
 
 ## Slop test

@@ -5,45 +5,62 @@
   <img src="design/banner-light.png" alt="Website playbook. Eleven steps from idea to live." width="100%">
 </picture>
 
-<br><br>
+<br>
 
-[![Release](https://img.shields.io/github/v/release/gattyworks/website-playbook?color=2457d6&label=release)](https://github.com/gattyworks/website-playbook/releases)
-[![Tests](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml/badge.svg)](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-16181d)](LICENSE)
+**Build websites the way we do at [GattyWorks](https://gattyworks.com).**<br>
+A set of skills for Claude Code, Codex and other AI agents.
 
-**A [Claude Code](https://claude.com/claude-code) plugin that builds and checks websites the way we do at [GattyWorks](https://gattyworks.com).**
-
-[Install](#install) · [Use](#use) · [The steps](#the-steps) · [Tools](#tools) · [Starter site](#starter-site) · [Limits](#limits)
+[Install](#install) · [Use](#use) · [The steps](#the-steps) · [The skills](#the-skills) · [Tools](#tools) · [Starter site](#starter-site) · [Limits](#limits)
 
 </div>
 
-Open a website project and say **"apply the playbook"**. Claude looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
+Open a website project and say **"apply the playbook"**. Your agent looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
 
 It comes from two sites we finished: [Fidgets](https://fidgets.abhiigatty.com), which is dark and playful, and [GattyWorks Ads Manager](https://ads.gattyworks.com), which is white and calm. They share a way of working and look nothing alike. Yours should look like neither.
 
+> [!NOTE]
+> The playbook and its starter are free to use. Those two sites are not. Please learn from them and don't copy them. If you want something like them, [ask us to build it](mailto:hello@gattyworks.com).
+
 ## Install
 
-You need Claude Code, [Node 22](https://nodejs.org) or later and Chrome.
+You need an AI agent, [Node 22](https://nodejs.org) or later and Chrome.
+
+**Claude Code**
 
 ```sh
 claude plugin marketplace add gattyworks/website-playbook
 claude plugin install website-playbook@website-playbook
 ```
 
-Start a new session, and it is there in every project.
+**Codex**
+
+```sh
+codex plugin marketplace add gattyworks/website-playbook
+codex plugin add website-playbook@website-playbook
+```
+
+**Cursor, Gemini CLI and others**
+
+```sh
+npx skills add gattyworks/website-playbook
+```
+
+Start a new session, and it is there.
 
 <details>
 <summary>Update, remove or try it without installing</summary>
 
 ```sh
-# Update
+# Claude Code: update, then remove
 claude plugin marketplace update website-playbook
 claude plugin update website-playbook@website-playbook
-
-# Remove
 claude plugin uninstall website-playbook@website-playbook
 
-# Try a downloaded copy for one session
+# Codex: update, then remove
+codex plugin marketplace upgrade website-playbook
+codex plugin remove website-playbook@website-playbook
+
+# Claude Code: try a downloaded copy for one session
 claude --plugin-dir path/to/website-playbook
 ```
 
@@ -58,9 +75,10 @@ Say any of these in a website project:
 | "Apply the playbook." | The full run, from the first look to release |
 | "What does this site still need?" | A check and a list |
 | "Apply the playbook, step 4 only." | Only the blog |
-| `/website-playbook:apply http://localhost:4173` | The same, by command |
+| "Review this page with the 16 principles." | Only the design review |
+| "Make App Store screenshots for my app." | Only the pictures |
 
-Claude keeps a record in `docs/playbook.md` in your project, so the next session carries on where this one stopped.
+Your agent keeps a record in `docs/playbook.md` in your project, so the next session carries on where this one stopped.
 
 ## The steps
 
@@ -80,9 +98,19 @@ Claude keeps a record in `docs/playbook.md` in your project, so the next session
 
 Every step says **when to skip it** and **when it is done**. There is also a list of [mistakes that cost us time](skills/apply/references/mistakes.md).
 
+Every site shares one skeleton. The header, menu, first screen, shapes and movement are [choices you make each time](skills/apply/references/choices.md), so no two sites look alike. There are no finished looks to copy, on purpose.
+
+## The skills
+
+| Skill | What it does |
+| --- | --- |
+| [Website playbook](skills/apply/SKILL.md) | The eleven steps |
+| [Sixteen principles](skills/sixteen-principles/SKILL.md) | A design review with evidence for each point. In Claude Code it can also run as a separate reviewer |
+| [App store screenshots](skills/app-store-screenshots/SKILL.md) | ASO Shots by ceorkm. Copy, 18 styles and exact store sizes |
+
 ## Tools
 
-They work without Claude too, and install nothing.
+They work without an agent too, and install nothing.
 
 ```sh
 node skills/apply/scripts/audit.mjs https://example.com
@@ -111,7 +139,7 @@ Part of the result for a small test bakery with faults added on purpose:
 
 <img src="design/starter.png" alt="The starter site's blog on a computer, and an article on a phone" width="100%">
 
-A small working site to copy, in plain HTML, CSS and JavaScript. It has a blog with search, a design guide, contact choices, size downloads, an email form and scheduled posts that stay private until their time.
+A small working site to copy, in plain HTML, CSS and JavaScript. It has a blog with search, a design guide, contact choices, size downloads, an email form and scheduled posts that stay private until their time. It can also tell people and AI tools, in plain sight, that your site [is not for copying](skills/apply/references/protect.md).
 
 ```sh
 cd skills/apply/starter
@@ -124,6 +152,7 @@ It is plain on purpose. Its tests fail if you give it a real address and leave t
 
 - The tools can't judge looks or truth. A person still has to look.
 - Everything was tested in Chrome. Safari, Firefox, real phones and screen readers are untested.
+- A do-not-copy notice asks. Nothing can stop a screenshot.
 - Policy pages are careful writing and not legal advice.
 - Scheduled posts are built for Cloudflare Workers. Another host needs its own version.
 
@@ -133,10 +162,8 @@ Found a mistake that could happen on any site? That is the best thing to send. S
 
 ## Credits
 
-- The picture process follows [aso-shots](https://github.com/ceorkm/aso-shots) (MIT) by ceorkm.
+- [App store screenshots](skills/app-store-screenshots) is a full copy of the skill in [aso-shots](https://github.com/ceorkm/aso-shots) by ceorkm, kept under its [MIT license](skills/app-store-screenshots/LICENSE). Our picture step follows its process.
 - The 16 review principle names come from the public [Shift Nudge](https://shiftnudge.com/skill) list. The tests are ours.
 - Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
-
-None of their files are included.
 
 [MIT](LICENSE) © 2026 [GattyWorks](https://gattyworks.com)
