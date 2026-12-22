@@ -15,7 +15,7 @@
           <label for="find-section">On this page</label>
           <input class="field" id="find-section" type="search" placeholder="Find a section" autocomplete="off" />
           <nav aria-label="Design sections">
-            <a href="#identity">Identity</a><a href="#color">Color</a><a href="#type">Type</a><a href="#spacing">Shape and spacing</a><a href="#shapes">Shapes</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#tokens">Tokens</a><a href="#downloads">Downloads</a><a href="#changes">Changes</a>{{promptLink}}
+            <a href="#identity">Identity</a><a href="#color">Color</a><a href="#type">Type</a><a href="#spacing">Shape and spacing</a><a href="#shapes">Shapes</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#tokens">Tokens</a><a href="#downloads">Downloads</a><a href="#changes">Changes</a><a href="#score">Design score</a>{{promptLink}}
           </nav>
           <p id="no-section" role="status" hidden>No match. Try “color”.</p>
         </div>
@@ -45,6 +45,8 @@
           <div class="guide-tokens" tabindex="0" role="group" aria-label="Token list">{{tokenRows}}</div><p id="no-token" role="status" hidden>No token matches.</p></section>
         <section id="downloads"><h2>Downloads</h2>{{kitTerms}}<p>The kit holds the mark, the tokens and this guide in words.</p><a class="button quiet" download href="/assets/tokens.json">tokens.json {{download}}</a></section>
         <section id="changes"><h2>Changes</h2><p>Date each change. List what still needs a person with a real device.</p></section>
+        <section id="score"><h2>Design score</h2><p>We score what we can prove. Anything we have not tested earns nothing. A score is not a certificate.</p>{{scoreCard}}
+          <a class="button quiet" download href="/assets/design-score.json">Full report {{download}}</a></section>
         {{promptCard}}
       </div>
     </div>

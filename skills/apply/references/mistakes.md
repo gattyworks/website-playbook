@@ -53,6 +53,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | A clip never started on some phones | The phone said it could play the first file, and then couldn't | Name the codec in `type`, and switch to the other file on an error or a long wait |
 | A style changed something far away | Two parts shared a short class name, such as `next`, `done` or `tick` | Give each part its own prefix |
 | Going back to the top took eight swipes | A long scroll scene had to be passed again | Shorten it once it is out of sight, without moving what people are reading |
+| A slider looked labeled but had no name | Its number sat in an `<output>` before it, and a `<label>` names the first control inside it | Give the slider an `aria-label`, or put the `<output>` after it. Check names in the browser, not in the code |
+| Visitors saw a plain fallback font | One font request asked for two families and the service returned only the first | Ask for each family separately. Check `document.fonts` for every family |
 
 ## Working with the owner
 - They said "more transparent" and we changed the blur. Transparent means less tint. Change one thing, show it, and ask.
