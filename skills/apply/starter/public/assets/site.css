@@ -84,7 +84,15 @@ html:has(dialog[open]) { overflow: hidden; }
 .choices label:has(:checked) { border-color: var(--heading); background: var(--surface); color: var(--heading); }
 .choices input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 .contact-routes { display: grid; gap: 8px; }
+/* Mark, title, one line, one field, one button. Keep this order on every site. */
+.request-dialog { width: min(440px, calc(100% - 24px)); }
+.request-dialog .sheet { padding: clamp(20px, 5vw, 32px); }
+.request-dialog h2 { font-size: clamp(1.75rem, 6vw, 2.25rem); }
+.request-dialog .button { width: 100%; }
+.request-dialog :is(form, .sheet) > p { margin: 0; }
+.request-dialog [role="status"]:empty { display: none; }
 #request form { display: grid; gap: 12px; }
+#request label { font-weight: 700; }
 .request-fallback { display: inline-flex; align-items: center; min-height: 44px; }
 .bot-check:empty { display: none; }
 .toast { position: fixed; z-index: 5; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: 90vw; padding: 12px 20px; border-radius: var(--radius-pill); background: var(--action); color: var(--on-action); font-size: 1rem; }

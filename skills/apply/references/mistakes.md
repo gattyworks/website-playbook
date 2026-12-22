@@ -45,6 +45,9 @@ Each one happened to us, or came close enough that the code now guards against i
 | A second session overwrote work | Two sessions shared a folder | One branch and one worktree each. Fetch again before a merge |
 | A held post opened through `..%2F` | The gate compared text before undoing the encoding, and asset addresses skipped it | Undo the encoding fully, settle `..`, and send every request through the gate |
 | The worker would not start | `compatibility_date` was newer than the installed tool | Use a date the installed version supports |
+| Every small movement stopped in the finished build | The minifier turned an unnamed `animation: .5s` into `none` | Write `animation-duration` and `animation-name` apart, and test the built CSS |
+| Pill text was too faint to read | The page's link and small text colors won over the pill's own | Give a button its own text color, and measure it on every page that shows it |
+| Wordmark files would not open | A web font address inside the SVG held a bare `&` | Use outlines, and open every kit file before release |
 | "Reduced motion passes" was only read in the code | The browser tool could not switch it on | `audit.mjs` switches it on for real |
 
 ## Working with the owner

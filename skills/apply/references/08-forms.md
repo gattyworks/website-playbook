@@ -6,7 +6,11 @@
 Which question will the number answer, and what will you change because of it? No answer means don't collect it. Prefer one event for the main action to recording every page.
 
 ## A form that works
-Starter: `src/request.html`, `request.js`. Turn it on with `request` in `site.json`, and open it with `aria-haspopup="dialog" aria-controls="request"`.
+Starter: `src/request.html`, `request.js`. Set `request.by` to `form` in `site.json`. Open it with `aria-haspopup="dialog" aria-controls="request"`. The design page has the button already. No service to save to? Set `request.by` to `email` and skip the rest of this section.
+
+### Where it saves
+- **GattyWorks Metrics.** Register the project and its exact address there first. Then set `endpoint` to `https://metrics.gattyworks.com/api/event`, `project` to the registered name, `sitekey` to the public Turnstile key and `savedIn` to `GattyWorks Metrics`. The design prompt uses the step name `design_prompt` on every project.
+- **Your own service.** Accept the same JSON: `project`, `session`, `type`, `step`, `email`, `landing` and `turnstile`. Answer `{"ok": true}` only after you saved it.
 
 - Ask for one thing. Say why, beside the button, with a link to Privacy.
 - Load the bot check only after someone presses send. Nothing outside the site loads before that.
