@@ -51,6 +51,8 @@ function inspect() {
     [...(el.labels ?? [])].map((l) => l.textContent).join(" ").trim() || el.closest("label")?.textContent.trim() || "");
   const width = document.documentElement.clientWidth;
   const clips = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (getComputedStyle(p).overflowX !== "visible") return true; return false; };
+  // Text is allowed to pass under a part that stays in place.
+  const pinned = (el) => { for (let p = el; p && p !== document.body; p = p.parentElement) if (/sticky|fixed/.test(getComputedStyle(p).position)) return true; return false; };
   const over = document.documentElement.scrollWidth - width;
   const wide = over > 1 ? [...document.body.querySelectorAll("*")].filter((el) => shown(el) && el.getBoundingClientRect().right > width + 1 && !clips(el)).slice(-3).map(name) : [];
   const controls = [...document.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, [role=button]")].filter(shown);
@@ -70,7 +72,7 @@ function inspect() {
       const y = box.top + box.height / 2;
       if (clips(el)) break;
       const top = [.1, .3, .5, .7, .9].map((part) => document.elementFromPoint(box.left + box.width * part, y)).find((one) => one && !el.contains(one) && !one.contains(el));
-      if (top && !el.contains(top) && !top.contains(el) && getComputedStyle(top).position !== "sticky" && !top.closest("header, dialog")) { covered.push(`${name(top)} over “${el.textContent.trim().slice(0, 30)}”`); break; }
+      if (top && !el.contains(top) && !top.contains(el) && !pinned(top) && !top.closest("header, dialog")) { covered.push(`${name(top)} over “${el.textContent.trim().slice(0, 30)}”`); break; }
     }
   }
   scrollTo({ top: before, left: 0, behavior: "instant" });
