@@ -1,0 +1,4 @@
+interface:
+  display_name: "Explain a Flow"
+  short_description: "Show how a system works, step by step"
+  default_prompt: "Use $explain-flow to show how this system works and where it is blocked."

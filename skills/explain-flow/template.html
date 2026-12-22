@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the shop handles orders</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--text:light-dark(#1b1b1b,#f1f1f1);--soft:light-dark(#595959,#b5b5b5);--line:light-dark(#8a8a8a,#8a8a8a);--part:light-dark(#f3f3f3,#262626);--ok:light-dark(#1a7f4b,#4cc38a);--bad:light-dark(#c42b2b,#ff7b72);--info:light-dark(#1f66c1,#79b8ff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 16px}
+h2{font-size:18px;margin:4px 0}
+#words{min-height:150px}
+#words p{margin:0;color:var(--soft)}
+#label{font-size:14px;font-weight:600}
+#count{visibility:hidden;font-size:14px;margin:8px 0}
+#bar{height:10px;border-radius:5px;background:var(--part);overflow:hidden}
+#fill{height:100%;width:0;background:var(--ok)}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:560px}
+.part rect{fill:var(--part);stroke:var(--line)}
+.part text{fill:var(--text);text-anchor:middle;font-size:14px}
+.part .name{font-weight:600}
+.part .job{font-size:12px;fill:var(--soft)}
+.part,.path{transition:opacity .3s}
+.path{fill:none;stroke:var(--line);stroke-width:1.5}
+.off{opacity:.25}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+#place,.key{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){.part,.path{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>How the shop handles orders</h1>
+<div id="words" aria-live="polite"><div id="label"></div><h2 id="title"></h2><p id="text"></p></div>
+<div id="count"><span id="used"></span><div id="bar"><div id="fill"></div></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Picture of the system">
+<svg viewBox="0 0 680 290" role="img" aria-labelledby="title text"><g id="paths"></g><g id="parts"></g><g id="dots"></g></svg>
+</div>
+<nav aria-label="Steps">
+<button id="back">Back</button><button id="next">Next</button><button id="play">Play</button><button id="restart">Start over</button>
+<span id="place"></span>
+</nav>
+<p class="key">Dot: a request that passes. Cross: a request that is blocked.</p>
+</main>
+<script>
+// Change these three. The example is made up.
+// NODES: id: [x, y, width, name, job]
+const NODES = {
+  people: [40, 40, 150, 'Customers', 'Place orders'],
+  jobs: [40, 170, 150, 'Stock job', 'Updates the stock'],
+  gate: [270, 105, 150, 'Request limit', 'Stops abuse'],
+  api: [490, 105, 150, 'Orders API', 'Checks and saves'],
+  data: [490, 220, 150, 'Database', 'Orders and stock'],
+};
+// LINES: id: an SVG path that stops at the edge of each part
+const LINES = {
+  peopleGate: 'M190 64H230V120H270',
+  jobsGate: 'M190 194H230V138H270',
+  gateApi: 'M420 129H490',
+  apiData: 'M565 153V220',
+};
+// STEPS: label, title, text, parts to show, then one of these:
+//   flows: [[line, line], ...]   normal traffic
+//   limit: {max, used, send, before: [lines], after: [lines]}   traffic that meets a limit
+const STEPS = [
+  { label: 'Overview', title: 'The whole picture', text: 'Customers and one of our own jobs both talk to the orders API. A limit stands in front of it.', parts: Object.keys(NODES), flows: [['peopleGate', 'gateApi', 'apiData'], ['jobsGate', 'gateApi', 'apiData']] },
+  { label: 'Works', title: 'A customer places an order', text: 'The request passes the limit. The API checks it and saves it in the database.', parts: ['people', 'gate', 'api', 'data'], flows: [['peopleGate', 'gateApi', 'apiData']] },
+  { label: 'Blocked, proven', title: 'The stock job sends one too many', text: 'The job sends 11 updates in a minute and the limit is 10. The last one is refused, so the job stops.', parts: ['jobs', 'gate', 'api', 'data'], limit: { max: 10, used: 0, send: 11, before: ['jobsGate'], after: ['gateApi', 'apiData'] } },
+  { label: 'Likely, not proven', title: 'Other jobs may use the limit first', text: 'If another job already used the limit, even the first update is refused. We have not confirmed this.', parts: ['jobs', 'gate'], limit: { max: 10, used: 10, send: 2, before: ['jobsGate'], after: ['gateApi', 'apiData'] } },
+  { label: 'Proposed fix', title: 'Our own jobs get a separate limit', text: 'The same 11 updates pass. The small limit still protects the API from strangers.', parts: ['jobs', 'gate', 'api', 'data'], limit: { max: 120, used: 0, send: 11, before: ['jobsGate'], after: ['gateApi', 'apiData'] } },
+];
+
+// Leave the rest as it is.
+const $ = (id) => document.getElementById(id);
+const make = (tag, attributes, parent) => {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  parent.append(el);
+  return el;
+};
+const paths = {}, parts = {};
+for (const [id, d] of Object.entries(LINES)) paths[id] = make('path', { d, class: 'path' }, $('paths'));
+for (const [id, [x, y, width, name, job]] of Object.entries(NODES)) {
+  const g = parts[id] = make('g', { class: 'part' }, $('parts'));
+  make('rect', { x, y, width, height: 48, rx: 8 }, g);
+  make('text', { x: x + width / 2, y: y + 21, class: 'name' }, g).textContent = name;
+  make('text', { x: x + width / 2, y: y + 38, class: 'job' }, g).textContent = job;
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let step = 0, run = 0, timer = null;
+
+const later = (ms, id, fn) => setTimeout(() => { if (id === run) fn(); }, ms);
+function send(ids, id, color, then) {
+  const dot = make('circle', { r: 5 }, $('dots'));
+  dot.style.fill = color;
+  const list = ids.map((name) => [paths[name], paths[name].getTotalLength()]);
+  const total = list.reduce((sum, [, length]) => sum + length, 0);
+  const start = performance.now();
+  requestAnimationFrame(function move(now) {
+    if (id !== run) return;
+    const part = Math.max(0, Math.min(1, (now - start) / (total * 5)));
+    let far = part * total, at = 0;
+    while (at < list.length - 1 && far > list[at][1]) far -= list[at++][1];
+    const point = list[at][0].getPointAtLength(far);
+    dot.setAttribute('cx', point.x);
+    dot.setAttribute('cy', point.y);
+    if (part < 1) return requestAnimationFrame(move);
+    dot.remove();
+    if (then) then(point);
+  });
+}
+function cross({ x, y }, id) {
+  const mark = make('path', { d: `M${x - 16} ${y - 6}l12 12m0 -12l-12 12`, 'stroke-width': 3, fill: 'none' }, $('dots'));
+  mark.style.stroke = 'var(--bad)';
+  if (id !== null) later(1500, id, () => mark.remove());
+}
+function count(used, max) {
+  $('used').textContent = `${used} of ${max} requests used this minute`;
+  $('fill').style.width = `${(used / max) * 100}%`;
+  $('fill').style.background = used >= max ? 'var(--bad)' : 'var(--ok)';
+}
+function playFlows(flows, id) {
+  for (const flow of flows) for (let n = 0; n < 3; n++) later(n * 700, id, () => send(flow, id, 'var(--info)'));
+  later(3600, id, () => playFlows(flows, id));
+}
+function playLimit(limit, id) {
+  let used = limit.used;
+  count(used, limit.max);
+  for (let n = 0; n < limit.send; n++) later(n * 400, id, () => send(limit.before, id, 'var(--ok)', (point) => {
+    if (used >= limit.max) return cross(point, id);
+    count(++used, limit.max);
+    send(limit.after, id, 'var(--ok)');
+  }));
+  later(limit.send * 400 + 3500, id, () => playLimit(limit, id));
+}
+function show(next) {
+  step = (next + STEPS.length) % STEPS.length;
+  const id = ++run, now = STEPS[step], limit = now.limit;
+  $('dots').replaceChildren();
+  $('label').textContent = now.label;
+  $('title').textContent = now.title;
+  $('text').textContent = now.text;
+  $('place').textContent = `Step ${step + 1} of ${STEPS.length}`;
+  $('count').style.visibility = limit ? 'visible' : 'hidden';
+  const lines = limit ? [...limit.before, ...(limit.used < limit.max ? limit.after : [])] : now.flows.flat();
+  for (const name in parts) parts[name].classList.toggle('off', !now.parts.includes(name));
+  for (const name in paths) paths[name].classList.toggle('off', !lines.includes(name));
+  if (still.matches) {
+    if (!limit) return;
+    count(Math.min(limit.max, limit.used + limit.send), limit.max);
+    if (limit.used + limit.send > limit.max) {
+      const last = paths[limit.before.at(-1)];
+      cross(last.getPointAtLength(last.getTotalLength()), null);
+    }
+  } else if (limit) playLimit(limit, id);
+  else playFlows(now.flows, id);
+}
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+$('next').onclick = () => { stop(); show(step + 1); };
+$('back').onclick = () => { stop(); show(step - 1); };
+$('restart').onclick = () => { stop(); show(0); };
+$('play').onclick = () => {
+  if (timer) return stop();
+  if (step === STEPS.length - 1) show(0);
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => (step === STEPS.length - 1 ? stop() : show(step + 1)), 9000);
+};
+show(0);
+</script>
+</body>
+</html>

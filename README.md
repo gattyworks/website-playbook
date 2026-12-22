@@ -77,6 +77,7 @@ Say any of these in a website project:
 | "Apply the playbook, step 4 only." | Only the blog |
 | "What looks off on this page?" | Design feedback, while you are still designing |
 | "Review this page with the 16 principles." | A tested review, before release |
+| "Show me how this works and what is blocking it." | An animated picture, step by step |
 | "Make App Store screenshots for my app." | Only the pictures |
 
 Your agent keeps a record in `docs/playbook.md` in your project, so the next session carries on where this one stopped.
@@ -110,6 +111,7 @@ Only want a design page? Paste the [design prompt](skills/apply/templates/design
 | [Website playbook](skills/apply/SKILL.md) | The eleven steps |
 | [Nudge](skills/nudge/SKILL.md) | The original Shift Nudge skill by MDS. Says what looks off in a design, and asks good questions |
 | [Sixteen principles](skills/sixteen-principles/SKILL.md) | Our tests for the same 16 principles, with evidence for each. In Claude Code it can also run as a separate reviewer |
+| [Explain a flow](skills/explain-flow/SKILL.md) | Shows how a system works and where it is blocked, as an animated picture with one step at a time |
 | [App store screenshots](skills/app-store-screenshots/SKILL.md) | ASO Shots by ceorkm. Copy, 18 styles and exact store sizes |
 
 ## Tools
