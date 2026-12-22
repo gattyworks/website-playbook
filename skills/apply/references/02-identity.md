@@ -40,4 +40,4 @@ Some sites share a prompt that asks an AI agent to build a guide like theirs. On
 - `DESIGN.md` says what to do and gives numbers, and a new session could follow it.
 - The hidden-name test passes, in the owner's opinion.
 
-**Skills:** `frontend-design`, `better-colors`, `better-typography`, `anti-ai-slop-ui`, `design-systems:design-token`.
+**Skills:** `nudge` (included) on each direction before you show it, `frontend-design`, `better-colors`, `better-typography`, `anti-ai-slop-ui`, `design-systems:design-token`.

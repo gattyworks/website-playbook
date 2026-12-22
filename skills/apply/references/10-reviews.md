@@ -13,7 +13,14 @@
 Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).
 
 ## The 16 principles
-**Run the `sixteen-principles` skill**, which comes with this playbook. For a new site or a release, let a fresh reviewer do it: in Claude Code use the `design-reviewer` agent, and elsewhere start a new session with only that skill and the address. The names come from the public [Shift Nudge list](https://shiftnudge.com/skill). The tests are ours. In short:
+Two skills that come with this playbook use the same 16 principles for different jobs. Use both, in this order:
+
+1. **`nudge` while designing.** The original Shift Nudge skill. It says what looks off and asks the questions that make the next version better. Do it on a screenshot, early, and again after a big change. Never edit its files.
+2. **`sixteen-principles` before release.** Ours. It tests each principle and records what was seen, at which size, and the result after a fix.
+
+Taste and proof are different. A page can pass every test and still look wrong, so do not skip the first.
+
+**For `sixteen-principles`:** For a new site or a release, let a fresh reviewer do it: in Claude Code use the `design-reviewer` agent, and elsewhere start a new session with only that skill and the address. The names come from the public [Shift Nudge list](https://shiftnudge.com/skill). The tests are ours. In short:
 
 1. **Typography.** The right font loaded, line breaks read well, and text at 200% does not clip. The audit doubles the text size at 390px. Sizes set in `px` ignore a reader's browser setting, so use `rem`.
 2. **Grids.** Edges line up. No sideways scroll at any width.
