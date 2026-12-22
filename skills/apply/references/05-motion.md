@@ -9,7 +9,8 @@
 4. **Leaving is faster than arriving.** And it does leave. Nothing that opens smoothly may snap shut, or the other way round.
 5. **Things seen often move least.** No movement on typing, and none on a menu used all day.
 6. **Reduced motion keeps the information.** Remove travel, scale and rotation. Keep a short fade, and let people still drag.
-7. **Nothing runs unseen.** Loops stop when hidden and continue without a jump. A loop that lasts over 5 seconds needs a way to pause it.
+7. **Never make people wait for an entrance.** Someone who flings the page must see it, not blank space. Measure the scroll speed over a tenth of a second. Above about two screens a second, show everything here and one screen ahead at once. After a jump, whatever was passed is simply there.
+8. **Nothing runs unseen.** Loops stop when hidden and continue without a jump. A loop that lasts over 5 seconds needs a way to pause it.
 
 These values beat a general skill that says something else. A shorter site rule beats these.
 

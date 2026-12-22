@@ -21,6 +21,26 @@ It comes from two sites we finished: [Fidgets](https://fidgets.abhiigatty.com), 
 > [!NOTE]
 > The playbook and its starter are free to use. Those two sites are not. Please learn from them and don't copy them. If you want something like them, [ask us to build it](mailto:hello@gattyworks.com).
 
+## What it can make
+
+We made these for the playbook’s own site, following its rules. Your agent can make a set like this for yours, in every shape and with carousels.
+
+<p align="center">
+  <img src="design/shots/irresistible-landscape.webp" alt="Your site, but irresistible. A phone with a finished page on a blue glow." width="49%">
+  <img src="design/shots/eleven-landscape.webp" alt="Eleven steps. One great site. The step names float around a phone." width="49%">
+  <img src="design/shots/written-down-landscape.webp" alt="Good taste, written down. Cards with colors, type, shapes and spacing." width="49%">
+  <img src="design/shots/details-landscape.webp" alt="Big clients notice details. Solid blue and white shapes on black." width="49%">
+</p>
+
+<p align="center">
+  <img src="design/shots/three-words-portrait.webp" alt="Say three words. Watch it work. A speech bubble says: Apply the playbook." width="24%">
+  <img src="design/shots/launch-portrait.webp" alt="Launching soon? Check this first. A list of five checks." width="24%">
+  <img src="design/shots/motion-portrait.webp" alt="Motion that means something. Shapes inside glass panels." width="24%">
+  <img src="design/shots/free-portrait.webp" alt="Free. For real. A pile of shape stickers." width="24%">
+</p>
+
+[See all of them](https://website.gattyworks.com/shots), in landscape, portrait and square.
+
 ## Install
 
 You need an AI agent, [Node 22](https://nodejs.org) or later and Chrome.

@@ -2,6 +2,10 @@
 
 **Goal:** collect the least that answers a real question, and never tell someone it worked when it didn't.
 
+**While it sends, the button fills.** Sending takes two or three seconds because of the bot check, and a still button feels broken. `fill()` in [components](../components/load.js) moves at that pace, waits near the end if it takes longer, and reaches the end only when the work is done. If it fails, it runs back and the reason appears beside it.
+
+**Then say thank you.** Replace the form with a green check, one warm line, what was sent and where, how long it takes, and what to do if it doesn't come. Say it only after the server confirms. Keep the card the same height, and move focus to the message.
+
 ## Decide
 Which question will the number answer, and what will you change because of it? No answer means don't collect it. Prefer one event for the main action to recording every page.
 

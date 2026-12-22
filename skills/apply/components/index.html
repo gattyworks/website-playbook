@@ -33,6 +33,8 @@
 <div class="demo-stories" id="stories"></div>
 <h3>Working button</h3>
 <div class="demo-row"><button class="button" id="save">Save changes</button><button class="button quiet" id="fail">Try something that fails</button><span id="said" role="status"></span></div>
+<h3>Sending something</h3>
+<div class="demo-row"><button class="button" id="send" type="button"><span>Email it to me</span></button></div>
 <h3>Work you can count</h3>
 <div id="bar"></div>
 <h3>Brand and pattern</h3>
@@ -51,7 +53,7 @@
 </section>
 </div></main>
 <script type="module">
-import { wait, busy, progress } from "./load.js";
+import { wait, busy, fill, progress } from "./load.js";
 import { choices, copies, counts, folds, say } from "./parts.js";
 choices(); copies(); counts(); folds();
 document.getElementById("undo").onclick = () => say("Link removed", { action: "Undo", run: () => say("It’s back") });
@@ -64,6 +66,7 @@ document.addEventListener("click", async (event) => {
   await wait(list, later(+button.dataset.load), { bones: shapes.story, count: 3, label: "Loading stories" });
   list.innerHTML = "<article><div class=art></div><b>A story that has arrived</b></article>".repeat(3);
 });
+document.getElementById("send").onclick = async ({ currentTarget: button }) => { if (button.disabled) return; button.disabled = true; const end = fill(button, "Sending…"); await later(2400); await end(true); button.firstElementChild.textContent = "Sent. Thank you"; button.disabled = false; };
 document.getElementById("save").onclick = (event) => busy(event.currentTarget, () => later(1600), { label: "Saving", done: "Saved" });
 document.getElementById("fail").onclick = (event) => busy(event.currentTarget, () => later(900).then(() => { throw Error(); })).catch(() => { document.getElementById("said").textContent = "It didn’t save. Try again."; });
 const bar = progress(document.getElementById("bar"), "Sending 5 photos");

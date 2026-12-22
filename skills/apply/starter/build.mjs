@@ -114,6 +114,13 @@ const shared = {
   tokenRows: tokens.map((t) => `<button type="button" data-copy="--${t.name}: ${escape(t.value)};" data-kind="${t.tier} ${t.type}"><span>--${t.name}</span><code>${escape(t.value)}</code></button>`).join(""),
   shapeGrid: Object.entries(shapes).map(([name, s]) => `<button type="button" id="shape-${name}" data-svg aria-label="Copy ${name} SVG"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${s.path}"/></svg>${name}</button>`).join(""),
 };
+// Links to other services open in a new tab, and say so to screen readers. List your own other sites in site.json as "ours".
+// Add data-same to a link that should stay here.
+function outward(html) {
+  const own = [new URL(site.origin).hostname, ...(site.ours ?? [])];
+  return html.replace(/<a ([^>]*?href="https?:\/\/([^"\/?#]+)[^>]*)>([\s\S]*?)<\/a>/g, (all, start, host, words) =>
+    own.some((o) => host === o || host.endsWith("." + o)) || /data-same|target=/.test(start) ? all : `<a ${start} target="_blank" rel="noopener">${words}<span class="hidden-words"> (opens in a new tab)</span></a>`);
+}
 function render(html, data) {
   return html.replace(/{{(\w+)}}/g, (_, key) => {
     if (data[key] === undefined) throw Error("Nothing to put in {{" + key + "}}");
@@ -161,13 +168,13 @@ function page(path, { title, description, main, bodyClass = "", kind = "website"
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="${escape(title)}" />
     <meta name="twitter:card" content="summary_large_image" />` : "";
-  writeFileSync(`dist/${path}.html`, version(render(read("src/layout.html"), {
+  writeFileSync(`dist/${path}.html`, version(outward(render(read("src/layout.html"), {
     ...shared, title: escape(title), description: escape(description), canonical, kind, social, extra, bodyClass,
     robots: hidden ? '<meta name="robots" content="noindex" />' : "", main: render(main, shared),
     schema: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: canonical,
       publisher: { "@type": "Organization", name: site.owner, url: site.origin + "/" },
       ...(guard ? { copyrightHolder: { "@type": "Organization", name: site.protect.holder }, copyrightNotice: `© ${site.protect.holder}. Not licensed for copying.`, usageInfo: site.origin + (site.protect.show ? "/copying" : "/llms.txt") } : {}), ...schema }).replaceAll("<", "\\u003c"),
-  })));
+  }))));
 }
 // The first paint waits for this part, so a slow page still has a picture to glide to.
 const expect = (id) => `<link rel="expect" href="#${id}" blocking="render" />`;

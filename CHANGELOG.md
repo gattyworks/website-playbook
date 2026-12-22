@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.9.0 - 23 December 2026
+
+- **A button that fills while it sends,** at the pace people really wait, and a thank-you with a green check. In the components and the starter.
+- **Links to other services open in a new tab.** The starter's build does it and tells screen readers.
+- **Fast scrolling never shows blank space.** A new motion rule, with the speed to use.
+- The README shows eight pictures made with the playbook’s rules, in landscape and portrait.
+
 ## 1.8.0 - 23 December 2026
 
 - **A standard for the Shots page.** Tabs for landscape, portrait, square and carousel, several sizes for each, one picture in every style, and at least two carousels in three shapes.

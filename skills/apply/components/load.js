@@ -134,3 +134,22 @@ export function pictures(root = document) {
     img.addEventListener("error", show, { once: true });
   }
 }
+
+// const end = fill(button, "Sending…"); … await end(true) when it worked, or end(false) when it didn't.
+// Fills a button from left to right while something is being sent. It moves at the usual pace, waits near the end
+// if it takes longer, and only reaches the end when the work is really done.
+export function fill(button, words, usual = 2600) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return async () => {};
+  const layer = Object.assign(document.createElement("span"), { className: "filling", textContent: words }), at = (left) => ({ clipPath: `inset(0 ${left}% 0 0)` });
+  layer.setAttribute("aria-hidden", "true");
+  button.append(layer);
+  let move = layer.animate([at(100), at(14)], { duration: usual, easing: "cubic-bezier(.3, .45, .45, 1)", fill: "forwards" });
+  move.onfinish = () => { move = layer.animate([at(14), at(3)], { duration: usual * 5, easing: "ease-out", fill: "forwards" }); };
+  return async (worked) => {
+    const now = { clipPath: getComputedStyle(layer).clipPath };
+    move.onfinish = null;
+    await layer.animate([now, at(worked ? 0 : 100)], { duration: 260, easing: "ease-out", fill: "forwards" }).finished;
+    if (worked) await new Promise((done) => setTimeout(done, 140));
+    layer.remove();
+  };
+}
