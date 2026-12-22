@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="guide-title">
       <h1>Design</h1>
-      <a class="button" download href="/assets/brand-kit.zip">Brand kit {{download}}</a>
+      <div class="guide-row"><a class="button quiet" download href="/assets/brand-kit.zip">Brand kit {{download}}</a>{{requestButton}}</div>
     </div>
     <div class="guide-show"><img src="/assets/mark.svg" width="120" height="120" alt="The {{name}} mark" /></div>
     <div class="guide-bar">
@@ -15,7 +15,7 @@
           <label for="find-section">On this page</label>
           <input class="field" id="find-section" type="search" placeholder="Find a section" autocomplete="off" />
           <nav aria-label="Design sections">
-            <a href="#identity">Identity</a><a href="#color">Color</a><a href="#type">Type</a><a href="#spacing">Shape and spacing</a><a href="#shapes">Shapes</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#tokens">Tokens</a><a href="#downloads">Downloads</a><a href="#changes">Changes</a>
+            <a href="#identity">Identity</a><a href="#color">Color</a><a href="#type">Type</a><a href="#spacing">Shape and spacing</a><a href="#shapes">Shapes</a><a href="#motion">Motion</a><a href="#components">Components</a><a href="#voice">Voice</a><a href="#tokens">Tokens</a><a href="#downloads">Downloads</a><a href="#changes">Changes</a>{{promptLink}}
           </nav>
           <p id="no-section" role="status" hidden>No match. Try “color”.</p>
         </div>
@@ -43,8 +43,9 @@
         <section id="voice"><h2>Voice</h2><p>Give three sentences you would say and three you would not.</p></section>
         <section id="tokens"><h2>Tokens</h2><input class="field" id="find-token" type="search" aria-label="Find a token" placeholder="Find a token" autocomplete="off" />
           <div class="guide-tokens" tabindex="0" role="group" aria-label="Token list">{{tokenRows}}</div><p id="no-token" role="status" hidden>No token matches.</p></section>
-        <section id="downloads"><h2>Downloads</h2><p>The kit holds the mark, the tokens and this guide in words.</p><a class="button quiet" download href="/assets/tokens.json">tokens.json {{download}}</a></section>
+        <section id="downloads"><h2>Downloads</h2>{{kitTerms}}<p>The kit holds the mark, the tokens and this guide in words.</p><a class="button quiet" download href="/assets/tokens.json">tokens.json {{download}}</a></section>
         <section id="changes"><h2>Changes</h2><p>Date each change. List what still needs a person with a real device.</p></section>
+        {{promptCard}}
       </div>
     </div>
     <output class="toast" id="notice" aria-live="polite"></output>

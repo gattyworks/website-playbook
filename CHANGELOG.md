@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## Unreleased
+
+- **Copy prompt** is an optional pop-up on the design page. Turn it off, let it open an email draft, or save requests with a form. GattyWorks projects use the form with Metrics.
+- A preview of the form never writes to live records.
+- **The brand kit carries its own license** as the first file, with who can use it, who to ask and a note for AI assistants.
+- The design page ends on one prompt card, and Brand kit is the muted button beside Copy prompt.
+
 ## 1.2.0 - 23 December 2026
 
 - **Nudge**, the original Shift Nudge skill by MDS, is included unchanged under its own license.

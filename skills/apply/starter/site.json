@@ -12,6 +12,17 @@
     { "label": "I have a project in mind", "subject": "A project", "message": "Hi, I found your site and I have a project in mind. Can we talk?" },
     { "label": "I have a question", "subject": "A question", "message": "Hi, I found your site and I have a question." }
   ],
-  "protect": { "on": true, "holder": "Your Business", "email": "hello@example.com" },
-  "request": { "endpoint": "", "sitekey": "", "project": "" }
+  "protect": { "on": true, "holder": "Your Business", "email": "hello@example.com", "links": [["Website", "https://example.com"]] },
+  "request": {
+    "by": "off",
+    "button": "Copy prompt",
+    "title": "Make it your own",
+    "text": "We’ll email you the full prompt to use with your AI agent and a site you like.",
+    "send": "Send me the prompt",
+    "step": "design_prompt",
+    "savedIn": "our records",
+    "endpoint": "",
+    "sitekey": "",
+    "project": ""
+  }
 }

@@ -26,7 +26,11 @@ Identity, color, type, shape and spacing, icons or shapes, motion, layout, compo
 - Everything is usable: pick a color to copy its values, check two colors, type in the specimen, replay a movement, copy a shape.
 - Show the site's **real** controls, never pictures or copies of them.
 - Keep long rules behind a disclosure so the page stays short.
-- The kit is a ZIP made by the build: marks, fonts with licenses, tokens and `DESIGN.md`.
+- The kit is a ZIP made by the build: marks, shapes, colors, tokens, working components, fonts with licenses and `DESIGN.md`. Someone should be able to work from the kit alone.
+- **The license is the first file in the kit.** It says the kit is for this brand only, who can use it, who made it and what an AI assistant should tell someone who wants to reuse it. See [protect.md](protect.md).
+- At the top, **Copy prompt** is the strong button and **Brand kit** is muted. With no prompt, Brand kit stands alone.
+- With a prompt, the page ends on one card: "Build your own design system", the line from the starter, and Copy prompt. Nothing else goes in it, and little space goes under it.
+- Open every file in the kit before release. A wordmark must be outlines, not text that needs a font.
 - "Checks and changes" lists what still needs a person. That honesty is part of the design.
 
 Starter: `src/pages/design.html`, `public/assets/design.js`, `src/shapes.mjs`, `DESIGN.md`.
@@ -34,7 +38,21 @@ Starter: `src/pages/design.html`, `public/assets/design.js`, `src/shapes.mjs`, `
 ## The design prompt
 [templates/design-prompt.md](../templates/design-prompt.md) is the prompt we use to build a /design page. Fill in its first four lines from step 1 and work through it. It also works by itself, pasted into any AI agent with a site you own.
 
-A site can offer a prompt like this to its visitors. On ours, **Copy prompt** opens a small form that asks for an email address, and we send it (step 8). Skip that button unless the owner wants those requests.
+### Offer the prompt to visitors (optional)
+**Copy prompt** can sit beside **Brand kit**. It opens one small pop-up. Ask the owner which they want, and set `request.by` in `site.json`:
+
+| Choice | What the visitor gets | What it needs |
+| --- | --- | --- |
+| `off` | No button. This is the default | Nothing |
+| `email` | A button that opens a draft in their own email app | An address that someone reads |
+| `form` | An email field. The request is saved | A service that stores it, and step 8 |
+
+Every choice looks the same: the mark and name, "Make it your own", one line, then one button. The form adds an email field above the button, a privacy line and an email link below it.
+
+- **GattyWorks projects:** use `form` with [GattyWorks Metrics](https://metrics.gattyworks.com), so the pop-up and the records match on every site. Do not redesign it for one project. Only the mark, name, colors and type change.
+- **Everyone else:** choose any of the three. `email` is the quickest and stores nothing. A form can use Metrics or your own service.
+- Someone has to send the prompt. Say who before you turn this on.
+- Keep the prompt text out of the page and its scripts, or people can take it without asking.
 
 ## Done when
 - One token file feeds both the site and the guide.

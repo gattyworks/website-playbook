@@ -19,7 +19,9 @@ Tools that read a page often drop comments, scripts and metadata, and keep the v
 
 Cloudflare replaces email addresses with "[email protected]" for tools that run no scripts. Wrap the contact part in `<!--email_off-->` and `<!--/email_off-->`, then fetch the live page with `curl` and look for the address.
 
-Set `protect` in the starter's `site.json`. It writes all five.
+6. **In the brand kit:** `READ-ME-FIRST.md`, as the first file. A kit travels without the site, so it has to carry the notice. The page says "For Name only" beside the download.
+
+Set `protect` in the starter's `site.json`. It writes all six. Add the owner's public links to `protect.links`. Use only links they already publish.
 
 ## Words that work
 Be plain and polite, in the open. State a fact and offer another way:
