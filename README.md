@@ -147,7 +147,7 @@ A carousel made by `shots.mjs`. One line and one glow run through every slide.
 
 <img src="design/starter.png" alt="The starter site's blog on a computer, and an article on a phone" width="100%">
 
-A small working site to copy, in plain HTML, CSS and JavaScript. It has a blog with search, a design guide, contact choices, size downloads, an email form and scheduled posts that stay private until their time. It can also tell people and AI tools, in plain sight, that your site [is not for copying](skills/apply/references/protect.md).
+A small working site to copy, in plain HTML, CSS and JavaScript. It has a blog with search, a design guide, contact choices, size downloads, an email form and scheduled posts that stay private until their time. It can also tell AI tools that your site [is not for copying](skills/apply/references/protect.md).
 
 ```sh
 cd skills/apply/starter
