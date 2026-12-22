@@ -1,4 +1,5 @@
 // npm test. Checks the built site and the clock that holds scheduled posts.
+import { score } from "./src/score.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
@@ -105,6 +106,20 @@ test("the brand kit opens with its license when protection is on", { skip: !site
   assert.ok(kit.slice(30).startsWith("READ-ME-FIRST.md") || kit.indexOf("READ-ME-FIRST.md") < 40);
   assert.ok(kit.includes(`This kit is for ${site.name} only.`));
   assert.ok(readFileSync("dist/design.html", "utf8").includes("not licensed for any other product"));
+});
+test("the design score is worked out from evidence", () => {
+  const { groups } = JSON.parse(readFileSync("src/checks.json", "utf8")), report = JSON.parse(readFileSync("dist/assets/design-score.json", "utf8"));
+  assert.equal(groups.reduce((sum, g) => sum + g.weight, 0), 100);
+  assert.equal(report.score, score({ groups }).total);
+  assert.ok(readFileSync("dist/design.html", "utf8").includes(`<strong>${report.score}<span>`));
+  const line = (status, evidence = "seen") => ({ what: status, status, evidence });
+  assert.equal(score({ groups: [{ weight: 60, checks: [line("pass"), line("untested")] }, { weight: 40, checks: [line("pass"), line("n/a")] }] }).total, 70);
+  assert.throws(() => score({ groups: [{ weight: 100, checks: [line("pass", "")] }] }), /needs evidence/);
+});
+test("the closing card is a different shade from the page", () => {
+  const { primitive, semantic } = JSON.parse(readFileSync("src/tokens.json", "utf8"));
+  const value = (name) => { const v = semantic[name].$value; return v.startsWith("{") ? primitive[v.slice(11, -1)].$value : v; };
+  assert.notEqual(value("surface").toLowerCase(), value("canvas").toLowerCase());
 });
 test("the starter was made yours before release", { skip: site.origin === "https://example.com" && "still the starter" }, () => {
   assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);

@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.7.0 - 23 December 2026
+
+- **Design score.** Every design page now shows a score out of 100 with its evidence. The build works it out from `src/checks.json`. Untested checks earn nothing, and a check can't pass without evidence.
+- **The closing card stands out.** "Build your own design system" sits on a card one shade away from the page in every theme, so the button is easy to find.
+- Two new entries in the list of mistakes: a slider that looks labeled but has no name, and a joined font request that loads only one font.
+
 ## 1.6.0 - 23 December 2026
 
 - **Cold reader.** A new agent reads a live site with no background, like an AI assistant given only the link, and reports what it understood. Step 9 now ends with this test.

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { crc32 } from "node:zlib";
 import { art, shapes, tiles } from "./src/shapes.mjs";
+import { score } from "./src/score.mjs";
 import { publishTime } from "./worker.mjs";
 
 const site = JSON.parse(readFileSync("site.json", "utf8"));
@@ -81,7 +82,17 @@ function requestDialog() {
     (r.by === "form" ? '<script defer src="/assets/request.js"></script>' : "");
 }
 
+// The score is worked out from src/checks.json, so nobody types a number by hand.
+const checks = JSON.parse(read("src/checks.json")), result = score(checks);
+const signs = { pass: ["✓", "Passed"], fail: ["×", "To fix"], untested: ["–", "Not tested"], "n/a": ["·", "Does not apply"] };
+writeFileSync("dist/assets/design-score.json", JSON.stringify({ site: site.origin, score: result.total, band: result.band, ...checks }, null, 2));
+const scoreCard = `<p class="guide-score"><strong>${result.total}<span> / 100</span></strong> <b>${result.band}</b></p>
+  <p>${result.pass} passed · ${result.fail} to fix · ${result.untested} not tested${checks.reviewed ? ` · ${escape(checks.reviewed)}` : ""}</p>
+  <div class="guide-checks">${result.rows.map((g) => `<details><summary>${escape(g.name)} <span>${g.points} / ${g.weight}</span></summary><ul>${g.checks.map((c) =>
+    `<li data-status="${c.status}"><i aria-hidden="true">${signs[c.status][0]}</i><div><b>${escape(c.what)}</b><small>${signs[c.status][1]}.${c.evidence ? " " + escape(c.evidence) + "." : ""}</small></div></li>`).join("")}</ul></details>`).join("")}</div>`;
+
 const shared = {
+  scoreCard,
   ...Object.fromEntries(["name", "tagline", "owner", "email", "footerLine"].map((key) => [key, escape(site[key])])),
   notice: guard ? `<!-- ${escape(notice).replaceAll("--", "- -")} -->\n` : "", license: guard && site.protect.show ? '<link rel="license" href="/copying" />' : "",
   footerNotice: guard && site.protect.show ? ' Please don’t copy this site. <a href="/copying">Ask us to build yours</a>' : "", holder: guard?.holder ?? "", holderEmail: guard?.email ?? "",
