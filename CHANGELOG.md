@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.5.2 - 23 December 2026
+
+- The design guide checks now include Adobe, Atlassian and Shopify.
+
 ## 1.5.1 - 23 December 2026
 
 - The design guide checks now include Figma's best practices.
