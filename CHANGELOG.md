@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.5.1 - 23 December 2026
+
+- The design guide checks now include Figma's best practices.
+- New entry in the list of mistakes: a hidden button that can still be pressed.
+
 ## 1.5.0 - 23 December 2026
 
 - **The do-not-copy notice is for machines by default.** Visitors no longer see it. It stays in the page source, `llms.txt`, `robots.txt`, structured data and the brand kit. Set `protect.show` to `true` to show it to people as well.

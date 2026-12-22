@@ -1,6 +1,6 @@
 {
   "name": "website-playbook",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Step by step playbook for building and checking a website: identity, pages, blog, motion, images, policies, forms, search, reviews and release. Includes starter code, checking tools, design feedback, a 16-point review and app store screenshots.",
   "author": { "name": "GattyWorks", "url": "https://gattyworks.com" },
   "homepage": "https://github.com/gattyworks/website-playbook",

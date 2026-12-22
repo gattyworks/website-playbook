@@ -1,9 +1,10 @@
-# Checks from four public design guides
+# Checks from public design guides
 
-Apple, Google, IBM and Microsoft publish how their own designers work. These are the parts that help most websites, in our words. Open the guide for the detail, and trust it over this page. They don't sponsor or endorse this playbook, so never suggest that they do.
+Figma, Apple, Google, IBM and Microsoft publish how their own designers work. These are the parts that help most websites, in our words. Open the guide for the detail, and trust it over this page. They don't sponsor or endorse this playbook, so never suggest that they do.
 
 | Check | Where it comes from |
 | --- | --- |
+| Shared parts and named styles come first. A page is built from them, so one change reaches everywhere | [Figma, Best practices](https://www.figma.com/best-practices/) |
 | Content comes first. Controls stay quiet until they are needed | [Apple, Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines) |
 | Anything you tap is at least 44 by 44 points | [Apple, Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) |
 | One clear main action in a view. The button's words say what it does | [Apple, Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) |
