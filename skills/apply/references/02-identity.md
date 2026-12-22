@@ -32,7 +32,9 @@ Identity, color, type, shape and spacing, icons or shapes, motion, layout, compo
 Starter: `src/pages/design.html`, `public/assets/design.js`, `src/shapes.mjs`, `DESIGN.md`.
 
 ## The design prompt
-Some sites share a prompt that asks an AI agent to build a guide like theirs. On ours, **Copy prompt** opens a small form that asks for an email address and we send it (step 8). If you do the same, keep the prompt text out of the public page and its scripts. Skip this unless the owner wants those requests.
+[templates/design-prompt.md](../templates/design-prompt.md) is the prompt we use to build a /design page. Fill in its first four lines from step 1 and work through it. It also works by itself, pasted into any AI agent with a site you own.
+
+A site can offer a prompt like this to its visitors. On ours, **Copy prompt** opens a small form that asks for an email address, and we send it (step 8). Skip that button unless the owner wants those requests.
 
 ## Done when
 - One token file feeds both the site and the guide.

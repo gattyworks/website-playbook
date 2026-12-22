@@ -101,6 +101,8 @@ Every step says **when to skip it** and **when it is done**. There is also a lis
 
 Every site shares one skeleton. The header, menu, first screen, shapes and movement are [choices you make each time](skills/apply/references/choices.md), so no two sites look alike. There are no finished looks to copy, on purpose.
 
+Only want a design page? Paste the [design prompt](skills/apply/templates/design-prompt.md) into any AI agent.
+
 ## The skills
 
 | Skill | What it does |
