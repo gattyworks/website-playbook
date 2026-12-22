@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.6.0 - 23 December 2026
+
+- **Cold reader.** A new agent reads a live site with no background, like an AI assistant given only the link, and reports what it understood. Step 9 now ends with this test.
+- Step 9 has the four things it found on our own site.
+
 ## 1.5.2 - 23 December 2026
 
 - The design guide checks now include Adobe, Atlassian and Shopify.
