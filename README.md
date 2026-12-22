@@ -23,7 +23,7 @@ It comes from two sites we finished: [Fidgets](https://fidgets.abhiigatty.com), 
 
 ## What it can make
 
-These pictures were drawn with the playbook, from its own site. It makes them in every shape, with carousels, for any site you work on.
+We made these for the playbook’s own site, following its rules. Your agent can make a set like this for yours, in every shape and with carousels.
 
 <p align="center">
   <img src="design/shots/irresistible-landscape.webp" alt="Your site, but irresistible. A phone with a finished page on a blue glow." width="49%">

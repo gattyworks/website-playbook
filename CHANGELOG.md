@@ -4,7 +4,7 @@ Versions follow [semantic versioning](https://semver.org).
 
 ## 1.8.1 - 23 December 2026
 
-- The README shows eight of the pictures the playbook can make, in landscape and portrait.
+- The README shows eight pictures made with the playbook’s rules, in landscape and portrait.
 
 ## 1.8.0 - 23 December 2026
 
