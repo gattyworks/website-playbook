@@ -92,6 +92,20 @@ test("the site stores nothing on the device", () => {
   for (const name of readdirSync("public/assets").filter((n) => n.endsWith(".js")))
     assert.doesNotMatch(file("assets/" + name), /localStorage|sessionStorage|document\.cookie|indexedDB|sendBeacon/, name);
 });
+test("the request pop-up is off, an email draft or a form, as site.json says", () => {
+  const { by, endpoint } = site.request, page = readFileSync("dist/design.html", "utf8");
+  assert.equal(page.includes('aria-controls="request"'), by !== "off");
+  assert.equal(page.includes('id="request"'), by !== "off");
+  assert.equal(page.includes("/assets/request.js"), by === "form");
+  if (by === "form") assert.doesNotMatch(readFileSync("dist/privacy.html", "utf8"), /records nothing/, "Privacy must say what the form records");
+  if (by === "form") assert.ok(endpoint.startsWith("https://"), "the form needs a secure address");
+});
+test("the brand kit opens with its license when protection is on", { skip: !site.protect.on && "turned off" }, () => {
+  const kit = readFileSync("dist/assets/brand-kit.zip").toString("utf8");
+  assert.ok(kit.slice(30).startsWith("READ-ME-FIRST.md") || kit.indexOf("READ-ME-FIRST.md") < 40);
+  assert.ok(kit.includes(`This kit is for ${site.name} only.`));
+  assert.ok(readFileSync("dist/design.html", "utf8").includes("not licensed for any other product"));
+});
 test("the starter was made yours before release", { skip: site.origin === "https://example.com" && "still the starter" }, () => {
   assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);
   assert.notEqual(JSON.parse(readFileSync("src/tokens.json", "utf8")).primitive.mark?.$value, "#2457d6", "Choose this brand's own color");

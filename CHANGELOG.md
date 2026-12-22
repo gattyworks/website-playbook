@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.4.0 - 23 December 2026
+
+- **Copy prompt** is an optional pop-up on the design page. Turn it off, let it open an email draft, or save requests with a form. GattyWorks projects use the form with Metrics.
+- A preview of the form never writes to live records.
+- **The brand kit carries its own license** as the first file, with who can use it, who to ask and a note for AI assistants.
+- The design page ends on one prompt card, and Brand kit is the muted button beside Copy prompt.
 ## 1.3.1 - 23 December 2026
 
 - The audit no longer raises an alarm when text scrolls under a part that is pinned in place.
