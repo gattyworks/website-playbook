@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.3.1 - 23 December 2026
+
+- The audit no longer raises an alarm when text scrolls under a part that is pinned in place.
+
 ## 1.3.0 - 23 December 2026
 
 - **Glow.** Pictures can have a still, silky, grainy light behind the object, drawn by our own small shader in your colors.
