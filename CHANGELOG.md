@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.12.1 - 24 December 2026
+
+- The email to the team says what was sent in three or four words, with requests for help in bold.
+
 ## 1.12.0 - 24 December 2026
 
 - **Smooth comes first.** It is now the first rule: a site must be smooth on a weak phone before it may look impressive, and a new version may not be heavier than the one it replaces.
