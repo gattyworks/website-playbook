@@ -18,10 +18,15 @@ Starter: `src/request.html`, `request.js`. Set `request.by` to `form` in `site.j
 
 - Ask for one thing. Say why, beside the button, with a link to Privacy.
 - Load the bot check only after someone presses send. Nothing outside the site loads before that.
-- Show "Got it" only after the server answers that it saved the request.
+- Show "Got it" only after the server answers that it saved the request. A form of ours said "Counted" while the server refused every sign-up.
 - On failure keep what they typed, say what to do and show an email link.
 - Give it a time limit. Ignore a second press while sending. Closing the dialog stops it.
 - The server checks everything again: bot token, email, length, allowed project and allowed origin. Limit repeats.
+
+## If it sends an email
+Follow [emails.md](emails.md). It has the shape every email shares, what mail apps break, the sending limits, the note to the team and ready code. Never design one from scratch.
+
+Clicks and sign-ups need separate rate limits. A form that logs four clicks first can use up a shared limit and lose the sign-up.
 
 ## Turnstile
 1. Make or reuse a widget. The site key is public. The **secret stays on the server**.
@@ -37,6 +42,6 @@ Say what opening the form records, what sending it records, where it goes, what 
 Test with a fake endpoint first: success, refusal, no network, closing mid-send, pressing twice. After release, and with the owner's OK, send **one** real request and find it in the records. Until then report the form as untested.
 
 ## Done when
-All five cases behave, the live request was found and Privacy matches. Local previews never write to live metrics.
+All five cases behave, the live request was found and Privacy matches. If it sends an email, that email was seen in a real inbox. Local previews never write to live metrics.
 
 **Skills:** `turnstile-spin`, `accessible-content:form-labelling`, `agent-skills:security-and-hardening`.

@@ -7,6 +7,10 @@ Each one happened to us, or came close enough that the code now guards against i
 | --- | --- | --- |
 | A new page changed how an old one looked | Two parts used one short class name such as `.marks`, `.icon` or `.menu` | Every part has its own prefix. Page styles load only on their pages. Look at other pages after a CSS change |
 | The page scrolled sideways on phones | A grid column, long word, code block or menu grew past the screen | `minmax(0, 1fr)`, `min-width: 0`, `overflow-wrap`. Measure at 320px with menus open |
+| A form thanked people while every sign-up was refused | It never read the server's answer | Thank them only after the server says it saved it |
+| A row of names with nothing under them in Gmail | Gmail kept the tabs' look and dropped the part that opens them | No tabs or hidden parts in email. See [emails.md](emails.md) |
+| An address vanished in an email | The mail app made it a blue link on a blue panel | Every address is our own link with its own color |
+| Replies had nowhere to go | The reply address was on a domain with no MX records | Look up MX before you print or use an address |
 | Text at 320px was cut although 390px was fine | A fixed-width button or caption | Let buttons wrap. Test 320px and 200% text |
 | The page jumped when a dialog opened | The scrollbar vanished | `scrollbar-gutter: stable` |
 | A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |

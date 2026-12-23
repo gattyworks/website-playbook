@@ -41,6 +41,14 @@ We made these for the playbook’s own site, following its rules. Your agent can
 
 [See all of them](https://website.gattyworks.com/shots), in landscape, portrait and square.
 
+## Emails too
+
+When a form answers by email, the playbook has one shape for it and ready code. Each email looks like its own website. These four are live.
+
+<p align="center">
+  <img src="design/emails.webp" alt="Four emails side by side on a phone, in blue, yellow, black and green. Each has a huge headline, a picture of the product and one message to copy or read." width="100%">
+</p>
+
 ## Install
 
 You need an AI agent, [Node 22](https://nodejs.org) or later and Chrome.
