@@ -13,6 +13,8 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms)), browser = awai
 try {
   const page = await browser.newPage();
   await page.size(width, 800, 2, width < 500);
+  // Less movement, so nothing is caught halfway through arriving. Colors and shapes stay.
+  await page.media({ "prefers-reduced-motion": "reduce" });
   // Forms can't leave the page while we play with them.
   await page.call("Page.addScriptToEvaluateOnNewDocument", { source: 'addEventListener("submit", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true);' });
   await page.goto(url);
