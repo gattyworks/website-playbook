@@ -6,7 +6,7 @@
 node "${CLAUDE_SKILL_DIR}/scripts/speed.mjs" http://localhost:4173     # is it light?
 node "${CLAUDE_SKILL_DIR}/scripts/smooth.mjs" http://localhost:4173    # is it smooth, and what is in the way?
 ```
-Run both after step 5, after step 6 and before release. When you change a page that is already live, give `smooth.mjs` the live address too: **a new version may not be heavier than the one it replaces.**
+Run both after step 5, after step 6 and before release. When you change a page that is already live, build the old version too and give `smooth.mjs` both. **A new version may not be heavier than the one it replaces.** Compare two local builds. A host can add its own scripts to the live page.
 
 | What | Limit |
 | --- | --- |
@@ -36,7 +36,7 @@ Count late frames while a scene plays. If a quarter of them are late, switch off
 - Your own computer hides the problem. Test slowed down.
 - **One run proves nothing.** Clock speed and other programs can double a result. Let the versions take turns, use a fresh browser each time, and compare the middle run.
 - **A page that isn't drawn looks wonderfully fast.** Chrome skips windows behind other windows. Check that the page scrolled and was drawn before you believe a number.
-- If the runs differ by a third, say "no clear difference".
+- If the runs differ by a third, say "no clear difference". The tool does this too.
 
 ## Pictures and clips
 - Save at the largest size it is shown, and no larger. WebP at about 60 is right for most pictures.

@@ -2,7 +2,7 @@
 
 **Goal:** the thing the owner approved is exactly what is live, and there is a way back.
 
-Run `speed.mjs` on the build, and `smooth.mjs` on the build and the live address together, before you ask for the yes. The new version may not be heavier. Limits are in [speed.md](speed.md).
+Run `speed.mjs` on the build, and `smooth.mjs` on the new build and a build of the live version, before you ask for the yes. The new version may not be heavier. Limits are in [speed.md](speed.md).
 
 ## Before
 1. Show the owner a local preview or screenshots on phone and desktop. **Wait for a clear yes.** An earlier yes covers only what they saw.

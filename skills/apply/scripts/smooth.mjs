@@ -1,10 +1,11 @@
 // Is scrolling smooth, and what makes it heavy? Counts the processor time Chrome needs for each frame.
 // node smooth.mjs <page address> [<the older version's address>] [--rounds 3] [--width 390] [--strict]
-// Give two addresses to compare a change with what it replaces. The versions take turns, each in a fresh browser.
+// Give two addresses to compare a change with what it replaces. Two local builds are fairest. The versions take turns, each in a fresh browser.
 import { launch } from "./chrome.mjs";
 const args = process.argv.slice(2), value = (name, other) => { const i = args.indexOf(name); return i < 0 ? other : Number(args.splice(i, 2)[1]); };
 const rounds = value("--rounds", 3), width = value("--width", 390), strict = args.includes("--strict"), urls = args.filter((a) => /^https?:/.test(a)).slice(0, 2);
 if (!urls.length || !(rounds > 0) || !(width > 0)) { console.error("Usage: node smooth.mjs <page address> [<older address>] [--rounds 3] [--width 390] [--strict]"); process.exit(2); }
+if (urls[1] && rounds < 3) { console.error("One or two rounds can't compare versions. Use --rounds 3 or more."); process.exit(2); }
 // A weak phone can be four times slower than this computer, and has 16 milliseconds for each frame.
 const limit = 4, kinds = {
   "your scripts": ["FunctionCall", "EvaluateScript", "FireAnimationFrame", "EventDispatch", "TimerFire", "RunMicrotasks", "ParseHTML"],
@@ -69,9 +70,9 @@ for (const [i, url] of urls.entries()) {
   console.log(`${i ? "Older" : "This "}  ${ms(totals[i])}  ${i ? "" : totals[i] <= limit ? "ok, the limit is 4 ms" : "LOOK, the limit is 4 ms"}  ${url}`);
   for (const name of Object.keys(kinds)) console.log(`         ${ms(middle(results[i].map((r) => r.parts[name])))}  ${name}`);
 }
-const change = totals[1] ? Math.round((totals[0] / totals[1] - 1) * 100) : 0;
-if (totals[1]) console.log(`\n${Math.abs(change) <= Math.max(5, spread * 50) ? "About the same as the older version" : change < 0 ? `${-change}% lighter than the older version` : `LOOK  ${change}% heavier than the older version`}. Runs differed by up to ${Math.round(spread * 100)}%.`);
-if (spread > .3) console.log("The runs differ a lot, so this computer is busy. Close things and use --rounds 6 before you believe a small change.");
+const change = totals[1] ? Math.round((totals[0] / totals[1] - 1) * 100) : 0, unclear = spread > .33 || Math.abs(change) <= Math.max(5, spread * 50);
+if (totals[1]) console.log(`\n${unclear ? "No clear difference from the older version" : change < 0 ? `${-change}% lighter than the older version` : `LOOK  ${change}% heavier than the older version`}. Runs differed by up to ${Math.round(spread * 100)}%.`);
+if (spread > .33) console.log("The runs differ a lot, so this computer is busy. Close things and use --rounds 6 before you believe a small change.");
 const seen = {};
 for (const r of results[0]) for (const b of r.blame) (seen[b.name] ??= []).push(b);
 const asks = Object.entries(seen).map(([name, list]) => ({ name, time: middle(list.map((b) => b.time)), often: middle(list.map((b) => b.often)) })).filter((b) => b.often > .3 && b.time > .02).sort((a, b) => b.time - a.time).slice(0, 5);
@@ -80,4 +81,4 @@ if (asks.length) {
   for (const b of asks) console.log(`  ${ms(b.time)}  ${b.name}`);
 }
 console.log("\nNOT CHECKED  Real phones, Safari and Firefox, the graphics chip, and heat and battery.");
-if (strict && (totals[0] > limit || (totals[1] && change > Math.max(5, spread * 50)))) process.exitCode = 1;
+if (strict && (totals[0] > limit || (totals[1] && !unclear && change > 0))) process.exitCode = 1;

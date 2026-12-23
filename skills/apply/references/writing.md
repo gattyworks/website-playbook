@@ -8,7 +8,7 @@ New projects start with **simple English**. The rules come from the ideas in [AS
 1. Read what the project already has: `AGENTS.md`, `DESIGN.md`, a voice guide, its best pages.
 2. **It has a style of its own?** That style wins. Write it in the record and raise no faults against it. If simple English would clearly help readers, say so once, with one of their sentences before and after. Then drop it.
 3. **It has none, or it is new?** Use simple English and tell the owner in one line.
-4. Fill in `**Writing style:**` in `docs/playbook.md`: `Simple English`, or a few words about their own style. The checker reads that line and stays quiet when the style is theirs.
+4. Fill in `**Writing style:**` in `docs/playbook.md`: `Simple English`, or a few words about their own style. The checker reads that line. When the style is theirs, it stays quiet.
 
 ## Where it fits
 | Text | How strict |
@@ -41,7 +41,7 @@ New projects start with **simple English**. The rules come from the ideas in [AS
 ```sh
 node "${CLAUDE_SKILL_DIR}/scripts/words.mjs" dist --project .
 ```
-It takes pages, folders, addresses and Markdown. It lists long sentences, stiff words, crowded paragraphs and sentences that hide who acts. **They are suggestions, never faults.** It cannot tell whether a sentence is true. Read the page aloud once as well.
+Don't run it on a project with its own style. It takes pages, folders, addresses and Markdown. It lists long sentences, stiff words, crowded paragraphs and sentences that hide who acts. **They are suggestions, never faults.** It cannot tell whether a sentence is true. Read the page aloud once as well.
 
 ## Done when
 The record names the writing style. In simple English, no instruction or policy has a sentence that you had to read twice, and one person outside the project told you back what the page says.

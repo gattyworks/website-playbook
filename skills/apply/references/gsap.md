@@ -32,7 +32,7 @@ For the commands, load GreenSock's own skills from https://github.com/greensock/
 ## Check
 Scroll slowly, fling to the end, turn round halfway, go back to the top, turn the phone, switch on reduced motion, and block the library's file. Then compare with what it replaces:
 ```sh
-node "${CLAUDE_SKILL_DIR}/scripts/smooth.mjs" <new address> <old address>
+node "${CLAUDE_SKILL_DIR}/scripts/smooth.mjs" <new build> <old build>
 ```
 
 ## Done when
