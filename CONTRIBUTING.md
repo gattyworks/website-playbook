@@ -22,6 +22,7 @@ npm test
 npm start                      # then, from another terminal:
 node ../scripts/audit.mjs http://localhost:4173 --project .
 node ../scripts/blog.mjs http://localhost:4173/blog
+node ../scripts/repo.test.mjs
 ```
 
 ## House rules

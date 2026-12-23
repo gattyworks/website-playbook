@@ -7,8 +7,9 @@ Run `states.mjs` on each page with a form, a menu or a filter, and look at its p
 ## Before
 1. Show the owner a local preview or screenshots on phone and desktop. **Wait for a clear yes.** An earlier yes covers only what they saw.
 2. Fetch, bring in the latest main and test again. Someone else may have released.
-3. Read the whole diff. Look for keys, private names, test values and files that should not be public.
-4. Write down the commit that is live now. That is your way back.
+3. If the project has a repository, run `repo.mjs` on it. Before you make one public, read [repository.md](repository.md).
+4. Read the whole diff. Look for keys, private names, test values and files that should not be public.
+5. Write down the commit that is live now. That is your way back.
 
 ## Pull request
 Three parts, short: what changed in visitor words, **what was checked and what was not**, and how to undo it. Merge only with the owner's OK, and use the project's own deploy path.
