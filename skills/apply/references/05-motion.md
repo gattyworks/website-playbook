@@ -4,6 +4,8 @@
 
 **Smooth first.** Read [speed.md](speed.md) before you design a movement. For one big scroll scene, see [gsap.md](gsap.md).
 
+For a plain change between sections or cards, review [the transition patterns](section-transitions.md). Skip this if either section already moves on scroll.
+
 ## Rules
 1. **One thing moves.** Decide what never moves. It is usually the main action.
 2. **Objects travel, words fade.** Letters that slide and resize are hard to read and look blurry.
