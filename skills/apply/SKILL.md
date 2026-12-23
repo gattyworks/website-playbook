@@ -35,7 +35,7 @@ The audit's verdict is a first guess. `do` means work was found. `check` means i
 | 2 | [Identity and design guide](references/02-identity.md) | The brand is fixed and written down. Then only check it | Tokens live in one file, /design works on a phone, the kit downloads, and the site is still recognizable with its name hidden |
 | 3 | [Core pages and components](references/03-pages.md) | Never | The main action works by touch and keyboard at 320 to 2560px, and every dialog closes with Escape and gives focus back |
 | 4 | [Blog](references/04-blog.md) | Nobody will write. An empty blog looks abandoned | List, article, search, both layouts, art and side shapes work, and a scheduled post is 404 until its time |
-| 5 | [Motion](references/05-motion.md) | Never skip the reduced motion check | Each movement has a reason, can be interrupted, and stops with reduced motion |
+| 5 | [Motion](references/05-motion.md) | Never skip the reduced motion check | Each movement has a reason, can be interrupted, stops with reduced motion, and `smooth.mjs` passes |
 | 6 | [Images](references/06-images.md) | Never skip link previews. Story and square sizes are optional | A person looked at every picture, no picture covers a word, and each main page has its own preview |
 | 7 | [Policy pages](references/07-policies.md) | Keep Privacy if anything is recorded or sent. Skip pages no fact needs | Every sentence traces to a file, header or the owner's word, and AI tools can read whether the site may be copied |
 | 8 | [Metrics and forms](references/08-forms.md) | No form and no analytics | One real request was sent on the live site and found in the records, with the owner's OK |
@@ -59,12 +59,18 @@ For a site on another stack, keep that stack. Take the pieces you need from the 
 
 For any control, section, pop-up or loader, read [components.md](references/components.md) first. This also applies when someone asks only for that, on any project: "add a loader", "we need skeletons", "make this smoother". It has ready parts, one shared feel and a table that picks the right loader. If the site already has its own parts, keep them and bring over the rules.
 
+## One big moving scene
+
+When someone asks for a scroll story, or for GSAP, read [gsap.md](references/gsap.md) first. It says when a library is worth its weight, and how to keep it smooth.
+
 ## Sending an email
 
 When a form should answer by email, or someone asks for an email design on any project, read [emails.md](references/emails.md) first. One shape for every email, ready code, and the sending rules.
 
 ## Rules for every step
 
+- **Smooth comes first.** The site must feel light and smooth on a weak phone before it may look impressive. Read [speed.md](references/speed.md) before you add movement, and never replace a page with a heavier one.
+- **Simple English by default** for policies, help and the blog. A project's own style wins, without argument. See [writing.md](references/writing.md).
 - If the owner asks you to copy someone else's site, read [protect.md](references/protect.md) first.
 - Show work before it goes public. Building, testing and committing to a branch are fine. Ask before a merge, a deploy, a public repository, a real message or a real form entry, unless the owner already said yes to that exact thing.
 - Write to the owner in short plain sentences. Name the thing they will see, not the technique.

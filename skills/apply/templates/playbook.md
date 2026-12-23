@@ -1,12 +1,13 @@
 # Website playbook record
 
-Status starts as do, check, skip or ask, then becomes doing or done. Evidence is a file, a command result, a screenshot or the owner's words with a date.
+Status starts as do, check, skip or ask, then becomes doing or done. Evidence is a file, a command result, a screenshot or the owner's words with a date. For the writing style, look for the project's own voice first. Write "Simple English" only when it has none.
 
 - **For whom:**
 - **What they can do here:**
 - **The one main action:**
 - **What must stay as it is:**
 - **What we must not claim:**
+- **Writing style:**
 
 | # | Step | Status | Why, and the evidence | Still open |
 | --- | --- | --- | --- | --- |

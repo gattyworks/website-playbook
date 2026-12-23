@@ -168,6 +168,9 @@ Part of the result for a small test bakery with faults added on purpose:
 | `blog.mjs` | Uses a blog like a reader: search, layouts, Back and section links |
 | `shots.mjs` | Makes pictures from the real site: glowing backgrounds, and carousels with one line running through every slide. Reports anything that covers a word |
 | `live.mjs` | Compares the live site with the approved build, page by page |
+| `speed.mjs` | Loads a page like a cheap phone and checks its weight and its slowest frames |
+| `smooth.mjs` | Counts the work for each frame while a page scrolls, compares two versions, and names the function that slows it down |
+| `words.mjs` | Suggests simpler English for policies, help and blog posts. It never fails, and a project's own style wins |
 
 <img src="design/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
 

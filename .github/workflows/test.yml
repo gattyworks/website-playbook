@@ -45,3 +45,5 @@ jobs:
       - run: node ../scripts/live.mjs http://localhost:4173 http://localhost:4173
       - run: node ../components/test.mjs
       - run: node ../scripts/speed.mjs http://localhost:4173 --slow 1
+      - run: node ../scripts/smooth.mjs http://localhost:4173 --rounds 1
+      - run: node ../scripts/words.mjs dist

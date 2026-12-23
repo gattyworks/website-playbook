@@ -37,6 +37,10 @@ Each one happened to us, or came close enough that the code now guards against i
 | Back lost the reader's search | It relied on the browser keeping the page in memory | Keep search and layout in `history.state` |
 | A gliding picture showed double | Old and new were both visible | Hide the old one at once and let the new one fill the box |
 | The whole page froze while cards moved | The root was captured too | Drop the root's name during a layout change |
+| Scrolling was heavy before anything moved | A header asked for `scrollY` on every scroll, and the browser worked out the whole page again each time | An `IntersectionObserver` on one line at the top. `smooth.mjs` names functions like this |
+| A new scene cost more than the one it replaced | All the shapes shared one SVG, so each movement drew every shape again | One element and one layer for each shape |
+| A speed test said "8% lighter", and it was noise | The versions ran once each, and some pages were never drawn because their window was behind another | Fresh browser, versions in turn, several rounds, and check that the page was drawn |
+| Words were cut in half when people stopped scrolling | The movement was tied to every pixel of scroll | The scroll chooses the step and the timeline finishes it |
 
 ## Release and testing
 | What happened | Why | Now |
