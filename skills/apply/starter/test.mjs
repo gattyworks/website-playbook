@@ -30,8 +30,9 @@ test("links inside the site lead somewhere", () => {
     for (const [, link] of file(path).matchAll(/(?:href|src)="(\/[^"?#]*)/g))
       assert.ok(["", ".html", "index.html"].some((end) => link + end !== "/" && existsSync("dist" + link + end) && /\.\w+$/.test(link + end)), path + " links to " + link);
 });
-test("only blog pages load the gliding styles", () => {
-  for (const path of html) assert.equal(file(path).includes("/assets/blog.css"), path.startsWith("blog"), path);
+test("only blog pages glide, and the page itself carries the rule", () => {
+  for (const path of html) for (const part of ["/assets/blog.css", "@view-transition"]) assert.equal(file(path).includes(part), path.startsWith("blog"), path + " " + part);
+  for (const path of html.filter((p) => p.startsWith("blog"))) assert.ok(file(path).indexOf("@view-transition") < file(path).indexOf("/assets/site.css"), path);
 });
 test("every article lists its own sections and shares art with its card", () => {
   for (const path of html.filter((p) => p.startsWith("blog/"))) {

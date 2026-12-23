@@ -10,7 +10,7 @@
 ## Shared parts
 | Part | What good looks like |
 | --- | --- |
-| Header | Mark on the left, one menu button on the right. Clear at the top, frosted after a few pixels of scroll |
+| Header | Mark on the left, one menu button on the right. Clear at the top on every page and size, frosted after a few pixels of scroll. Without a script it stays solid, or words run behind it. The name is written with the same capitals as everywhere else |
 | Menu | Opens as a panel. Two bars turn into a cross **under the same finger**. Main links are large, policy links are one quiet line. The current page is marked |
 | Footer | As tall as its content. A line with some character, page links, one contact button, policies, a small credit |
 | Contact | Asks what brings the person here, two or three choices, then WhatsApp or email. Each choice writes a matching message. The two buttons are [the same size](components.md#two-buttons-together). Say "You choose when to send it" |

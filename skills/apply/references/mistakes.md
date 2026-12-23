@@ -14,6 +14,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | Text at 320px was cut although 390px was fine | A fixed-width button or caption | Let buttons wrap. Test 320px and 200% text |
 | The page jumped when a dialog opened | The scrollbar vanished | `scrollbar-gutter: stable` |
 | WhatsApp and Email were stacked on a phone at two widths | Each button took the width of its own word, and nobody looked at the thank-you on a phone | The group sets the width. Look at every state that appears after a press, at 390px |
+| Two links were stacked on a laptop beside an empty half | A dot written between them took a cell in the grid | Only the buttons go in the group. Check a laptop too, not only a phone |
+| A floating button covered the footer's buttons | It left only when the article was almost gone | It leaves when the last links arrive |
 | A ticked box looked the same as an empty one | It was white on or off, with the browser's grey tick | On is solid and in the brand's color. `states.mjs` compares the two |
 | A button's words vanished on hover, twice, on two sites | A hover color meant for one background was used on another | Every version of a button has its own hover. `states.mjs` measures the words in each state |
 | A menu button never answered a press | Only the main buttons had hover and pressed styles | One rule for everything people can press. `states.mjs` lists the silent ones |
@@ -35,7 +37,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | Animations looked broken, froze or took seconds in tests | The tab was **hidden**, so the browser slowed it down | Test in a front tab. In headless Chrome use separate windows and turn background throttling off |
 | Many animation tests failed together, but each passed alone | Too many at once on one computer | Run timing tests one or two at a time |
 | A section link looked wrong in a test and right by eye | It was measured during a smooth scroll | Turn smooth scrolling off, or wait 3 seconds |
-| Every page change animated | The transition rule was in the shared stylesheet | Keep it in the blog's stylesheet |
+| Every page change animated | The transition rule was in the shared stylesheet | Put it only in the pages that should glide |
+| The glide worked in every local test and 1 time in 9 on the live site | The rule was in a stylesheet. We think another file arrived first and Chrome had already decided. With the rule in the page itself it ran 9 times in 9 | A small `<style>` in the head, and a look at the live site after release |
 | The console showed aborted transitions | A second click interrupted the first | Skip the first one and catch its `ready` promise |
 | The glide worked only sometimes | The new page painted before its picture was in the document | `rel="expect"` makes the first paint wait for it |
 | Back lost the reader's search | It relied on the browser keeping the page in memory | Keep search and layout in `history.state` |

@@ -1,4 +1,4 @@
-/* The blog list and its articles. Only pages that load this file glide into each other. */
+/* The blog list and its articles. */
 .go-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: 16px; padding: 0 18px 0 13px; border-radius: var(--radius-pill); background: var(--surface); color: var(--heading); font-size: 1rem; font-weight: 650; text-decoration: none; }
 .go-back:is(:hover, :active) { background: var(--action); color: var(--on-action); }
 .journal .prose h1 { margin-top: 12px; font-size: clamp(2.375rem, 6.2vw, 4.25rem); }
@@ -69,7 +69,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .views::before { transition: transform 260ms var(--ease-enter); }
   /* The picture glides between the list and its article. Words only fade. */
-  @view-transition { navigation: auto; }
+  /* The rule that allows it is in the head of each blog page. See glides in build.mjs. */
   .site-header { view-transition-name: site-header; }
   .journal :is(.note-art, .story img) { view-transition-name: var(--art); view-transition-class: art; }
   .journal :is(.prose h1, .story h2) { view-transition-name: var(--title); view-transition-class: title; }

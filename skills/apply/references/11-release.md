@@ -17,6 +17,8 @@ Three parts, short: what changed in visitor words, **what was checked and what w
 Find out how it deploys before doing anything. If merging to main deploys by itself, do not also deploy by hand. Check that the build ran for the merge commit, for the right project and branch.
 
 ## Check live
+Use the live site like a visitor: search, open a page, go back, and watch the movements. A real network and the host's own scripts change the order in which files arrive. For the first minutes a visitor can get a mix of old and new files, so check again after a few minutes before you call it a fault.
+
 Run the same commit locally, then:
 ```sh
 node "${CLAUDE_SKILL_DIR}/scripts/live.mjs" http://localhost:4173 https://example.com --commit <merge sha>

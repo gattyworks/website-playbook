@@ -32,6 +32,9 @@ Two choices such as WhatsApp and Email, or Save and Cancel, are one group. Diffe
 
 - **Stacked, usually on a phone:** the same width and height, as wide as the space they share. The main one comes first.
 - **Beside each other:** the same height always. Give two equal choices the same width too. A main action next to a small quiet one may differ, when it clearly looks planned.
+- **Stack only when there is no room.** Two buttons under each other beside an empty half of the page look forgotten. Check a laptop as well as a phone.
+- Put only the buttons in the group. A dot or a word written between them takes a place of its own and pushes the second one down.
+- Give each its own icon when they do different things.
 - Let the group decide, not each button. This is even at every width, and it stacks by itself:
   ```css
   .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 10px; }
