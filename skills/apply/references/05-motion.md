@@ -2,6 +2,8 @@
 
 **Goal:** motion shows where something came from, then gets out of the way.
 
+**Smooth first.** Read [speed.md](speed.md) before you design a movement. For one big scroll scene, see [gsap.md](gsap.md).
+
 ## Rules
 1. **One thing moves.** Decide what never moves. It is usually the main action.
 2. **Objects travel, words fade.** Letters that slide and resize are hard to read and look blurry.
@@ -45,9 +47,9 @@ Watch at normal speed, then slowed down. Press twice quickly. Press Escape mid-w
 
 Count every movement on the pages you are checking, including scroll effects and the shared header.
 
-Then run `speed.mjs` and read [speed.md](speed.md). A page full of motion must still be light.
+Then run `speed.mjs` and `smooth.mjs`. A page full of motion must still be light, and never heavier than the page it replaces.
 
 ## Done when
-You can say why each movement exists, closing a dialog halfway turns around, quick presses end in the right state, and nothing travels with reduced motion on load or after a press.
+You can say why each movement exists, closing a dialog halfway turns around, quick presses end in the right state, nothing travels with reduced motion on load or after a press, and both speed tools pass.
 
 **Skills:** `better-motion`, `emil-design-eng`, `inclusive-interaction:motion-sensitivity`.

@@ -13,13 +13,17 @@ You are writing the policy pages for <site>, <what it is>.
    form, download, licensed asset and contact route. Quote the file or header for each.
 2. Choose pages. Keep a page only if a fact from step 1 needs it, or a visitor would
    reasonably look for it. Fold thin topics into another page. List what you left out and why.
-3. Write each page in plain English for someone who came to do <the main action>.
+3. Write each page in simple English, following references/writing.md, unless the project
+   has its own style. The reader came to do <the main action>.
    Lead with the answer. Say what happens, who receives what and what the visitor can do.
    State only what step 1 proves. Never add a promise, response time, certification or
    governing law that the owner has not confirmed.
 4. End each page with a real contact address and the date it was updated.
 5. Report any choice the owner needs to confirm before release.
 ```
+
+## If the owner asks "what do I need?"
+Most small sites need three pages and one file, in this order: **Privacy**, **Security** with `security.txt`, **Terms**, and Credits if you use other people's work. Sites made quickly with AI often have none, and their owners don't know what the site records. So start with the facts, not with a template.
 
 ## Which page needs which fact
 | Page | Keep it when |
@@ -64,4 +68,4 @@ Most owners want the site found and quoted, but not cloned. Read [protect.md](pr
 Add a test for each promise. The starter's test fails if any script starts storing something, until Privacy says so.
 
 ## Done when
-A table of fact, source and page is in the project. The owner confirmed deletion, reuse rights, contact address and rewards. Every page has a real date, and the footer links to all of them.
+A table of fact, source and page is in the project. The owner confirmed deletion, reuse rights, contact address and rewards. Every page has a real date, the footer links to all of them, and `words.mjs` has nothing left that you would change.

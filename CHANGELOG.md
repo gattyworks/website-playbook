@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.12.0 - 24 December 2026
+
+- **Smooth comes first.** It is now the first rule: a site must be smooth on a weak phone before it may look impressive, and a new version may not be heavier than the one it replaces.
+- **A tool that measures smoothness.** `smooth.mjs` counts the work for each frame while a page scrolls, compares two versions fairly and names the function that slows it down.
+- **What makes scrolling heavy,** from our own pages, and how a scene can switch off its extras on a slow device.
+- **One big scene with GSAP.** When the library is worth its weight, what it costs, its license, and how to build a scene that nobody can stop halfway.
+- **Simple English by default** for policies, help and the blog, based on the ideas in ASD-STE100. A project's own writing style always wins. `words.mjs` gives suggestions and never fails.
+- Policies: a short answer to "what do I need?".
+
 ## 1.11.1 - 24 December 2026
 
 - Emails show social icons in their own colors, with a faint light edge so the dark ones stay clear on dark panels.

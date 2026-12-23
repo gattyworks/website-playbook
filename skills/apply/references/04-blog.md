@@ -28,7 +28,7 @@ This is where sites must differ. Fidgets uses six tiles with its toys' icons, an
 One picture per story, 1200 by 480, with a symmetrical composition (left and right match around one middle object), made from the brand's own parts. Reuse it at the top of the article. The starter draws it from `src/shapes.mjs`, which is a placeholder for art that says something about the story. Make a 1200 by 630 preview for each article in step 6.
 
 ## Writing
-Open with something that happened. Show the thing. Use headings a reader would ask about. State what you did not test. Leave out private data and client names. Follow any writing skill the project names.
+Use [simple English](writing.md) unless the project has its own voice. Open with something that happened. Show the thing. Use headings a reader would ask about. State what you did not test. Leave out private data and client names. Answer the question in the title within the first two paragraphs, because that part is what search engines and assistants quote. Follow any writing skill the project names.
 
 ## Scheduled posts
 - Set `publishAt` with date, time **and timezone**: `2026-12-24T10:00:00+05:30`. No `publishAt` means draft.

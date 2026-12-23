@@ -7,6 +7,7 @@ Status starts as do, check, skip or ask, then becomes doing or done. Evidence is
 - **The one main action:**
 - **What must stay as it is:**
 - **What we must not claim:**
+- **Writing style:** Simple English
 
 | # | Step | Status | Why, and the evidence | Still open |
 | --- | --- | --- | --- | --- |
