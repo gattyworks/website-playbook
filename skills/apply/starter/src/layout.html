@@ -14,12 +14,14 @@
     <meta property="og:description" content="{{description}}" />
     {{social}}
     <link rel="icon" href="/assets/mark.svg" />
+    {{touchIcon}}<meta name="theme-color" content="{{canvas}}" />
     {{license}}
     <link rel="alternate" type="application/rss+xml" title="{{name}}" href="/feed.xml" />
     <link rel="stylesheet" href="/assets/tokens.css" />
     <link rel="stylesheet" href="/assets/site.css" />
     {{extra}}
     <script defer src="/assets/ui.js"></script>
+    <script defer src="/assets/motion.js"></script>
     <script type="application/ld+json">{{schema}}</script>
   </head>
   <body class="{{bodyClass}}">
@@ -36,6 +38,7 @@
         <button class="button" type="button" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button>
         <nav class="footer-slim" aria-label="Policies">{{policies}}</nav>
         <small>© {{year}} {{owner}}.{{footerNotice}}</small>
+        <a class="to-top" href="#content">Back to top</a>
       </div>
     </footer>
     <dialog id="menu" class="sheet-dialog menu-dialog" aria-label="Menu">

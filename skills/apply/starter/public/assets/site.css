@@ -108,6 +108,7 @@ html:has(dialog[open]) { overflow: hidden; }
   html { scroll-behavior: smooth; }
   .site-header { transition: background-color 240ms, border-color 240ms; }
   .button, .go-back { transition: background-color 150ms, color 150ms; }
+  .answer summary .icon { transition: transform 220ms cubic-bezier(.22, .8, .24, 1); }
   .tiles svg { transition: transform 420ms cubic-bezier(.3, 1.5, .5, 1); }
   /* The base rule is the exit. The open rule is the entry, and it runs longer. */
   .sheet-dialog { transform: translateY(12px) scale(.98); transition: opacity 160ms ease-in, transform 200ms ease-in, display 200ms allow-discrete, overlay 200ms allow-discrete; }
@@ -126,4 +127,18 @@ html:has(dialog[open]) { overflow: hidden; }
 /* The thank-you starts with a green check. */
 .sent::before { content: ""; display: block; width: 56px; aspect-ratio: 1; margin: 0 auto 14px; border-radius: 50%; background: #17a35b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M29 52 44 67 72 36' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover; }
 .sent { text-align: center; font-weight: 650; color: var(--heading); }
+/* A question, and its answer as a second card tucked in below. */
+.answer summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border-radius: 20px; background: var(--surface); color: var(--heading); font-weight: 650; cursor: pointer; list-style: none; }
+.answer summary::-webkit-details-marker { display: none; }
+.answer summary .icon { margin-left: auto; }
+.answer[open]:not(.closing) summary .icon { transform: rotate(180deg); }
+.answer > div { position: relative; margin: 8px 0 10px 40px; padding: 16px 20px; border-radius: 8px 20px 20px; background: var(--surface); }
+.answer > div::before { content: ""; position: absolute; left: -20px; top: -8px; width: 12px; height: 32px; border: solid color-mix(in srgb, var(--heading) 24%, transparent); border-width: 0 0 2px 2px; border-bottom-left-radius: 12px; }
+.answer { display: flow-root; }
+.answers { display: grid; gap: 8px; margin-top: 24px; max-width: 760px; }
+.waiting { opacity: 0; }
+/* The same ending on every article: one ask, then somewhere to go. */
+.note-end { display: grid; gap: 14px; justify-items: start; margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: var(--surface); }
+.note-end h2 { margin: 0; } .note-end > div { display: flex; flex-wrap: wrap; gap: 10px; } .note-end .quiet { min-height: 48px; background: var(--canvas); }
+.updated { margin-top: 12px; font-size: .9375rem; }
 .hidden-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

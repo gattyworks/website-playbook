@@ -125,6 +125,14 @@ test("the starter was made yours before release", { skip: site.origin === "https
   assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);
   assert.notEqual(JSON.parse(readFileSync("src/tokens.json", "utf8")).primitive.mark?.$value, "#2457d6", "Choose this brand's own color");
 });
+test("questions, policies and the security contact are in place", () => {
+  const home = file("index.html");
+  for (const [q] of site.questions ?? []) assert.ok(home.includes(q), q);
+  for (const path of html.filter((p) => p !== "404.html")) for (const [href] of site.policies) assert.ok(file(path).includes(`href="${href}"`), path + " leaves out " + href);
+  assert.ok(Date.parse(file(".well-known/security.txt").match(/Expires: (.+)/)[1]) > Date.now());
+  // Nothing may start hidden in the page itself, so it still shows without a script.
+  for (const path of html) assert.doesNotMatch(file(path), /class="[^"]*\bwaiting\b/, path);
+});
 test("links to other services open in a new tab", () => {
   const { origin, ours = [] } = JSON.parse(readFileSync("site.json", "utf8")), own = [new URL(origin).hostname, ...ours];
   for (const name of readdirSync("dist", { recursive: true }).filter((n) => n.endsWith(".html")))

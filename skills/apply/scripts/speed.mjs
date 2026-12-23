@@ -51,8 +51,8 @@ try {
   ];
   console.log(`\nSpeed of ${url}\n390px phone, computer slowed ${slow} times, no saved files\n`);
   for (const [name, value, limit, unit] of rows) console.log(`${value <= limit ? "ok  " : "LOOK"}  ${name.padEnd(32)}${String(value).padStart(8)}  limit ${limit} ${unit}`);
-  const twice = all.map((f) => f.url.split("?")[0]).filter((u, i, list) => list.indexOf(u) !== i && !/\.(mp4|webm)$|favicon/.test(u));
-  if (twice.length) console.log("LOOK  Loaded twice                    " + [...new Set(twice)].map((u) => u.split("/").pop()).join(", "));
+  const twice = all.map((f) => { const u = new URL(f.url); u.searchParams.delete("v"); return u.href; }).filter((u, i, list) => list.indexOf(u) !== i && !/\.(mp4|webm)(\?|$)|favicon/.test(u));
+  if (twice.length) console.log("LOOK  Loaded twice                    " + [...new Set(twice)].map((u) => u.split("/").pop().slice(0, 60)).join(", "));
   if (busy) console.log(`\nThis computer is busy: an empty page already drops frames (${Math.round(idle)}ms). Trust the sizes. Measure the times again when it is quiet.`);
   console.log("\nHeaviest files");
   for (const f of all.sort((a, b) => b.size - a.size).slice(0, 6)) console.log(`${String(kb(f.size)).padStart(8)} KB  ${f.url.slice(0, 90)}`);
