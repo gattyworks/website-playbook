@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.13.0 - 24 December 2026
+
+- **Every state says what it means.** One color for each meaning, the states each control needs, the situations each page can get into, and how to move between them.
+- **`states.mjs`** puts every kind of control through its states, saves one picture of all of them and reports the ones that look alike: focus you can't see, on that looks like off, a mistake that looks fine, and buttons that never answer.
+- **Buttons that belong together are the same size,** beside each other or stacked. A rule, one line of CSS that does it, and an audit check that finds uneven stacks at five widths.
+- Look at every state that appears after a press on a phone: the thank-you, errors, empty states and pop-ups.
+
 ## 1.12.1 - 24 December 2026
 
 - The email to the team says what was sent in three or four words, with requests for help in bold.

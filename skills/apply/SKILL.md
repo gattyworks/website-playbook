@@ -33,7 +33,7 @@ The audit's verdict is a first guess. `do` means work was found. `check` means i
 | --- | --- | --- | --- |
 | 1 | [Understand](references/01-understand.md) | Never. It can be five lines | The owner agreed one sentence each for who it is for, what they can do here and the one main action |
 | 2 | [Identity and design guide](references/02-identity.md) | The brand is fixed and written down. Then only check it | Tokens live in one file, /design works on a phone, the kit downloads, and the site is still recognizable with its name hidden |
-| 3 | [Core pages and components](references/03-pages.md) | Never | The main action works by touch and keyboard at 320 to 2560px, and every dialog closes with Escape and gives focus back |
+| 3 | [Core pages and components](references/03-pages.md) | Never | The main action works by touch and keyboard at 320 to 2560px, every dialog closes with Escape and gives focus back, and `states.mjs` passes |
 | 4 | [Blog](references/04-blog.md) | Nobody will write. An empty blog looks abandoned | List, article, search, both layouts, art and side shapes work, and a scheduled post is 404 until its time |
 | 5 | [Motion](references/05-motion.md) | Never skip the reduced motion check | Each movement has a reason, can be interrupted, stops with reduced motion, and `smooth.mjs` passes |
 | 6 | [Images](references/06-images.md) | Never skip link previews. Story and square sizes are optional | A person looked at every picture, no picture covers a word, and each main page has its own preview |
@@ -70,6 +70,7 @@ When a form should answer by email, or someone asks for an email design on any p
 ## Rules for every step
 
 - **Smooth comes first.** The site must feel light and smooth on a weak phone before it may look impressive. Read [speed.md](references/speed.md) before you add movement, and never replace a page with a heavier one.
+- **Every state says what it means.** On, off, busy, wrong and done must be clear without reading. Read [states.md](references/states.md) when you make or check anything people press or fill in.
 - **Simple English by default** for policies, help and the blog. A project's own style wins, without argument. See [writing.md](references/writing.md).
 - If the owner asks you to copy someone else's site, read [protect.md](references/protect.md) first.
 - Show work before it goes public. Building, testing and committing to a branch are fine. Ask before a merge, a deploy, a public repository, a real message or a real form entry, unless the owner already said yes to that exact thing.

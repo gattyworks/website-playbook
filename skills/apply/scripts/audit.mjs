@@ -61,6 +61,16 @@ function inspect() {
     const box = el.getBoundingClientRect();
     return box.right > 0 && box.bottom + scrollY > 0 && (box.height < 43.5 || box.width < 24);
   }).map((el) => `${name(el)} “${label(el).slice(0, 24)}” ${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)}`);
+  // Two or three buttons of one height, one above the other, look like a mistake when their widths differ.
+  const solid = (el) => { const s = getComputedStyle(el); return !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor) || s.backgroundImage !== "none" || parseFloat(s.borderTopWidth) > 0 || /inset/.test(s.boxShadow); };
+  const uneven = [];
+  for (const parent of new Set(controls.map((el) => el.parentElement))) {
+    const group = [...parent.children].filter((el) => el.matches("a[href], button, [role=button], input[type=submit]") && shown(el) && solid(el) && el.getBoundingClientRect().height >= 36);
+    if (group.length < 2 || group.length > 3) continue;
+    const boxes = group.map((el) => el.getBoundingClientRect()), widths = boxes.map((b) => Math.round(b.width));
+    const stacked = boxes.every((b, i) => !i || (b.top >= boxes[i - 1].bottom - 1 && b.top - boxes[i - 1].bottom < 32 && Math.abs(b.height - boxes[0].height) < 9));
+    if (stacked && Math.max(...widths) - Math.min(...widths) > 3) uneven.push(group.map((el, i) => `“${label(el).slice(0, 20)}” ${widths[i]}px`).join(" above "));
+  }
   // Is anything painted over the words? Sample five points along each line.
   const covered = [];
   const before = scrollY;
@@ -100,7 +110,7 @@ function inspect() {
   const ids = [...document.querySelectorAll("[id]")].map((n) => n.id);
   const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map((n) => { try { JSON.parse(n.textContent); return "ok"; } catch { return "broken"; } });
   return {
-    over, wide, small, covered, faint, unmeasured,
+    over, wide, small, uneven, covered, faint, unmeasured,
     unnamed: controls.filter((el) => !label(el) && !el.placeholder).map(name),
     h1: document.querySelectorAll("h1").length, title: document.title, description: meta("description"),
     canonical: document.querySelector("link[rel=canonical]")?.href ?? "", image: meta("og:image"), imageAlt: meta("og:image:alt"), robots: meta("robots"),
@@ -161,6 +171,7 @@ try {
           if (d.over > 1) add("high", 3, "The page is wider than the screen", at, `${d.over}px over. Look at ${d.wide.join(", ") || "a hidden element"}`);
           for (const one of d.covered) add("high", 3, "Something is painted over words", at, one);
           if (width === 390) for (const one of d.small) add("medium", 3, "Touch targets under 44px high", at, one);
+          for (const one of d.uneven) add("medium", 3, "Stacked buttons have different widths", at, one);
           if (width === 1440) for (const one of d.faint) add("high", 2, "Text contrast is too low", at, one);
           if (width === 1440) unmeasured += d.unmeasured;
           if (shots && (width === 390 || width === 1440)) writeFileSync(join(shots, `${slugOf(path)}-${width}.png`), await page.shot());

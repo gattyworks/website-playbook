@@ -17,12 +17,29 @@ Ready parts in [`components/`](../components). Plain CSS and JavaScript, no libr
 | One highlight | It glides between choices. It does not fade out and in |
 | **Everything that opens also closes smoothly** | Answers, menus, pop-ups, tabs and lists. 280 to 320ms to open, about 220ms to close. When one closes as another opens, both move together. Check it in Safari too |
 | Nothing jumps | Hold the space first: both words in a copy button, a picture's width and height, digits of equal width |
+| **Buttons that belong together are the same size** | Beside each other or stacked. See below |
 | Corners fit inside each other | Inner radius = outer radius minus the gap |
 | Shadows mean floating | Menus, dialogs and messages only. Cards use a color or a thin line |
 | It can turn around | Use transitions, so a second press reverses from where it is |
 | One entrance for each thing | Seen once, then still |
 | Fingers | 44px or more, however small it looks |
 | Smooth | Animate `transform` and `opacity`. Small parts may change size. Avoid moving blur and big shadows |
+
+For what each state must look like, read [states.md](states.md).
+
+## Two buttons together
+Two choices such as WhatsApp and Email, or Save and Cancel, are one group. Different widths look like nobody checked.
+
+- **Stacked, usually on a phone:** the same width and height, as wide as the space they share. The main one comes first.
+- **Beside each other:** the same height always. Give two equal choices the same width too. A main action next to a small quiet one may differ, when it clearly looks planned.
+- Let the group decide, not each button. This is even at every width, and it stacks by itself:
+  ```css
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); gap: 10px; }
+  ```
+- A row of many filters or tags is different. Those take the width of their word.
+- If you break this on purpose, be able to say why.
+
+The audit finds uneven stacks on the page at five widths. It can't see what appears later, so also **look at the thank-you, the error, the empty state and every pop-up on a phone.**
 
 ## Parts
 | Part | Use it for | Files |

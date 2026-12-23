@@ -170,6 +170,7 @@ Part of the result for a small test bakery with faults added on purpose:
 | `live.mjs` | Compares the live site with the approved build, page by page |
 | `speed.mjs` | Loads a page like a cheap phone and checks its weight and its slowest frames |
 | `smooth.mjs` | Counts the work for each frame while a page scrolls, compares two versions, and names the function that slows it down |
+| `states.mjs` | Puts each control through its states, saves one picture of all of them, and reports states that look alike |
 | `words.mjs` | Suggests simpler English for policies, help and blog posts. It never fails, and a project's own style wins |
 
 <img src="design/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
