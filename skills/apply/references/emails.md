@@ -54,7 +54,7 @@ Buttons, links and one moving picture are the interaction an email can have. A c
 - Privacy and the form say that an email is sent. Search the site for "no automatic email" before you switch it on.
 
 ## Tell the team
-New sign-ups reach the team as **one plain email, at most every 15 minutes,** however many there are. White, a small colored header with the service's name, then for each person: the address, which site and how they found it, when, and one line on what we did, such as "We sent them the playbook guide and the AI prompt". A button opens the records. If nothing was sent, say so. No email when nobody signed up.
+New sign-ups reach the team as **one plain email, at most every 15 minutes,** however many there are. White, a small colored header with the service's name, then for each person: the address, which site and how they found it, when, and what we did in three or four words, such as "Sent guide and prompt". Put a request for help in bold on the same line, because it is a lead. A button opens the records. If nothing was sent, say "No email sent". No email when nobody signed up.
 
 Send it only to addresses the mail service knows are yours. On Cloudflare those are free and don't use the visitors' limits.
 
