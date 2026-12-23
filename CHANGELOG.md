@@ -9,6 +9,10 @@ Versions follow [semantic versioning](https://semver.org).
 - **Buttons that belong together are the same size,** beside each other or stacked. A rule, one line of CSS that does it, and an audit check that finds uneven stacks at five widths.
 - Look at every state that appears after a press on a phone: the thank-you, errors, empty states and pop-ups.
 
+## 1.12.1 - 24 December 2026
+
+- The email to the team says what was sent in three or four words, with requests for help in bold.
+
 ## 1.12.0 - 24 December 2026
 
 - **Smooth comes first.** It is now the first rule: a site must be smooth on a weak phone before it may look impressive, and a new version may not be heavier than the one it replaces.
