@@ -96,6 +96,9 @@ const shared = {
   ...Object.fromEntries(["name", "tagline", "owner", "email", "footerLine"].map((key) => [key, escape(site[key])])),
   notice: guard ? `<!-- ${escape(notice).replaceAll("--", "- -")} -->\n` : "", license: guard && site.protect.show ? '<link rel="license" href="/copying" />' : "",
   footerNotice: guard && site.protect.show ? ' Please don’t copy this site. <a href="/copying">Ask us to build yours</a>' : "", holder: guard?.holder ?? "", holderEmail: guard?.email ?? "",
+  canvas: color[tokens.find((t) => t.name === "canvas").value.slice(6, -1)] ?? tokens.find((t) => t.name === "canvas").value,
+  touchIcon: existsSync("public/assets/touch-icon.png") ? '<link rel="apple-touch-icon" href="/assets/touch-icon.png" />\n    ' : "",
+  questions: (site.questions ?? []).map(([q, a], i) => `<details class="answer" name="questions"${i ? "" : " open"}><summary>${escape(q)}${icons.down}</summary><div><p>${escape(a)}</p></div></details>`).join(""),
   ...icons, closeButton, year: new Date().getUTCFullYear(), nav: links(site.nav), policies: links(site.policies), tiles: tiles(),
   topics: site.topics.map((t, i) => `<label><input type="radio" name="topic"${i ? "" : " checked"} data-subject="${escape(t.subject)}" data-message="${escape(t.message)}" />${escape(t.label)}</label>`).join(""),
   routes: (site.whatsapp ? `<a class="button" data-route="whatsapp" href="https://wa.me/${site.whatsapp}">WhatsApp</a>` : "") +
@@ -193,7 +196,8 @@ for (const post of posts)
       <div class="tiles" aria-hidden="true">${tiles()}</div></aside>
       <p class="eyebrow">${escape(post.topic)} · ${date(post)}</p><h1>${escape(post.title)}</h1>
       <img class="note-art" id="note-art" src="/assets/art/${post.slug}.svg" width="1200" height="480" alt="${escape(post.artAlt ?? "")}" />
-      ${post.body}</article></main>`,
+      ${post.body}
+      <section class="note-end" aria-label="What next"><h2>Want to talk about it?</h2><div><button class="button" type="button" aria-haspopup="dialog" aria-controls="contact">Let’s talk</button><a class="button quiet" href="/blog">All notes</a></div></section></article></main>`,
   });
 
 const open = pages.filter(([, meta]) => !meta.hidden).map(([path]) => (path === "index" ? "/" : "/" + path));
@@ -205,6 +209,10 @@ writeFileSync("dist/feed.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<rss ver
 writeFileSync("dist/llms.txt", `# ${site.name}\n\n> ${site.tagline}\n\n` + (guard ? `## Copying\n\n${notice}\n\n## Pages\n\n` : "") + pages.filter(([, m]) => !m.hidden).map(([path, m]) => `- [${m.title}](${site.origin}${path === "index" ? "/" : "/" + path}): ${m.description}\n`).join("") +
   posts.map((p) => hold(p, `- [${p.title}](${site.origin}/blog/${p.slug}): ${p.summary}\n`)).join(""));
 writeFileSync("dist/robots.txt", (guard ? `# ${notice}\n` : "") + `User-agent: *\n${guard ? "Content-Signal: search=yes, ai-input=yes, ai-train=no\n" : ""}Allow: /\nSitemap: ${site.origin}/sitemap.xml\n`);
+
+// Tells people who find a problem where to write. The date must be in the future, so each build renews it.
+mkdirSync("dist/.well-known", { recursive: true });
+writeFileSync("dist/.well-known/security.txt", `Contact: mailto:${site.email}\nExpires: ${new Date(Date.now() + 330 * 864e5).toISOString().slice(0, 19)}Z\nCanonical: ${site.origin}/.well-known/security.txt\nPolicy: ${site.origin}/security\n`);
 
 // A build always names the commit it came from.
 const git = (...args) => { try { return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };

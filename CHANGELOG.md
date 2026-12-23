@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.10.0 - 23 December 2026
+
+- **A headline must work alone.** Someone who sees only the big words, from far away, should know what it is. Clear and unclear examples side by side in the Shots standard.
+- **Light behind some pictures.** When and how to use the shader in shared pictures and store screenshots.
+- **A fuller starter site:** Terms, Security with `security.txt`, questions that fold smoothly, an ending on every note, parts that arrive as you scroll and never leave blank space, a way back to the top, and the phone browser's color.
+- The speed check no longer calls two different font requests the same file.
+
 ## 1.9.0 - 23 December 2026
 
 - **A button that fills while it sends,** at the pace people really wait, and a thank-you with a green check. In the components and the starter.

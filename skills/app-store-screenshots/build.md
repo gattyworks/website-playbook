@@ -71,6 +71,10 @@ Measure the screen hole (the first transparent pixel run in the middle row and m
 - **White outline** (a common style touch): stacked `drop-shadow(±1.5px 0 0 #fff) drop-shadow(0 ±1.5px 0 #fff)`.
 - **The user's real screenshot is the screen.** Crop away the status bar only if it's ugly.
 
+## Light behind the words
+
+A flowing, grainy glow lifts a plain background. `../apply/scripts/backdrop.js` draws it with no library: `drawBackdrop(canvas, { colors, seed, bend, grain })`, up to six colors from the bottom to the top. Use the app's own colors, calm at both ends. Use it on about a third of a set, where the style has a plain or gradient ground. For a panorama, pass `total` and `offset` so the flow runs across the join. Put the words on the calm part and measure their contrast on the finished picture.
+
 ## 4. Tilted phones
 
 | Look | Method |

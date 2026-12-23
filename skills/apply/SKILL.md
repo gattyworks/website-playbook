@@ -47,7 +47,9 @@ Order matters for 1, 2, 10 and 11. Steps 3 to 9 can move around. For a site of a
 
 ## Starting from nothing
 
-Copy `${CLAUDE_SKILL_DIR}/starter/` into the project, then `npm start` and open http://localhost:4173. It has no packages to install. It includes the shell, dialogs, contact drafts, blog, design guide, size menu, email request form, scheduled posts, tests and a Cloudflare Worker.
+Copy `${CLAUDE_SKILL_DIR}/starter/` into the project, then `npm start` and open http://localhost:4173. It has no packages to install. It includes the shell, dialogs, contact drafts, blog, design guide, questions that fold smoothly, policy pages with a private security contact, size menu, email request form, scheduled posts, parts that arrive as you scroll, tests and a Cloudflare Worker.
+
+It has no Shots page. Add one with [shots-page.md](references/shots-page.md) when the site has something to share.
 
 It is plain on purpose. **If the finished site still looks like the starter, step 2 is not done.** `npm test` fails on leftover starter words and color once `site.json` has a real address.
 

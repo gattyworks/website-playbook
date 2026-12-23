@@ -7,7 +7,13 @@
   "whatsapp": "",
   "footerLine": "Say something only this business would say.",
   "nav": [["/blog", "Blog"], ["/design", "Design"]],
-  "policies": [["/privacy", "Privacy"]],
+  "policies": [["/privacy", "Privacy"], ["/terms", "Terms"], ["/security", "Security"]],
+  "questions": [
+    ["Who is it for?", "Name the people, and what they are trying to do."],
+    ["What does it cost?", "Say the price, or say how you work one out."],
+    ["How long does it take?", "Give the usual time, and what changes it."],
+    ["What happens after I write to you?", "Say who answers, and what you ask first."]
+  ],
   "topics": [
     { "label": "I have a project in mind", "subject": "A project", "message": "Hi, I found your site and I have a project in mind. Can we talk?" },
     { "label": "I have a question", "subject": "A question", "message": "Hi, I found your site and I have a question." }
