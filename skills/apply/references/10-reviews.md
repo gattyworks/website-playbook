@@ -10,6 +10,7 @@ With the 16 principles, go through [design-guides.md](design-guides.md) once mor
 | Words or one color | The affected page at 390 and 1440px, and the tests |
 | A component or page | Audit script, plus the 16 principles on the affected task |
 | Checking a part that already exists | The step's own check, plus the 16 principles on that part's main task. Report, and change nothing unless asked |
+| Anything people press or fill in | `states.mjs`, and the situations in [states.md](states.md) by hand |
 | New site or redesign | All of the above, plus the skills below, the 15 criteria and the five viewpoints |
 
 Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).
@@ -32,7 +33,7 @@ Taste and proof are different. A page can pass every test and still look wrong, 
 6. **Clarity.** The main action and current state are clear without hovering.
 7. **Precision.** Icons, baselines, borders and focus rings line up.
 8. **Order.** Reading order, visual order and Tab order agree.
-9. **Affordance.** Buttons look pressable, with hover, focus, pressed and disabled states. 44px for touch.
+9. **Affordance.** Buttons look pressable, with hover, focus, pressed and disabled states. On looks like yes. 44px for touch. Run `states.mjs` and look at its picture. See [states.md](states.md).
 10. **Motion.** It has a reason, can be interrupted and respects reduced motion.
 11. **Efficiency.** Few steps for the common task, and nothing sends twice.
 12. **Restraint.** One main call to action. Remove what repeats.

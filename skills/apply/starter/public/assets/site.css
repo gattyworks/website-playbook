@@ -23,6 +23,8 @@ button { color: inherit; }
 .site-header.scrolled { background: color-mix(in srgb, var(--canvas) 84%, transparent); backdrop-filter: blur(14px); border-color: var(--surface); }
 .site-brand { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--heading); font-weight: 700; text-decoration: none; }
 .bars, .round { position: relative; flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--heading); }
+@media (hover: hover) { a:not(.button):hover { text-decoration-thickness: 3px; } summary:hover { color: var(--accent); } :is(.bars, .round):hover { background: color-mix(in srgb, currentColor 10%, transparent); } }
+:is(.bars, .round):active { background: color-mix(in srgb, currentColor 18%, transparent); }
 .bars i { position: absolute; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transform: translateY(-4px); }
 .bars i + i { transform: translateY(4px); }
 .bars[data-close] i { transform: rotate(45deg); }

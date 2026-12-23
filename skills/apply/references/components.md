@@ -25,6 +25,8 @@ Ready parts in [`components/`](../components). Plain CSS and JavaScript, no libr
 | Fingers | 44px or more, however small it looks |
 | Smooth | Animate `transform` and `opacity`. Small parts may change size. Avoid moving blur and big shadows |
 
+For what each state must look like, read [states.md](states.md).
+
 ## Two buttons together
 Two choices such as WhatsApp and Email, or Save and Cancel, are one group. Different widths look like nobody checked.
 
