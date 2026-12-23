@@ -15,6 +15,7 @@ Each one happened to us, or came close enough that the code now guards against i
 | The page jumped when a dialog opened | The scrollbar vanished | `scrollbar-gutter: stable` |
 | WhatsApp and Email were stacked on a phone at two widths | Each button took the width of its own word, and nobody looked at the thank-you on a phone | The group sets the width. Look at every state that appears after a press, at 390px |
 | A ticked box looked the same as an empty one | It was white on or off, with the browser's grey tick | On is solid and in the brand's color. `states.mjs` compares the two |
+| A button's words vanished on hover, twice, on two sites | A hover color meant for one background was used on another | Every version of a button has its own hover. `states.mjs` measures the words in each state |
 | A menu button never answered a press | Only the main buttons had hover and pressed styles | One rule for everything people can press. `states.mjs` lists the silent ones |
 | A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |
 | One wheel step bounced back to the same screen | Scroll snapping judged only the position | Respect the direction, act after scrolling stops, and leave reading pages alone |

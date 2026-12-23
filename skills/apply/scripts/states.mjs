@@ -51,7 +51,7 @@ try {
     const selector = `[data-playbook-state="${n}"]`, { nodeId } = await page.call("DOM.querySelector", { nodeId: root.nodeId, selector });
     if (!nodeId) continue;
     // A pop-up focuses something by itself, and a fixed bar settles after a scroll.
-    await page.run((s) => { document.activeElement?.blur(); document.querySelector(s).scrollIntoView({ block: "center" }); }, selector);
+    await page.run((s) => { document.activeElement?.blur(); const el = document.querySelector(s); let pinned = false; for (let p = el; p && p !== document.body; p = p.parentElement) pinned ||= /sticky|fixed/.test(getComputedStyle(p).position); if (pinned && !el.closest("dialog")) scrollTo(0, 0); else el.scrollIntoView({ block: "center" }); }, selector);
     await wait(250);
     const clip = await page.run((s) => {
       const el = document.querySelector(s), row = el.matches("[type=checkbox], [type=radio]") ? el.labels?.[0] ?? el : el;
@@ -94,13 +94,26 @@ try {
     if (Object.values(all).every((p) => { for (let i = 4; i < p.length; i += 4) if (Math.abs(p[i] - p[0]) + Math.abs(p[i + 1] - p[1]) + Math.abs(p[i + 2] - p[2]) > 24) return false; return true; })) return null;
     // How many points differ, and by how much at the strongest.
     const differ = (a, b) => { let count = 0, most = 0; for (let i = 0; i < a.length; i += 4) { const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (d > 12) count++; if (d > most) most = d; } return { count, most }; };
-    return Object.fromEntries(Object.entries(all).filter(([name]) => name !== "rest" && name !== "off").map(([name, p]) => [name, differ(name === "off" || !all.on || name === "on" ? base : all.on, p)]));
+    // Do the words stay readable? Compare the darkest and the lightest points in the middle of the control.
+    const image = new Image();
+    image.src = "data:image/png;base64," + Object.values(shots)[0];
+    await image.decode();
+    const light = (r, g, b) => [r, g, b].map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((n, v, i) => n + v * [.2126, .7152, .0722][i], 0);
+    const range = (p) => {
+      const { width: w, height: h } = image, list = [];
+      for (let y = Math.floor(h * .36); y < h * .64; y += 2) for (let x = Math.floor(w * .2); x < w * .8; x += 2) { const i = (y * w + x) * 4; list.push(light(p[i], p[i + 1], p[i + 2])); }
+      list.sort((a, b) => a - b);
+      return (list[Math.floor(list.length * .985)] + .05) / (list[Math.floor(list.length * .015)] + .05);
+    };
+    const before = range(base);
+    return Object.fromEntries(Object.entries(all).filter(([name]) => name !== "rest" && name !== "off").map(([name, p]) => [name, { ...differ(name === "off" || !all.on || name === "on" ? base : all.on, p), before, words: range(p) }]));
   }, shots));
   const add = (level, text, words) => found.push({ level, text, words });
   for (const [i, row] of rows.entries()) {
     const r = results[i];
     if (!r) { row.hidden = true; continue; }
     const weak = (state, count = 40, most = 24) => r[state] && (r[state].count < count || r[state].most < most), name = `${row.kind} “${row.words}”`;
+    for (const state of ["hover", "pressed", "focus", "on"]) if (r[state] && r[state].before >= 4 && r[state].words < 3) { add("high", "The words almost vanish", `${name} on ${state}, ${r[state].words.toFixed(1)} to 1`); break; }
     if (weak("focus")) add("high", "Keyboard focus looks the same as before", name);
     if (row.kind === "choice" && weak("on", 120)) add("high", "On and off look almost the same", name);
     if (row.native) add("medium", "On uses the browser's own color, not the site's", name);

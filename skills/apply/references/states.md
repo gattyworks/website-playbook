@@ -48,7 +48,7 @@ The page has states too. Look for each one: **first visit, loading, slow, empty,
 node "${CLAUDE_SKILL_DIR}/scripts/states.mjs" http://localhost:4173 --out <scratch folder>
 node "${CLAUDE_SKILL_DIR}/scripts/states.mjs" http://localhost:4173 --out <scratch folder> --open "<menu or pop-up button>"
 ```
-It puts one of each kind of control through its states and saves `states.png`. It reports focus you can't see, on and off that look alike, a wrong field that looks fine, and buttons that never answer.
+It puts one of each kind of control through its states and saves `states.png`. It reports focus you can't see, on and off that look alike, a wrong field that looks fine, words that vanish on hover, and buttons that never answer.
 
 **Then look at the picture.** Cover the words and ask of each one: is this on? Is this wrong? Did it hear me? Last, use the page on a phone and reach the situations by hand: send the form wrong, then right, search for nonsense, and turn the network off.
 
