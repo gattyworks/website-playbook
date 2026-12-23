@@ -13,6 +13,7 @@ Each one happened to us, or came close enough that the code now guards against i
 | Replies had nowhere to go | The reply address was on a domain with no MX records | Look up MX before you print or use an address |
 | Text at 320px was cut although 390px was fine | A fixed-width button or caption | Let buttons wrap. Test 320px and 200% text |
 | The page jumped when a dialog opened | The scrollbar vanished | `scrollbar-gutter: stable` |
+| WhatsApp and Email were stacked on a phone at two widths | Each button took the width of its own word, and nobody looked at the thank-you on a phone | The group sets the width. Look at every state that appears after a press, at 390px |
 | A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |
 | One wheel step bounced back to the same screen | Scroll snapping judged only the position | Respect the direction, act after scrolling stops, and leave reading pages alone |
 
