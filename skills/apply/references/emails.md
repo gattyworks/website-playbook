@@ -13,7 +13,7 @@ Every email has the same five parts, in this order. The colors, picture and voic
 2. **What they came for.** One heading, then the thing itself. Put anything they will copy in one big box in the accent color.
 3. **What happens next.** Up to three numbered cards, one short sentence each.
 4. **One button.** Never in the color of the cards, or it reads as another step. A link to GitHub is a black button with the GitHub mark.
-5. **The ending.** A solid panel with, in order: "Best,", the signature, the name and role; "Stay in touch" with social icons; "Crafted with ❤ by" the maker; and one or two plain sentences on why they got this and how to be deleted.
+5. **The ending.** A solid panel with, in order: "Best,", the signature, the name and role; "Stay in touch" with social icons in their own colors; "Crafted with ❤ by" the maker; and one or two plain sentences on why they got this and how to be deleted.
 
 A thank-you email drops parts 3 and 4. Say what was saved, what happens now, and that they can reply.
 

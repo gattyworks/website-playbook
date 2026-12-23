@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.11.1 - 24 December 2026
+
+- Emails show social icons in their own colors, with a faint light edge so the dark ones stay clear on dark panels.
+
 ## 1.11.0 - 23 December 2026
 
 - **A standard for emails.** One shape for every email a site sends: a picture with a huge headline, the thing they came for, what happens next, one button, and an ending with a signature, socials and a plain reason. The look comes from each website.
