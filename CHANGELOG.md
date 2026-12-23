@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.11.0 - 23 December 2026
+
+- **A standard for emails.** One shape for every email a site sends: a picture with a huge headline, the thing they came for, what happens next, one button, and an ending with a signature, socials and a plain reason. The look comes from each website.
+- **What mail apps break,** from real inboxes: hidden tabs, blue links on blue, dropped styles and blocked pictures.
+- **Sending rules:** fixed templates, limits that hold when two requests arrive at once, and one short email to the team about new sign-ups.
+- Ready code: an email builder that refuses faint words, a checker, and a tool that draws the social icons, the GitHub mark and a glowing heart.
+- Forms: sign-ups get their own rate limit, so clicks can't use it up.
+
 ## 1.10.0 - 23 December 2026
 
 - **A headline must work alone.** Someone who sees only the big words, from far away, should know what it is. Clear and unclear examples side by side in the Shots standard.
