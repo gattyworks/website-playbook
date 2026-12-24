@@ -42,6 +42,8 @@ Taste and proof are different. A page can pass every test and still look wrong, 
 15. **Accessibility.** Names, roles, states, Escape and visible focus.
 16. **Responsibility.** Honest status, privacy, and nothing that cannot be undone without a warning.
 
+Then go through the questions of the library's judging page. [references.md](references.md) says where it is.
+
 ## The 15 criteria
 Score each from 0 to 10 with evidence.
 

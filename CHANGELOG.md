@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.16.0 - 24 December 2026
+
+- **Ideas when you build, eyes when you judge.** One new page, `references.md`, points to [Design references](https://github.com/AbhiiGatty/design-references), a small public library on the internet: what works, what fails, and questions with visible answers. Each entry leads to the exact picture and video it came from.
+- **Nothing is downloaded with the playbook.** An agent reads one index of about 20 KB and at most three entries, once in step 2 and again when it judges. Offline, it carries on without them.
+- The library gives ideas. It holds no rules and no style, so the rules here, the owner's words and the site's own idea always win.
+- **Tested with a benchmark.** Two sites built with it scored 81.1 of 100 on average, and two built with 1.13.0 scored 74.1, with blind judges. The first try lost, 75.9 to 79.8, because the library made drawings flat. That was fixed. One brief only.
+
 ## 1.15.0 - 24 December 2026
 
 - **Transitions have names, and a site keeps one style.** Nine ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
