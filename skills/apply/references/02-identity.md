@@ -8,7 +8,8 @@ Read [two-brands.md](two-brands.md) first, then make the choices in [choices.md]
 1. Start from the thing itself: the product, tool, place, material or action. Fidgets came from one glass switch. The Ads Manager came from a mark made of four bars.
 2. Choose one of each and give the reason: canvas, one leading color with one job, display type, reading type, a set of 6 or more shapes, one kind of light or depth.
 3. Hide the name and logo. Could this be a competitor's site? If yes, go again.
-4. Show the owner two or three real directions on one screen each, not a mood board. Let them choose.
+4. Write down the hardest thing for a visitor to understand, believe or choose here. Sketch three answers, then look once for a better one: [references.md](references.md).
+5. Show the owner two or three real directions on one screen each, not a mood board. Let them choose.
 
 ## Tokens
 - `src/tokens.json` is the only place a value is set. Three levels: plain values, roles such as `action` and `heading`, then parts. The build writes the CSS.

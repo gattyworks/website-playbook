@@ -72,6 +72,10 @@ For any control, section, pop-up or loader, read [components.md](references/comp
 
 When someone asks for a scroll story, or for GSAP, read [gsap.md](references/gsap.md) first. It says when a library is worth its weight, and how to keep it smooth.
 
+## Ideas, and a second pair of eyes
+
+Once in step 2, after you wrote down the site's own idea, and again when you judge the first real page, read [references.md](references/references.md). It points to a small library on the internet: what works, what fails, and questions that show whether yours works. At most three entries each time, and never for the look. Offline, carry on without it.
+
 ## Between two sections
 
 Leave the line plain. That is the normal choice, and most good sites need nothing more. **Only when the owner asks** for a transition, a cooler scroll, or names an effect such as a zoom, a wipe or a glitch, read [section-transitions.md](references/section-transitions.md) first. It has the names, one decision for each, a budget for the page, times for laptop and phone, and ready code. Never invent a new one for each section.
