@@ -16,23 +16,23 @@ See them on a whole page: open `components/joins-picker.html`. Choose a mood, sc
 ### The families
 | Family | Says | Members | Fits |
 | --- | --- | --- | --- |
-| **One thing grows** | "Come closer, this is next" | widen, grow, dot, takeover, window | Bold color, big type, food, products, launches |
+| **One thing grows** | "Come closer, this is next" | widen, grow, dot, takeover, window, panel | Bold color, big type, food, products, launches |
 | **Soft** | "Same story, new chapter" | blend, a color that fades | Photography, travel, wellness, long reading |
 | **Depth** | "Leave that behind" | push back | Dark, cinematic, one product at a time |
-| **Edge** | "Friendly cut" | curve, slant, tilt, small shapes on the line | Play, children, sport. The best helper for "grows" |
-| **Same object** | "This is the one you saw" | travel, journey, [the gliding picture](05-motion.md#the-gliding-picture) | Steps, a product story, list to detail |
+| **Edge** | "Friendly cut" | curve, slant | Play, children, sport. The best helper for "grows" |
+| **Same object** | "This is the one you saw" | [the gliding picture](05-motion.md#the-gliding-picture), between pages only | List to detail |
 | **Screen effect** | "Look what we can do" | luma reveal, page cover, line flash, noise dissolve, datamosh, ink, glitch | A picture changing inside its frame, or a whole page change. **Never the line between two sections** |
 
-Families that go together: grows + edge, soft + same object, depth + same object. Do not mix grows with depth, or edge with soft. They push the eye in opposite ways, and the page looks like a sample book.
+Families that go together: grows + edge. The gliding picture between pages goes with all of them. Do not mix grows with depth, or edge with soft. They push the eye in opposite ways, and the page looks like a sample book.
 
 ### The budget
 | Loudness | Which | How many on a page |
 | --- | --- | --- |
 | 0 | Plain edge | As many as you like. At least half |
-| 1 | Blend, curve, slant, tilt | Up to 3 |
+| 1 | Blend, curve, slant | Up to 3 |
 | 2 | Widen, push back | Up to 2 |
-| 3 | Grow, travel, journey | 1 |
-| 4 | Dot, takeover, window | 1, at the most important line |
+| 3 | Grow | 1 |
+| 4 | Dot, takeover, window, panel | 1, at the most important line |
 
 - **Never loud on both sides of one section.** After a 3 or a 4, the next line is a 0 or a 1.
 - A section with its own scroll scene gets a 0 or a 1 on each side.
@@ -45,19 +45,17 @@ Families that go together: grows + edge, soft + same object, depth + same object
 | Name | What you see | Moves while the line is | Laptop | Phone | Use it when | Not when | Our call |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Blend** | One color fades into the next | Does not move | 38% of the screen tall | At least 160px | The colors are related, or a photo ends in sky | Yellow to white, red to green: the middle turns to mud | **Yes.** Try it first for quiet sites |
-| **Widen** (expanding panel) | The next sheet is as wide as the text and opens to both edges | 12 to 78% | Starts at 80 to 92% | Starts at 92%, or it looks like a mistake | Dark words on a light sheet | White words, which vanish outside the sheet. Use grow | **Yes** |
-| **Grow** | The whole next section starts smaller and fills the screen | 8 to 72% | Starts at 86% | Starts at 86 to 90% | A strong color with white words | Long sections with small text | **Yes** |
-| **Curve** (animated edge) | One wide hill, flat by the time you read | 10 to 85% | 9rem high | 3.5rem high | As the quiet helper | The section above needs free space for the hill, or it covers the last card | **Yes** |
+| **Widen** (expanding panel) | The next color opens from the middle to both edges. Straight corners. The words stand still and appear when the color is behind them | 4 to 50% | Starts at half the width | Starts at 60% | Any words, light or dark | Two in a row | **Yes** |
+| **Grow** | The whole next section comes closer, words and all | 2 to 80% | Starts at 62% | Starts at 72% | A strong color with a few big words | Long sections with small text | **Yes** |
+| **Curve** (animated edge) | One tall hill. It keeps its shape to the middle of the screen, then lies down | 40 to 92% | 13rem high | 5rem high | As the quiet helper | The section above needs that much free space at its end, or the hill covers its last card | **Yes** |
 | **Slant** (animated edge) | One diagonal that lies down | 10 to 85% | Same | Same | Sport, speed | Beside curves | **Yes, instead of curve** |
-| **Tilt** (animated edge) | Starts flat, leans as it climbs and stays leaning | 2 to 90% | 9rem high at the end | 3.5rem | The way the reel does it. More energy than slant | The section above has something near its end | *New. The owner has not decided* |
-| **Push back** | The last section gets smaller and darker behind the next | 0 to 100% | To 87%, almost black | Same | One full-screen picture after another | Text that people are still reading | **With care** |
-| **Travel** (shared element) | One object leaves its place and lands in the next section | 15 to 85% | Any path clear of words | Mostly straight down | It is truly the same item | Two different items. It tells a lie | **Yes, for a story** |
-| **Journey** | One object stays in view through three steps and gains a detail at each | A detail arrives at 22 to 50% of its step | Object left, words right | Object in a band on top, words pass under it | A product that is built, filled or opened | The details are only decoration | *New. The owner has not decided* |
-| **Dot** (typography zoom) | A sentence ends, and its full stop becomes the next background | Pinned for 1.2 screens. Grows for 6 to 68% of it | One big sentence of 2 or 3 words | Two lines at the most | The most important line of the page | Words people must read again | **Yes, once** |
+| **Push back** | The last section gets smaller and darker behind the next | 0 to 100% | To 87%, almost black | Same | One full-screen picture after another | Text that people are still reading | **Yes, over pictures** |
+| **Dot** (typography zoom) | A sentence ends, and you go into its full stop. The words grow with it and pass you | Pinned for 1.2 screens. Grows for 6 to 68% of it. The words are gone when they are 14 times as big | One big sentence of 2 to 4 words | Two lines at the most | The most important line of the page | Words people must read again | **Yes, once** |
 | **Takeover** (fullscreen) | A picture grows until it is the screen | Pinned for 1 screen. Grows for 0 to 70% | Starts at 45% | Starts at 60%. Check the crop | A picture worth looking at | A stock photo, or a portrait phone that cuts out the subject | **Yes, once** |
-| **Window** | A shape from the brand opens until the view behind it is the whole screen. The view stays still | Pinned for 1.2 screens. Opens for 4 to 70% | An arch, a third of the screen wide | 60% wide. Choose which side of the photo shows | A place, a room, a view | The shape means nothing to the brand | *New. The owner has not decided* |
-| **Panel** | A small block of color grows to the full screen | As takeover | `--join-start: .16`, with a color in place of the picture | Same | One dark scene on a light page | Beside a takeover | *New. The owner has not decided* |
+| **Window** | A shape from the brand opens until the view behind it is the whole screen. The view stays still | Pinned for 1.2 screens. Opens for 4 to 70% | An arch, a third of the screen wide | 60% wide. Choose which side of the photo shows | A place, a room, a view | The shape means nothing to the brand | **Yes, once** |
+| **Panel** | A tab of the next color climbs from the bottom, then opens to the whole screen | Pinned for 1.2 screens. Climbs until 32%, open at 70% | 16% wide | 36% wide | One new thing, a launch | Beside another loud one | **Yes, once** |
 | **Small shapes on the edge** (bubbles, pixels) | A row of shapes rises on the line | | 8 to 12 across, never 20 | 4 or 5 | The shape is in the brand already | Always a little fussy. Ours looked like cake trim | **Usually no** |
+| **Tilt, travel, journey** | An edge that stays leaning. One object that moves to the next section. One object that gains details over three steps | | | | | We built all three. The owner looked at them and said no | **No** |
 | **Stacked sheets** | Rounded sheets slide over each other at every line | | | | | The owner of a real site rejected it at once: "the cards fold up into each other" | **No** |
 
 ### What the reel really does
@@ -67,22 +65,22 @@ Seven of these ideas come from [a reel by kopp](https://www.instagram.com/reel/D
 | --- | --- | --- | --- |
 | Animated edges, bubbles | Nothing. A still row of half circles sits on the line | | No |
 | Animated edges, pixels | Squares in two blues, closed at the top and more open near the dark side | | No |
-| Animated edges, diagonal | The line starts flat and leans more and more. The section above gets darker | One side is higher by 4% of the screen at 20%, 13% at 60% and 18% at 90%. The light falls to a third | Slant did the opposite. Tilt does this |
+| Animated edges, diagonal | The line starts flat and leans more and more. The section above gets darker | One side is higher by 4% of the screen at 20%, 13% at 60% and 18% at 90%. The light falls to a third | Slant does the opposite, so it is flat when people read. We tried this one too, and the owner said no |
 | Fullscreen takeover, pinned | A picture grows from the middle under a still title | From 18% of the width | Ours starts at 45%. It is calmer, and the picture can be seen from the start |
 | Fullscreen takeover, not pinned | A photo grows while it climbs | 46% wide at 61%, 90% wide at 90%, full at 100% | The same idea without a pinned scene |
 | Seamless blend | A pinned photo. Fog rises from the bottom until the screen is white, then the next words fade in | The bottom is white first, the top last | Ours is a strip of color between two sections. Lighter, and quieter |
-| Typography zoom | Two words grow until the inside of one letter is the screen | Each step grows by the same share, as ours does | Dot uses the full stop, so no word is cut |
+| Typography zoom | Two words grow until the inside of one letter is the screen | Each step grows by the same share, as ours does | Dot goes into the full stop, so the next screen is one clean color |
 | Expanding panel | A dark tab waits at 13 to 15% wide. One starts to grow at 25%, the other only at 70%, and both finish pinned | Full, or 91% with a frame | Panel |
 | Push back | The last section shrinks from the first moment and loses its light | At 65%: 91% of its size and 40% of its light | Ours stopped at 93% and half dark. Now 87% and almost black at the end |
-| Shared elements | Three cards on a pile open into three columns. A phone grows until its screen is the page | | Travel, journey |
+| Shared elements | Three cards on a pile open into three columns. A phone grows until its screen is the page | | No. Tried and rejected |
 
 ### Screen effects
 These need a canvas or WebGL. They change **what is inside a frame**, or cover the whole screen while the page changes. They cannot work on a line between two sections, because both sections stay on the page as you scroll.
 
 | Name | What you see | Time | Use it when | Our call |
 | --- | --- | --- | --- | --- |
-| **Luma reveal** | The new picture comes through the light parts first, then the dark | 800ms | Two photos swap in one frame, such as before and after | [luma.js](../components/luma.js), 2 KB. *New. The owner has not decided* |
-| **Page cover** | Four to six calm columns in the brand's colors come down, the page changes, and they leave | 480ms to cover and 480ms to clear on a laptop, a little less on a phone | Page changes on a site with strong colors | [cover.js](../components/cover.js), 1.5 KB. *New. The owner has not decided* |
+| **Luma reveal** | The new picture comes through the light parts first, then the dark | 800ms | Two photos swap in one frame, such as before and after | [luma.js](../components/luma.js), 2 KB. **Yes, for pictures only** |
+| **Page cover** | Four to six calm columns in the brand's colors come down, the page changes, and they leave | 480ms to cover and 480ms to clear on a laptop, a little less on a phone | Page changes on a site with strong colors | [cover.js](../components/cover.js), 1.5 KB. **Yes** |
 | **Line flash** | The new content is there at once. Wavy lines in the old colors flash over it | At its strongest after 200 to 300ms, gone at 480ms | A small card or a cover that changes | No reason yet. [Example, MIT](https://21st.dev/@educalvolpz/components/shader-reveal-luma-transition). Its name says luma reveal, but it does not dissolve one picture into another |
 | **Noise dissolve, ink** | The new picture spreads like a stain | 600 to 900ms | Film, music, art | With care |
 | **Datamosh** | Columns of flat color, narrow on the left and wide on the right, fall from the top. The right side goes first, both ways | 500ms to cover, 480ms to clear | Page changes on a music, fashion or event site | **No for shops, health, money and tools.** It looks like a fault. [Example, MIT](https://21st.dev/@rama/components/fancy-datamosh-transition) |
@@ -132,21 +130,20 @@ One brand moment while the page opens is fine when the owner wants it.
 <section data-join="widen" style="--join: #fff; --join-from: #ffc531">...</section>
 <script type="module">import { joins } from "/joins.js"; joins();</script>
 ```
-`--join` is the color of the section that arrives. The start sizes are `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, travel, takeover, window and journey need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
+`--join` is the color of the section that arrives. The start sizes are `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, takeover, window and panel need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
 
 ## Ask for it in words
 | They say | They mean |
 | --- | --- |
 | "The next page opens up" | widen, grow |
 | "It zooms into the letter" | dot |
+| "It comes up from below and opens" | panel |
 | "The image takes over" | takeover |
 | "It goes behind" | push back |
-| "The product follows me down" | travel |
 | "Melts", "fades into" | blend |
 | "Like a wave", "not a straight line" | curve |
 | "Glitchy", "like broken video" | datamosh |
 | "It opens like a door" | window |
-| "The product gets built as I scroll" | journey |
 | "A curtain between pages" | page cover |
 | "The light parts change first" | luma reveal |
 | "They fold into each other", said unhappily | stacked sheets. Remove them |

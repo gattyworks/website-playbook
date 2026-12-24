@@ -24,15 +24,14 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .two .button { margin-top: 1.75rem; min-width: 13rem; }
 .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3rem; padding: 0; list-style: none; } .shelf li { font-weight: 650; } .shelf i { display: block; aspect-ratio: 4 / 5; border-radius: var(--round); margin-bottom: .7rem; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; } .steps p { margin-top: .5rem; }
+.part:has(+ [data-join="curve"]) { padding-bottom: calc(clamp(5rem, 13vw, 13rem) + 2rem); }
 .foot { padding: 2rem max(1.25rem, 6vw) 3rem; }
-.join-stage { padding: 0 max(1.25rem, 6vw); } [data-join="takeover"] .join-stage, [data-join="window"] .join-stage { padding: 0; }
+.join-stage { padding: 0 max(1.25rem, 6vw); } [data-join="takeover"] .join-stage, [data-join="window"] .join-stage, [data-join="panel"] .join-stage { padding: 0; }
 .big { min-height: 100svh; display: grid; align-content: center; }
 .join-after { color: #fff; } .join-after.huge { max-width: 9ch; margin: 0; }
 [data-join="takeover"] .join-after { align-self: end; padding: 0 max(1.25rem, 6vw) 9vh; text-shadow: 0 2px 30px #0006; }
-[data-join="window"] .join-after { place-self: start center; text-align: center; max-width: none; padding: 19vh 1rem 0; } [data-join="window"] h2 + .join-view + .huge { font-size: clamp(3rem, 7.5vw, 7rem); } .join-before { text-align: center; padding: 15vh 1rem 0; max-width: none; margin: 0; }
-.join-steps h3 { font-size: clamp(2.2rem, 4.6vw, 4rem); } .tin { width: min(30vw, 24rem); overflow: visible; } .tin [data-gains] { transform-box: fill-box; }
-.journey-title { padding: 7rem max(1.25rem, 6vw) 0; } .join-steps > * { padding: 0 max(1.25rem, 6vw) 0 0; }
+[data-join="window"] .join-after { place-self: start center; text-align: center; max-width: none; padding: 19vh 1rem 0; } [data-join="panel"] .join-after { place-self: center; max-width: none; padding: 0 1rem; text-align: center; } [data-join="window"] h2 + .join-view + .huge { font-size: clamp(3rem, 7.5vw, 7rem); } .join-before { text-align: center; padding: 15vh 1rem 0; max-width: none; margin: 0; }
 @media (max-width: 48rem) {
   .bar nav a:not(.button) { display: none; } .two { grid-template-columns: 1fr; } .hero figure { height: 40svh; } .shelf { grid-template-columns: 1fr 1fr; } .steps { grid-template-columns: 1fr; }
-  [data-join="takeover"] img { object-position: 22% 50%; } [data-join="window"] .join-view > img { object-position: 88% 50%; } .join-object { padding-top: 3.5rem; } .tin { width: 28svh; } .join-steps > * { padding: 0 1.25rem; } .part { padding-block: 5.5rem; } .hero { padding-top: 6.5rem; } .two .button { width: 100%; }
+  [data-join="takeover"] img { object-position: 22% 50%; } [data-join="window"] .join-view > img { object-position: 88% 50%; } .part { padding-block: 5.5rem; } .hero { padding-top: 6.5rem; } .two .button { width: 100%; }
 }

@@ -1,5 +1,5 @@
 // Joins: what happens on the line between two sections. No library. Read references/section-transitions.md first.
-// Add data-join="widen", "grow", "curve", "slant", "tilt", "push", "travel", "takeover", "window", "journey" or "dot" to the section that arrives.
+// Add data-join="widen", "grow", "curve", "slant", "push", "takeover", "window", "panel" or "dot" to the section that arrives.
 // joins.css draws the finished state, so without this file, or with less motion asked for, every section is simply there.
 //
 // The move is tied to where the line is on the screen: 0 at the bottom edge, 1 at the top.
@@ -38,33 +38,28 @@ const add = (section, name, tag = "i") => { const el = section.querySelector(`:s
 const lineOf = (section) => {
   if (section.dataset.join !== "grow") return add(section, "join-line");
   if (section.previousElementSibling?.matches(".join-line")) return section.previousElementSibling;
-  const line = Object.assign(document.createElement("i"), { className: "join-line" }); line.setAttribute("aria-hidden", "true"); section.before(line); return line;
+  const line = Object.assign(document.createElement("i"), { className: "join-line" }); line.setAttribute("aria-hidden", "true"); line.style.setProperty("--join-from", getComputedStyle(section).getPropertyValue("--join-from")); section.before(line); return line;
 };
 
 const kinds = {
-  // The next color starts as a sheet as wide as the text, and opens to both edges.
+  // The next color opens from the middle to both edges, with straight corners. The words stand still and come once the color is behind them.
   widen(section) {
-    const sheet = add(section, "join-sheet"), line = lineOf(section);
-    const start = getComputedStyle(section).getPropertyValue("--join-start").trim() || ".8";
-    return [tie(sheet, [{ transform: `scaleX(${start})`, borderRadius: getComputedStyle(section).getPropertyValue("--join-round").trim() || "2.5rem 2.5rem 0 0" }, { transform: "scaleX(1)", borderRadius: "0" }], { subject: line, from: .12, to: .78 })];
+    const sheet = add(section, "join-sheet"), line = lineOf(section), start = getComputedStyle(section).getPropertyValue("--join-start").trim() || ".5";
+    const words = [...section.children].filter((el) => !el.matches(".join-sheet, .join-line"));
+    return [tie(sheet, [{ transform: `scaleX(${start})` }, { transform: "scaleX(1)" }], { subject: line, from: .04, to: .5 }), ...words.map((el) => tie(el, [{ opacity: 0 }, { opacity: 1 }], { subject: line, from: .34, to: .52 }))];
   },
-  // The whole next section starts a little small and grows until it fills the screen. Words grow with it.
+  // The whole next section comes closer, words and all, until it fills the screen.
   grow(section) {
-    const line = lineOf(section);
-    const start = getComputedStyle(section).getPropertyValue("--join-start").trim() || ".86";
-    return [tie(section, [{ transform: `scale(${start})`, borderRadius: "3rem" }, { transform: "none", borderRadius: "0" }], { subject: line, from: .08, to: .72 })];
+    const line = lineOf(section), start = getComputedStyle(section).getPropertyValue("--join-start").trim() || ".62";
+    return [tie(section, [{ transform: `scale(${start})` }, { transform: "none" }], { subject: line, from: .02, to: .8 })];
   },
-  // The next color arrives as one wide curve, like a hill, and is flat by the time you read it.
+  // The next color arrives as one tall hill. It keeps its shape until the middle of the screen, then lies down.
   curve(section) {
     const hill = add(section, "join-hill"), line = lineOf(section);
-    return [tie(hill, [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }], { subject: line, from: .1, to: .85 })];
+    return [tie(hill, [{ transform: "scaleY(1)" }, { transform: "scaleY(0)" }], { subject: line, from: section.dataset.join === "curve" ? .4 : .1, to: .92 })];
   },
-  // The same, with one straight diagonal.
+  // One straight diagonal that lies down.
   slant: (section) => kinds.curve(section),
-  // Starts flat and leans as it climbs, then stays leaning. The end of the section above needs free space.
-  tilt(section) {
-    return [tie(add(section, "join-hill"), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { subject: lineOf(section), from: .02, to: .9 })];
-  },
   // The section before stays behind, a little smaller and darker, while this one slides over it.
   push(section) {
     const line = lineOf(section); let last = section.previousElementSibling; while (last && last.matches(".join-line")) last = last.previousElementSibling;
@@ -72,15 +67,6 @@ const kinds = {
     last.classList.add("join-behind"); last.style.top = Math.min(0, innerHeight - last.offsetHeight) + "px";
     const shade = add(last, "join-shade");
     return [tie(last, [{ transform: "none" }, { transform: "scale(.87)" }], { subject: line, from: 0, to: 1 }), tie(shade, [{ opacity: 0 }, { opacity: .85 }], { subject: line, from: 0, to: 1 }), () => { last.classList.remove("join-behind"); last.style.top = ""; }];
-  },
-  // One thing leaves its seat in the section before and lands in its place here.
-  // Mark the empty seat with data-join-seat="name" and the thing with data-join-lands="name".
-  travel(section) {
-    const thing = section.querySelector("[data-join-lands]"), seat = document.querySelector(`[data-join-seat="${thing?.dataset.joinLands}"]`);
-    if (!seat) return [];
-    const a = seat.getBoundingClientRect(), b = thing.getBoundingClientRect(), size = a.width / b.width;
-    const start = `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${size})`;
-    return [tie(thing, [{ transform: start }, { transform: "none" }], { subject: lineOf(section), from: .15, to: .85 })];
   },
   // A picture grows until it is the whole screen. Words come only after it has stopped.
   takeover(section) {
@@ -92,21 +78,15 @@ const kinds = {
   // A shape from the brand is a window. It opens until the view behind it is the whole screen. The view itself stays still.
   window(section) {
     const view = section.querySelector(".join-view"), before = section.querySelector(".join-before"), after = section.querySelector(".join-after"); section.classList.add("pinned");
-    const small = getComputedStyle(section).getPropertyValue("--join-window").trim(), over = { subject: section, pinned: true };
-    const done = [tie(view, [{ clipPath: small }, { clipPath: "inset(0% 0% 0% 0% round 0vmax 0vmax 0vmax 0vmax)" }], { ...over, from: .04, to: .7 })];
+    const [small, middle] = ["--join-window", "--join-window-then"].map((name) => getComputedStyle(section).getPropertyValue(name).trim()), over = { subject: section, pinned: true };
+    const done = [tie(view, [{ clipPath: small }, ...(middle ? [{ clipPath: middle, offset: .42 }] : []), { clipPath: "inset(0% 0% 0% 0% round 0vmax 0vmax 0vmax 0vmax)" }], { ...over, from: .04, to: .7 })];
     if (before) done.push(tie(before, [{ opacity: 1 }, { opacity: 0 }], { ...over, from: 0, to: .22 }));
     if (after) done.push(tie(after, [{ opacity: 0 }, { opacity: 1 }], { ...over, from: .74, to: .88 }));
     return [...done, () => section.classList.remove("pinned")];
   },
-  // One object stays in view through a few steps. Each step gives it one more detail.
-  // Steps are the children of .join-steps. The detail for step 2 has data-gains="2".
-  journey(section) {
-    section.classList.add("moving");
-    const steps = [...section.querySelectorAll(".join-steps > *")];
-    const done = [...section.querySelectorAll("[data-gains]")].map((detail) => tie(detail, [{ opacity: 0, transform: "translateY(-12%)" }, { opacity: 1, transform: "none" }], { subject: add(steps[detail.dataset.gains - 1], "join-line"), from: .22, to: .5 }));
-    return [...done, () => section.classList.remove("moving")];
-  },
-  // A sentence ends. Its full stop grows until it is the next background.
+  // A tab of the next color climbs from the bottom, then opens to the whole screen.
+  panel: (section) => kinds.window(section),
+  // A sentence ends, and you go into its full stop. The words grow with it and pass you on the way.
   dot(section) {
     const dot = section.querySelector(".join-dot"), after = section.querySelector(".join-after"), stage = section.querySelector(".join-stage"), seat = section.querySelector(".join-seat");
     section.classList.add("pinned");
@@ -115,13 +95,17 @@ const kinds = {
     dot.style.left = x - d / 2 + "px"; dot.style.top = y - d / 2 + "px"; seat.style.visibility = "hidden";
     // Each step grows by the same share, so it feels like one steady push and not a jump at the end.
     const grow = Array.from({ length: 9 }, (_, i) => ({ transform: `scale(${small * (full / small) ** (i / 8)})` }));
-    const done = [tie(dot, grow, { subject: section, from: .06, to: .68, pinned: true })];
+    // The words are gone when they are 14 times as big. Nobody can read them then, and a giant layer is slow.
+    const words = seat.closest("h1, h2, h3, p"), w = words.getBoundingClientRect(), times = full / small;
+    words.style.transformOrigin = `${t.left + t.width / 2 - w.left}px ${t.top + t.height / 2 - w.top}px`;
+    const end = Math.min(1, Math.log(14) / Math.log(times)), near = Array.from({ length: 7 }, (_, i) => ({ transform: `scale(${times ** (end * i / 6)})`, opacity: i < 4 ? 1 : i < 6 ? .6 : 0 }));
+    const done = [tie(dot, grow, { subject: section, from: .06, to: .68, pinned: true }), tie(words, near, { subject: section, from: .06, to: .06 + .62 * end, pinned: true }), () => { words.style.transformOrigin = ""; }];
     if (after) done.push(tie(after, [{ opacity: 0, transform: "translateY(2rem)" }, { opacity: 1, transform: "none" }], { subject: section, from: .7, to: .88, pinned: true }));
     return [...done, () => { dot.style.cssText = ""; seat.style.visibility = ""; section.classList.remove("pinned"); }];
   },
 };
 
-const tall = (el) => ["dot", "takeover", "window", "journey"].includes(el.dataset.join);
+const tall = (el) => ["dot", "takeover", "window", "panel"].includes(el.dataset.join);
 
 /** Start every join on the page. Only the ones near the screen do any work. */
 export function joins(root = document) {
@@ -139,5 +123,5 @@ export function joins(root = document) {
   let wide = innerWidth, later;
   addEventListener("resize", () => { if (innerWidth === wide) return; wide = innerWidth; clearTimeout(later); later = setTimeout(() => { drop(); watch(); }, 150); }, { passive: true });
   less.addEventListener("change", () => { drop(); watch(); });
-  document.fonts?.ready.then(() => { for (const el of all) if (live.has(el) && (tall(el) || el.dataset.join === "travel")) { stop(el); begin(el); } });
+  document.fonts?.ready.then(() => { for (const el of all) if (live.has(el) && tall(el)) { stop(el); begin(el); } });
 }

@@ -36,11 +36,11 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospa
 <script type="module">
 import { moods } from "./demo/moods.js"; import { budget } from "./joins-budget.js";
 const $ = (id) => document.getElementById(id), names = ["Rooms", "The big moment", "Steps", "Colors", "Sample"], view = $("page");
-const say = { plain: "Plain", blend: "Blend", curve: "Curve", slant: "Slant", tilt: "Tilt", widen: "Widen", push: "Push back", grow: "Grow", travel: "Travel", journey: "Journey", dot: "Dot", takeover: "Takeover", window: "Window" };
+const say = { plain: "Plain", blend: "Blend", curve: "Curve", slant: "Slant", widen: "Widen", push: "Push back", grow: "Grow", dot: "Dot", takeover: "Takeover", window: "Window", panel: "Panel" };
 $("moods").style.cssText = "display:grid;gap:.35rem";
 $("moods").innerHTML = Object.entries(moods).map(([id, m]) => `<label class="mood"><input type="radio" name="mood" value="${id}"><b>${m.name}</b><span>${m.fits}</span></label>`).join("");
 const code = (kind) => kind === "blend" ? `<div class="join-blend" style="--join-from: #f6efe4; --join: #e3ede8"></div>`
-  : ["dot", "takeover", "window", "journey"].includes(kind) ? `<section data-join="${kind}">\n  \x3c!-- copy its inside from demo/page.js -->\n</section>` : `<section data-join="${kind}" style="--join: #124c4a">...</section>`;
+  : ["dot", "takeover", "window", "panel"].includes(kind) ? `<section data-join="${kind}">\n  \x3c!-- copy its inside from demo/page.js -->\n</section>` : `<section data-join="${kind}" style="--join: #124c4a">...</section>`;
 function pick(id) {
   const m = moods[id], over = budget(m.lines);
   document.querySelector(`[value="${id}"]`).checked = true;
