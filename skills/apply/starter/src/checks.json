@@ -67,7 +67,6 @@
     { "name": "Guide and kit", "weight": 5, "checks": [
       { "what": "The rules are written down", "status": "untested", "evidence": "" },
       { "what": "The kit is complete", "status": "untested", "evidence": "" },
-      { "what": "Changes are dated", "status": "untested", "evidence": "" },
       { "what": "Each score has evidence", "status": "untested", "evidence": "" },
       { "what": "Someone else reviewed it", "status": "untested", "evidence": "" }
     ] }
