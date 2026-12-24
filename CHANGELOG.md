@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.16.1 - 25 December 2026
+
+- **A safer glide between list and article.** The rule that allows it now stands in the page itself and not in a stylesheet. On one live site it ran 1 time in 9 before and 9 times in 9 after, although every local test had passed. If you built a blog with the starter, move the rule the same way. The guide shows how.
+- **Two buttons stack only when there is no room.** On a laptop they stand side by side. Each gets an icon for what it does, and nothing else goes between them.
+- A guide that floats over the page on a phone leaves before it covers the last links or the footer.
+- New rule: a header that is clear at the top stays solid when a page has no script.
+- After a release, use the live site like a visitor: search, open a page, go back.
+- `blog.mjs` also sees a glide when the frame around the picture carries the name.
+
 ## 1.16.0 - 24 December 2026
 
 - **Ideas when you build, eyes when you judge.** One new page, `references.md`, points to [Design references](https://github.com/AbhiiGatty/design-references), a small public library on the internet: what works, what fails, and questions with visible answers. Each entry leads to the exact picture and video it came from.
