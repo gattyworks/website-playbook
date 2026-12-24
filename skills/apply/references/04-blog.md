@@ -19,7 +19,8 @@ Blocks are 3 columns, 2 at 900px, 1 at 560px. List puts art beside text, and bec
 - **On this page** on the left, built from the headings. It marks where you are, and folds up under 1200px.
 - **Side shapes** on the right. Both stay in place while the text scrolls. Reaching a section makes one shape do its own small movement, and so does a tap.
 - Topic and date, title, the same wide art as the list, then text about 60 to 75 real characters wide. CSS `ch` runs wider than a real letter, so `65ch` is too long. Use about `58ch` and count.
-- End with one or two useful links.
+- End with one or two useful links. **Two stand side by side where there is room and stack only on a phone.** Both have the same size. Each has an icon for what it does, such as a hand lens for reading and a camera for trying a photo. The same arrow twice says nothing.
+- A guide that floats over the page on a phone leaves when those links arrive, so it never covers them or the footer.
 
 ## Side shapes belong to the brand
 This is where sites must differ. Fidgets uses six tiles with its toys' icons, and each moves the way its toy does. The Ads Manager uses its flat geometric shapes in six colors. For a bakery, use its tins or cuts. Never reuse another site's shapes.

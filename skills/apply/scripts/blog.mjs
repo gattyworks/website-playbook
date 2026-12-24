@@ -8,7 +8,7 @@ const say = (result, what, seen = "") => { const line = `${result.padEnd(8)} ${w
 const browser = await launch();
 // Runs in each new page, so it can see the page change that brought the reader there.
 const watch = `addEventListener("pagereveal", (e) => { window.glide = "no"; e.viewTransition?.ready.then(() => {
-  const names = [...document.querySelectorAll("main img")].map((i) => getComputedStyle(i).viewTransitionName).filter((n) => n && n !== "none");
+  const names = [...document.querySelectorAll("main img, main :has(> img)")].map((i) => getComputedStyle(i).viewTransitionName).filter((n) => n && n !== "none");
   const moving = document.getAnimations().map((a) => a.effect?.pseudoElement ?? ""); window.glide = names.filter((n) => moving.includes("::view-transition-group(" + n + ")")).join(" ") || "page changed but the picture did not travel"; }, () => (window.glide = "skipped")); })`;
 const opened = [];
 async function open(address, width = 1440, motion = "no-preference") {

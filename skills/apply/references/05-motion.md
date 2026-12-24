@@ -34,7 +34,7 @@ Small parts have ready motion in [components.md](components.md).
 
 ## The gliding picture
 Cross-document view transitions, with no library. In `blog.css`:
-- `@view-transition { navigation: auto; }` lives in the blog's stylesheet, so **only blog pages glide**. Both pages must opt in. If one stylesheet serves the whole site, skip the transition in `pageswap` and `pagereveal` on other pages. Do not rely on the referrer, because a strict policy hides it.
+- `@view-transition { navigation: auto; }` stands in a small `<style>` in the head of each blog page, before any stylesheet, so **only blog pages glide**. Do not put it in a stylesheet: Chrome can decide before that file arrives, and then the page just changes. A strict content security policy must allow that `<style>`, by its hash or with `'unsafe-inline'` for styles. Both pages must opt in. If one stylesheet serves the whole site, skip the transition in `pageswap` and `pagereveal` on other pages. Do not rely on the referrer, because a strict policy hides it.
 - Each story sets `--art`, `--title` and `--copy` names. The article uses the same `--art` and `--title`.
 - The old picture hides at once and the new one fills the moving box with `object-fit: cover`. That avoids a double image.
 - Add `<link rel="expect" href="#note-art" blocking="render">` in the head of an article, and the same for the end of the list. Without it a slow page paints before the picture has arrived, and the glide happens only sometimes.
@@ -48,6 +48,8 @@ Watch at normal speed, then slowed down. Press twice quickly. Press Escape mid-w
 `blog.mjs` (step 4) confirms that the glide happened and that reduced motion stops it. It cannot say whether the glide looks right. The audit looks for movement only as a page loads, so also open the menu, a dialog and any moving part with reduced motion on.
 
 Count every movement on the pages you are checking, including scroll effects and the shared header.
+
+**Then watch it on the live site, five times or more.** On one site the glide ran every time locally and 1 time in 9 live.
 
 Then run `speed.mjs` and `smooth.mjs`. A page full of motion must still be light, and never heavier than the page it replaces.
 

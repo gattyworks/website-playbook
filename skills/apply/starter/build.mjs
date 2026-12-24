@@ -162,7 +162,7 @@ const version = (html) => html.replace(/(href|src)="(\/assets\/[^"?#]+)"/g, (_, 
   return `${attr}="${file}?v=${versions[file]}"`;
 });
 
-function page(path, { title, description, main, bodyClass = "", kind = "website", extra = "", hidden, schema = {} }) {
+function page(path, { title, description, main, bodyClass = "", kind = "website", extra = "", first = "", hidden, schema = {} }) {
   const canonical = site.origin + (path === "index" ? "/" : "/" + path);
   const preview = [`/assets/og/${path.replace("/", "-")}.jpg`, "/assets/og/index.jpg"].find((file) => existsSync("dist" + file));
   if (!preview && path === "index") console.warn("No link preview yet. Make /assets/og/index.jpg (step 6).");
@@ -172,23 +172,25 @@ function page(path, { title, description, main, bodyClass = "", kind = "website"
     <meta property="og:image:alt" content="${escape(title)}" />
     <meta name="twitter:card" content="summary_large_image" />` : "";
   writeFileSync(`dist/${path}.html`, version(outward(render(read("src/layout.html"), {
-    ...shared, title: escape(title), description: escape(description), canonical, kind, social, extra, bodyClass,
+    ...shared, title: escape(title), description: escape(description), canonical, kind, social, extra, first, bodyClass,
     robots: hidden ? '<meta name="robots" content="noindex" />' : "", main: render(main, shared),
     schema: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: canonical,
       publisher: { "@type": "Organization", name: site.owner, url: site.origin + "/" },
       ...(guard ? { copyrightHolder: { "@type": "Organization", name: site.protect.holder }, copyrightNotice: `© ${site.protect.holder}. Not licensed for copying.`, usageInfo: site.origin + (site.protect.show ? "/copying" : "/llms.txt") } : {}), ...schema }).replaceAll("<", "\\u003c"),
   }))));
 }
+// Only pages with this rule glide into each other. It stands before the stylesheets, or Chrome may decide without it.
+const glides = '<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>';
 // The first paint waits for this part, so a slow page still has a picture to glide to.
 const expect = (id) => `<link rel="expect" href="#${id}" blocking="render" />`;
 const css = (name) => `<link rel="stylesheet" href="/assets/${name}.css" />`;
 const js = (name) => `<script defer src="/assets/${name}.js"></script>`;
 const pages = readdirSync("src/pages").filter((file) => (guard && site.protect.show) || file !== "copying.html").map((file) => [file.slice(0, -5), load("src/pages/" + file)]);
 for (const [path, { body, ...meta }] of pages)
-  page(path, { ...meta, main: body, extra: path === "blog" ? expect("stories-end") + css("blog") + js("blog") : path === "design" ? css("design") + js("size-menu") + js("design") : "" });
+  page(path, { ...meta, main: body, first: path === "blog" ? glides : "", extra: path === "blog" ? expect("stories-end") + css("blog") + js("blog") : path === "design" ? css("design") + js("size-menu") + js("design") : "" });
 for (const post of posts)
   page("blog/" + post.slug, {
-    title: post.title + " · " + site.name, description: post.summary, kind: "article", extra: expect("note-art") + css("blog") + js("blog"),
+    title: post.title + " · " + site.name, description: post.summary, kind: "article", first: glides, extra: expect("note-art") + css("blog") + js("blog"),
     schema: { "@type": "BlogPosting", headline: post.title, ...(post.publishAt ? { datePublished: post.publishAt } : {}) },
     main: `<main id="content" class="page journal"><article class="wrap prose" style="--art:art-${post.slug};--title:title-${post.slug}">
       <a class="go-back" href="/blog" aria-label="Back to blog">${icons.left}Back</a>
