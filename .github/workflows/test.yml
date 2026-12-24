@@ -23,6 +23,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node ../components/email.test.mjs
+      - run: node ../scripts/repo.test.mjs
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -34,6 +35,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: node ../scripts/repo.mjs ../../.. --strict
       - run: node build.mjs
       - name: Start the starter site
         run: |

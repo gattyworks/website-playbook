@@ -103,6 +103,7 @@ Say any of these in a website project:
 | "Apply the playbook." | The full run, from the first look to release |
 | "What does this site still need?" | A check and a list |
 | "Apply the playbook, step 4 only." | Only the blog |
+| "Is this repository ready for others?" | A check of its files, tests and keys, for people and AI agents |
 | "What looks off on this page?" | Design feedback, while you are still designing |
 | "Review this page with the 16 principles." | A tested review, before release |
 | "Make our Shots page." | Pictures in 18 styles and three shapes, with carousels, to save and share |
@@ -129,6 +130,8 @@ Your agent keeps a record in `docs/playbook.md` in your project, so the next ses
 
 Every step says **when to skip it** and **when it is done**. There is also a list of [mistakes that cost us time](skills/apply/references/mistakes.md).
 
+**Your site doesn't look like ours? Good.** The playbook has [two layers](skills/apply/references/two-layers.md): rules that hold for any site, each with a way to test it, and our own style, which you can drop. There is also a [standard for the repository](skills/apply/references/repository.md) itself, for any framework.
+
 Every site shares one skeleton. The header, menu, first screen, shapes and movement are [choices you make each time](skills/apply/references/choices.md), so no two sites look alike. There are no finished looks to copy, on purpose.
 
 Only want a design page? Paste the [design prompt](skills/apply/templates/design-prompt.md) into any AI agent.
@@ -144,7 +147,7 @@ Only want a design page? Paste the [design prompt](skills/apply/templates/design
 
 ## Tools
 
-They work without an agent too, and install nothing.
+They work without an agent too, and install nothing. `repo.mjs` needs git and no browser.
 
 ```sh
 node skills/apply/scripts/audit.mjs https://example.com
@@ -165,6 +168,7 @@ Part of the result for a small test bakery with faults added on purpose:
 | Tool | What it does |
 | --- | --- |
 | `audit.mjs` | Checks a site at five widths and says which steps apply |
+| `repo.mjs` | Checks a repository: README, `AGENTS.md`, license, tests, workflows and keys left in git. `--public` reads all of history before you share it |
 | `blog.mjs` | Uses a blog like a reader: search, layouts, Back and section links |
 | `shots.mjs` | Makes pictures from the real site: glowing backgrounds, and carousels with one line running through every slide. Reports anything that covers a word |
 | `live.mjs` | Compares the live site with the approved build, page by page |

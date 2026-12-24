@@ -2,6 +2,28 @@
 
 **Goal:** the main action is obvious, and every shared part works everywhere.
 
+## Which pages
+"Always" is a rule. "Ours" is [our style](two-layers.md): do it unless this site has a reason not to. Write each page you leave out, and why, in `docs/playbook.md`. An empty page is worse than a missing one.
+
+| Page or file | | When |
+| --- | --- | --- |
+| Main page | Always | It says what this is and lets people do the main action |
+| A real 404 page | Always | It has the menu and one way back |
+| A way to reach a person | Always | A page, a dialog or a footer link |
+| Icon, link preview, title and description | Always | On every public page |
+| `robots.txt` and `sitemap.xml` | Always | On a public site |
+| Privacy | Nearly always | [Step 7](07-policies.md) says when each policy page is needed |
+| Security, with `security.txt` | Public site | |
+| Terms, Credits, Accessibility | When a fact needs it | |
+| A page for each thing you sell or explain | When there is more than one | People search for one thing at a time |
+| About | When people buy from a person, or trust matters | |
+| Design, with a brand kit | Ours | [Step 2](02-identity.md) |
+| Blog | Ours | Only if someone will write. [Step 4](04-blog.md) |
+| Shots | Ours | Pictures that people can share. [Shots](shots-page.md) |
+| `llms.txt`, `version.json` | Ours | Cheap, and they help assistants and releases |
+
+**Where they go:** the menu holds what visitors came for. The footer holds everything. Policies are in both, as one quiet line. The audit prints which of these it found.
+
 ## First screen
 - The main action is visible without scrolling and does not move while things load.
 - One idea, one line that only this business could write, one action. No row of three generic cards.

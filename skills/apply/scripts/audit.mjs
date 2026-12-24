@@ -329,6 +329,10 @@ const order = { high: 0, medium: 1, low: 2 };
 const list = [...findings.values()].sort((a, b) => order[a.level] - order[b.level] || b.where.size - a.where.size).map((f) => ({ ...f, where: [...f.where], detail: [...f.detail] }));
 console.log(`\nPlaybook audit of ${start.href}\nRead ${seen.length} of ${known.size} pages at ${widths.join(", ")}px in Chrome: ${chosen.join(" ")}\n\nSTEPS  do = work to do, check = looks done, confirm it, ask = the owner decides, skip = not needed`);
 for (const [n, name, verdict, why] of steps) console.log(`${String(n).padStart(2)}. ${name.padEnd(27)} ${verdict.padEnd(6)} ${why}`);
+// Which pages of our standard are there. Missing is not a fault: 03-pages.md says when each is needed.
+const wanted = { design: guide, blog: blogIndex, shots: all.includes("/shots"), about: all.find((p) => /^\/about/.test(p)), ...Object.fromEntries(["privacy", "terms", "security", "credits", "accessibility"].map((name) => [name, policies.find((p) => p.includes(name))])), "404": strange?.status === 404 };
+const names = (there) => Object.keys(wanted).filter((name) => Boolean(wanted[name]) === there).sort().join(", ") || "none";
+console.log(`\nPAGES  found: ${names(true)}\n       not found: ${names(false)}. Step 3 says when a site needs each.`);
 console.log(`\nFINDINGS  ${list.length || "none"}`);
 for (const f of list) {
   console.log(`[${f.level}] step ${f.step}  ${f.what}\n        ${f.where.slice(0, 4).join(", ")}${f.where.length > 4 ? ` and ${f.where.length - 4} more` : ""}`);

@@ -8,6 +8,8 @@ Status starts as do, check, skip or ask, then becomes doing or done. Evidence is
 - **What must stay as it is:**
 - **What we must not claim:**
 - **Writing style:**
+- **Pages left out, and why:**
+- **Repository:** private or public, and what `repo.mjs` said
 
 | # | Step | Status | Why, and the evidence | Still open |
 | --- | --- | --- | --- | --- |

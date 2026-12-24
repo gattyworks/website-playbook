@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.14.0 - 24 December 2026
+
+- **Two layers.** The rules every site needs, with the tool and the person that test each one, are now apart from our own style. A site that looks nothing like ours can use the first and drop the second.
+- **Which pages a site needs.** One table: always, only when a fact needs it, and our own habit. The audit prints which ones it found.
+- **A standard for the repository,** for any framework. The files for people, AI agents, security, contributing and licensing, for private and public projects, with short templates to copy.
+- **`repo.mjs`** checks a repository: a README that helps, an `AGENTS.md` that a `CLAUDE.md` hides, commands that no longer exist, missing tests, workflows that may do too much, and keys left in git. With `--public` it reads all of history too. It never prints a key.
+- A list to go through before you make a repository public.
+- The playbook has its own `AGENTS.md` now.
+
 ## 1.13.0 - 24 December 2026
 
 - **Every state says what it means.** One color for each meaning, the states each control needs, the situations each page can get into, and how to move between them.
