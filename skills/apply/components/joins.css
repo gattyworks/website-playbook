@@ -1,0 +1,63 @@
+/* Joins. Each section says its own color in --join. Everything here is the finished state. */
+[data-join] { position: relative; isolation: isolate; }
+/* Start sizes. A phone starts closer to full, because a narrow sheet there looks like a mistake. */
+/* Widen: the shape it opens from. Any inset with round corners works. For an arch, use round 26vw 26vw 0rem 0rem. */
+[data-join="widen"] { --join-open: inset(0% 24% 0% 24% round 3.5rem 3.5rem 0rem 0rem); }
+[data-join="takeover"] { --join-start: .45; }
+@media (max-width: 48rem) { [data-join="widen"] { --join-open: inset(0% 16% 0% 16% round 2.25rem 2.25rem 0rem 0rem); } [data-join="takeover"] { --join-start: .6; } }
+
+.join-line { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+
+[data-join="widen"] { background: var(--join); }
+i.join-line:has(+ [data-join="widen"]) { position: relative; display: block; width: 100%; margin-bottom: -1px; }
+/* What shows beside the section while it opens: the color of the section above. */
+i.join-line:has(+ [data-join="widen"])::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; background: var(--join-from, transparent); }
+
+/* --join-rise is how high the curve stands at its middle. The section above gets that much free space at its end. */
+[data-join="curve"] { --join-rise: clamp(5rem, 13vw, 13rem); }
+:is([data-join="curve"], [data-join="slant"]) { --rise: var(--join-rise, clamp(3.5rem, 9vw, 9rem)); background: var(--join); z-index: 1; }
+:is([data-join="curve"], [data-join="slant"]) > .join-hill { position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--rise); overflow: hidden; transform: scaleY(0); transform-origin: 50% 100%; }
+:is([data-join="curve"], [data-join="slant"]) > .join-hill::before { content: ""; position: absolute; left: -12%; right: -12%; top: 0; height: 200%; border-radius: 50%; background: var(--join); }
+/* The brand's own shape on the edge: a filled picture, wide and low, with a flat bottom. --join-tile is the size of one. */
+[data-join="curve"][data-edge] > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; -webkit-mask: var(--join-edge) 50% 100% / var(--join-tile, 100% 100%) repeat-x; mask: var(--join-edge) 50% 100% / var(--join-tile, 100% 100%) repeat-x; }
+[data-join="slant"] > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+[data-join="curve"]:not(:has(> .join-hill)) { z-index: auto; }
+
+[data-join="push"] { background: var(--join); z-index: 1; }
+.join-behind { position: sticky; transform-origin: 50% 100%; }
+/* While a section is pinned, its own edge above it can never finish. Nobody should see it wait. */
+.join-behind > .join-hill { visibility: hidden; }
+.join-shade { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
+
+[data-join="takeover"] .join-stage { position: relative; display: grid; align-items: center; overflow: hidden; min-height: 70svh; }
+[data-join="takeover"] .join-stage > * { grid-area: 1 / 1; }
+[data-join="takeover"] .join-frame { width: 100%; height: 100%; min-height: 70svh; overflow: hidden; }
+[data-join="takeover"] .join-frame > * { width: 100%; height: 100%; object-fit: cover; }
+[data-join="takeover"].pinned { height: 200svh; }
+
+/* The window: any clip-path inset with round corners, or a circle turned into one. This one is an arch. */
+[data-join="window"] { --join-window: inset(34% 36% 16% 36% round 30vmax 30vmax 0vmax 0vmax); background: var(--join-from, transparent); }
+@media (max-width: 48rem) { [data-join="window"] { --join-window: inset(42% 20% 10% 20% round 50vmax 50vmax 0vmax 0vmax); } }
+:is([data-join="window"], [data-join="panel"]) .join-stage { position: relative; display: grid; overflow: hidden; min-height: 70svh; }
+:is([data-join="window"], [data-join="panel"]) .join-stage > * { grid-area: 1 / 1; }
+:is([data-join="window"], [data-join="panel"]) .join-view { min-width: 0; min-height: 0; }
+:is([data-join="window"], [data-join="panel"]) .join-view > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is([data-join="window"], [data-join="panel"]):not(.pinned) .join-before { display: none; }
+:is([data-join="window"], [data-join="panel"]).pinned { height: 220svh; }
+
+[data-join="panel"] { --join-low: 62; --join-high: 36; --join-tab: 42%; --join-window: inset(calc(var(--join-low) * 1%) var(--join-tab) 0% var(--join-tab) round 1.5rem 1.5rem 0rem 0rem); --join-window-then: inset(calc(var(--join-high) * 1%) var(--join-tab) 0% var(--join-tab) round 1.5rem 1.5rem 0rem 0rem); background: var(--join-from, transparent); }
+[data-join="panel"] .join-before { place-self: start center; padding: 0 1.25rem; margin: 0; text-align: center; }
+@media (max-width: 48rem) { [data-join="panel"] { --join-tab: 31%; } }
+[data-join="panel"] .join-view { background: var(--join); }
+
+/* A soft change of color. The color does the work, so nothing moves and nothing can stutter. */
+.join-blend { height: clamp(10rem, 38vh, 26rem); background: linear-gradient(var(--join-from), var(--join)); background: linear-gradient(in oklab, var(--join-from), var(--join)); }
+
+[data-join="dot"] .join-stage { position: relative; overflow: hidden; display: grid; align-items: center; }
+[data-join="dot"] .join-seat { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--join); }
+[data-join="dot"] .join-dot { display: none; }
+[data-join="dot"].pinned { height: 220svh; }
+.pinned .join-stage { position: sticky; top: 0; height: 100svh; }
+.pinned .join-stage > * { grid-area: 1 / 1; }
+.pinned .join-dot { grid-area: auto; display: block; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; background: var(--join); }
+.pinned .join-after { position: relative; }

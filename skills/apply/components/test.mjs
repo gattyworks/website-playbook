@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { launch } from "../scripts/chrome.mjs";
-const types = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json", svg: "image/svg+xml" };
+import { budget, linesOf } from "./joins-budget.js";
+import { moods } from "./demo/moods.js";
+const types = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json", webp: "image/webp", svg: "image/svg+xml" };
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, "http://x").pathname;
   try { const body = await readFile(new URL(".." + path, import.meta.url)); response.writeHead(200, { "Content-Type": types[path.split(".").pop()] ?? "text/plain" }).end(body); } catch { response.writeHead(404).end(); }
@@ -99,5 +101,65 @@ try {
     return { grew: full > shut + 20, steps: sizes.size, swapped, turned: two.open };
   });
   assert.ok(fold.grew && fold.steps > 3 && fold.swapped && fold.turned, "answers: " + JSON.stringify(fold));
+  // Section transitions. Each one must end in the plain finished state, whichever way the browser times it.
+  for (const how of ["the browser's own timing", "our small listener", "less motion"]) {
+    const page = await browser.newPage(), at = (y) => page.run(async (y) => { scrollTo(0, y); await new Promise((done) => setTimeout(done, 160)); return Math.round(document.documentElement.scrollWidth - innerWidth); }, y);
+    await page.size(390, 800, 1, true);
+    if (how === "our small listener") await page.call("Page.addScriptToEvaluateOnNewDocument", { source: "delete globalThis.ViewTimeline" });
+    if (how === "less motion") await page.call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+    await page.goto(`http://localhost:${server.address().port}/components/joins.html`);
+    await rest(400);
+    if (how === "less motion") assert.equal(await page.run(() => document.getAnimations().length + document.querySelectorAll(".pinned, .join-behind").length), 0, "joins move with less motion asked for");
+    else {
+      const wide = await page.run(async () => {
+        const el = document.querySelector('[data-join="widen"]'), wait = () => new Promise((done) => setTimeout(done, 200)), top = el.getBoundingClientRect().top + scrollY;
+        const reaches = async (part) => { scrollTo(0, top - innerHeight * part); await wait(); return el.contains(document.elementFromPoint(3, innerHeight - 4)); };
+        return [await reaches(.8), await reaches(.1), await reaches(.8)];
+      });
+      assert.deepEqual(wide, [false, true, false], "widen does not open and close with " + how);
+      const near = await page.run(async () => {
+        const el = document.querySelector('[data-join="panel"]'), top = el.getBoundingClientRect().top + scrollY, out = [];
+        for (const part of [.04, .3]) { scrollTo(0, top + (el.offsetHeight - innerHeight) * part); await new Promise((done) => setTimeout(done, 250)); const words = el.querySelector(".join-before").getBoundingClientRect(); let y = Math.ceil(words.bottom); while (y < innerHeight && !document.elementsFromPoint(innerWidth / 2, y).includes(el.querySelector(".join-view"))) y++; out.push(y - words.bottom); }
+        return out;
+      });
+      assert.ok(near.every((gap) => gap > 8 && gap < 60), `the message is not close to the tab with ${how}: ${near}`);
+      const dot = await page.run(async () => {
+        const el = document.querySelector('[data-join="dot"]'), top = el.getBoundingClientRect().top + scrollY; scrollTo(0, top + (el.offsetHeight - innerHeight) * .72); await new Promise((done) => setTimeout(done, 250));
+        const r = el.querySelector(".join-dot").getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return [[0, 0], [innerWidth, 0], [0, innerHeight], [innerWidth, innerHeight]].every(([a, b]) => Math.hypot(a - x, b - y) <= r.width / 2);
+      });
+      assert.ok(dot, `the dot does not cover every corner with ${how}`);
+    }
+    if (how !== "less motion") {
+      const opened = await page.run(async () => {
+        const el = document.querySelector('[data-join="window"]'), top = el.getBoundingClientRect().top + scrollY, view = el.querySelector(".join-view"), seen = [];
+        for (const part of [.02, .8]) { scrollTo(0, top + (el.offsetHeight - innerHeight) * part); await new Promise((done) => setTimeout(done, 250)); seen.push(document.elementsFromPoint(4, innerHeight / 2).includes(view)); }
+        return seen;
+      });
+      assert.deepEqual(opened, [false, true], `the window does not start small and end full with ${how}`);
+    }
+    const height = await page.run(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 500) assert.ok(await at(y) <= 0, `joins make the page wider than the screen at ${y} with ${how}`);
+    // A press must still land after everything has moved. A clip on a parent once stopped this.
+    assert.equal(await page.run(() => { const last = document.getElementById("last"), r = last.getBoundingClientRect(); document.elementFromPoint(r.left + 5, r.top + 5)?.click(); return last.dataset.pressed; }), "yes", "the last button is dead with " + how);
+  }
+  // The sample page: every mood is inside the budget, the page really has those lines, and two photos swap and leave nothing behind.
+  for (const [name, { lines }] of Object.entries(moods)) assert.deepEqual(budget(lines), [], name + " is over the budget");
+  assert.ok(budget(["dot", "takeover", "push", "curve"]).length >= 3, "the budget misses a page that is far too loud");
+  const sample = await browser.newPage();
+  await sample.size(390, 800, 1, true);
+  await sample.goto(`http://localhost:${server.address().port}/components/demo/page.html?mood=calm`);
+  await rest(400);
+  assert.deepEqual(await sample.run(`() => (${linesOf})()`), moods.calm.lines);
+  // The brand's own shape on an edge is a picture. A wrong address shows no edge at all, and nobody notices.
+  await sample.goto(`http://localhost:${server.address().port}/components/demo/page.html?mood=play`);
+  await rest(400);
+  assert.equal(await sample.run(async () => { const hill = document.querySelector("[data-edge] > .join-hill"); document.querySelector("[data-edge]").scrollIntoView(); await new Promise((done) => setTimeout(done, 300)); return (await fetch(getComputedStyle(document.querySelector("[data-edge] > .join-hill") ?? hill, "::before").maskImage.slice(5, -2))).headers.get("content-type"); }), "image/svg+xml", "the edge picture was not found");
+  const swapped = await sample.run(async () => {
+    const frame = document.querySelector(".luma"), button = document.getElementById("swap"), rest = (ms) => new Promise((done) => setTimeout(done, ms)), shown = () => [...frame.querySelectorAll("img")].map((img) => !img.hidden);
+    button.click(); await rest(1600); const one = shown(); button.click(); await rest(250); button.click(); button.click(); await rest(1600);
+    return { one, two: shown(), left: frame.querySelectorAll("canvas").length };
+  });
+  assert.deepEqual(swapped, { one: [false, true], two: [true, false], left: 0 });
   console.log("Components: all checks pass");
 } finally { await browser.close(); server.close(); }

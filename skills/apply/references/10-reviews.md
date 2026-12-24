@@ -76,3 +76,14 @@ Each finding ends as fixed and rechecked, rejected with a reason, or open. A too
 
 ## Done when
 For a check only: every finding is written with evidence. Otherwise no high or medium finding is open unless the owner accepted it by name. Fixes were rechecked on the final commit. The untested list is written down.
+
+## Helpers for small steps
+Optional, made by other people, and installed by the owner. The playbook works without them.
+
+| Skill | Use it for | Never for |
+| --- | --- | --- |
+| `ponytail` ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)) | Writing or changing code. It looks for what exists before adding, and keeps each change small | How many directions to show, how rich a page looks, pictures, motion, words |
+| `ponytail-review` (same place) | After a change works: what can be deleted from the code | Removing something visitors see. That is a design decision, so ask |
+| `i-have-adhd` ([ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd)) | Reports to the owner: the next action first, short numbered steps, one question | Text on the site. [writing.md](writing.md) decides that |
+
+**The limit.** Explore widely first: directions, sketches, motion. Choose with the owner. Then build the chosen one in small steps, with the least code that gives exactly that result. If a helper says "simpler" and the page gets plainer, keep the design and simplify the code behind it. Accessibility, checks and error messages are never "extra".
