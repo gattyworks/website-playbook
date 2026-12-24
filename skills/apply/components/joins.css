@@ -26,6 +26,8 @@ i.join-line:has(+ [data-join="grow"])::after { content: ""; position: absolute; 
 
 [data-join="push"] { background: var(--join); z-index: 1; }
 .join-behind { position: sticky; transform-origin: 50% 100%; }
+/* While a section is pinned, its own edge above it can never finish. Nobody should see it wait. */
+.join-behind > .join-hill { visibility: hidden; }
 .join-shade { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
 
 [data-join="takeover"] .join-stage { position: relative; display: grid; align-items: center; overflow: hidden; min-height: 70svh; }
