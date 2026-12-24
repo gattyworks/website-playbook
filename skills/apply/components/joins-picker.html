@@ -25,6 +25,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospa
 <body>
 <form class="side">
   <h1>What should this site feel like?</h1>
+  <p>Most sites need none of these. Look here when someone asks for a transition.</p>
   <fieldset><legend>Mood</legend><div id="moods"></div></fieldset>
   <p id="why"></p>
   <div><b>Lines on this page</b><ul class="lines" id="lines"></ul></div>
@@ -36,18 +37,18 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospa
 <script type="module">
 import { moods } from "./demo/moods.js"; import { budget } from "./joins-budget.js";
 const $ = (id) => document.getElementById(id), names = ["Rooms", "The big moment", "Steps", "Colors", "Sample"], view = $("page");
-const say = { plain: "Plain", blend: "Blend", curve: "Curve", slant: "Slant", widen: "Widen", push: "Push back", grow: "Grow", dot: "Dot", takeover: "Takeover", window: "Window", panel: "Panel" };
+const say = { plain: "Plain", blend: "Blend", curve: "Curve", slant: "Slant", widen: "Widen", push: "Push back", dot: "Dot", takeover: "Takeover", window: "Window", panel: "Panel" };
 $("moods").style.cssText = "display:grid;gap:.35rem";
 $("moods").innerHTML = Object.entries(moods).map(([id, m]) => `<label class="mood"><input type="radio" name="mood" value="${id}"><b>${m.name}</b><span>${m.fits}</span></label>`).join("");
-const code = (kind) => kind === "blend" ? `<div class="join-blend" style="--join-from: #f6efe4; --join: #e3ede8"></div>`
-  : ["dot", "takeover", "window", "panel"].includes(kind) ? `<section data-join="${kind}">\n  \x3c!-- copy its inside from demo/page.js -->\n</section>` : `<section data-join="${kind}" style="--join: #124c4a">...</section>`;
+const code = (kind, edge) => kind === "blend" ? `<div class="join-blend" style="--join-from: #f6efe4; --join: #e3ede8"></div>`
+  : ["dot", "takeover", "window", "panel"].includes(kind) ? `<section data-join="${kind}">\n  \x3c!-- copy its inside from demo/page.js -->\n</section>` : kind === "curve" && edge ? `<section data-join="curve" data-edge style="--join: #124c4a; --join-edge: url(/edge-${edge[0]}.svg); --join-tile: ${edge[1]}">...</section>` : `<section data-join="${kind}" style="--join: #124c4a">...</section>`;
 function pick(id) {
   const m = moods[id], over = budget(m.lines);
   document.querySelector(`[value="${id}"]`).checked = true;
   $("why").innerHTML = `<b>${m.family}.</b> ${m.why}`;
   $("lines").innerHTML = m.lines.map((kind, i) => `<li><button type="button" data-line="${i}" class="${kind}"><span>${names[i]}</span><b>${say[kind]}</b></button></li>`).join("");
   $("said").textContent = over.length ? over.join(" ") : "Inside the budget: at least half of the lines are plain, and no loud ones side by side."; $("said").classList.toggle("over", over.length > 0);
-  $("code").textContent = [`<link rel="stylesheet" href="/joins.css">`, ...new Set(m.lines.filter((k) => k !== "plain").map(code)), `\x3cscript type="module">import { joins } from "/joins.js"; joins();<\/script>`].join("\n\n");
+  $("code").textContent = [`<link rel="stylesheet" href="/joins.css">`, ...new Set(m.lines.filter((k) => k !== "plain").map((k) => code(k, m.edge))), `\x3cscript type="module">import { joins } from "/joins.js"; joins();<\/script>`].join("\n\n");
   view.src = "demo/page.html?mood=" + id; history.replaceState(null, "", "#" + id);
 }
 $("moods").onchange = (e) => pick(e.target.value);

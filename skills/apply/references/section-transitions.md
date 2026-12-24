@@ -1,5 +1,7 @@
 # Transitions: names, choices and times
 
+**Most sites don't need these. Use them only when the owner asks for a transition.** A plain line between two sections is the normal, finished choice, and our best pages use it. Never add one because this file exists, never list it as missing work in an audit, and never lower a score for it. You may mention once that they exist. This file is a shelf of ideas that already work and that a person has judged, so nobody has to invent one from nothing.
+
 **Goal:** someone says "something cool between these two sections", and you can name it, decide if it fits, and build it the same way every time.
 
 See them all working: open `components/joins.html` through a local server. The code is [joins.js](../components/joins.js) and [joins.css](../components/joins.css), about 5 KB compressed, with no library.
@@ -7,6 +9,7 @@ See them all working: open `components/joins.html` through a local server. The c
 See them on a whole page: open `components/joins-picker.html`. Choose a mood, scroll the sample shop, copy the code.
 
 ## Decide in this order
+0. **Did the owner ask?** If not, stop here.
 1. **Is there a line to cross?** If both sections have the same color, or the next one is a list, a price or a form, use nothing. A plain edge is a choice. On most pages at least half of the lines are plain.
 2. **What is the relation?** Pick the family from the table below. One site uses **one lead family**, and at most one quiet helper. Write both in `DESIGN.md`.
 3. **How loud may it be?** Spend from the budget.
@@ -16,7 +19,7 @@ See them on a whole page: open `components/joins-picker.html`. Choose a mood, sc
 ### The families
 | Family | Says | Members | Fits |
 | --- | --- | --- | --- |
-| **One thing grows** | "Come closer, this is next" | widen, grow, dot, takeover, window, panel | Bold color, big type, food, products, launches |
+| **One thing grows** | "Come closer, this is next" | widen, dot, takeover, window, panel | Bold color, big type, food, products, launches |
 | **Soft** | "Same story, new chapter" | blend, a color that fades | Photography, travel, wellness, long reading |
 | **Depth** | "Leave that behind" | push back | Dark, cinematic, one product at a time |
 | **Edge** | "Friendly cut" | curve, slant | Play, children, sport. The best helper for "grows" |
@@ -31,10 +34,9 @@ Families that go together: grows + edge. The gliding picture between pages goes 
 | 0 | Plain edge | As many as you like. At least half |
 | 1 | Blend, curve, slant | Up to 3 |
 | 2 | Widen, push back | Up to 2 |
-| 3 | Grow | 1 |
-| 4 | Dot, takeover, window, panel | 1, at the most important line |
+| 3 | Dot, takeover, window, panel | 1, at the most important line |
 
-- **Never loud on both sides of one section.** After a 3 or a 4, the next line is a 0 or a 1.
+- **Never loud on both sides of one section.** After a 3, the next line is a 0 or a 1.
 - A section with its own scroll scene gets a 0 or a 1 on each side.
 - Count them with `node scripts/joins.mjs <page address>`. It lists every line and warns when the page is over the budget.
 - Never the same loud one twice in a row. A quiet one may repeat, and should. That is what makes it a style.
@@ -45,17 +47,16 @@ Families that go together: grows + edge. The gliding picture between pages goes 
 | Name | What you see | Moves while the line is | Laptop | Phone | Use it when | Not when | Our call |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **Blend** | One color fades into the next | Does not move | 38% of the screen tall | At least 160px | The colors are related, or a photo ends in sky | Yellow to white, red to green: the middle turns to mud | **Yes.** Try it first for quiet sites |
-| **Widen** (expanding panel) | The next color opens from the middle to both edges. Straight corners. The words stand still and appear when the color is behind them | 4 to 50% | Starts at half the width | Starts at 60% | Any words, light or dark | Two in a row | **Yes** |
-| **Grow** | The whole next section comes closer, words and all | 2 to 80% | Starts at 62% | Starts at 72% | A strong color with a few big words | Long sections with small text | **Yes** |
-| **Curve** (animated edge) | One tall hill. It keeps its shape to the middle of the screen, then lies down | 40 to 92% | 13rem high | 5rem high | As the quiet helper | The section above needs that much free space at its end, or the hill covers its last card | **Yes** |
+| **Widen** (expanding panel) | The next section opens from the middle to both edges. The opening uncovers its words, and they settle upward one after another | 4 to 56%. Words until 66 to 81% | Starts at half the width, round corners of 3.5rem | Starts at two thirds, 2.25rem | Any words, light or dark | Two in a row. Sharp corners, which look like a mistake | **Yes.** Set the shape with `--join-open`: round corners or an arch |
+| **Curve** (animated edge) | One tall hill, **or a shape the brand already has**. It keeps its shape to the middle of the screen, then lies down | 40 to 92% | Hill 13rem, shapes 6rem | Hill 5rem, shapes 2.5rem | As the quiet helper | The section above needs that much free space at its end. No shape in the brand: use the hill, never borrow one | **Yes** |
 | **Slant** (animated edge) | One diagonal that lies down | 10 to 85% | Same | Same | Sport, speed | Beside curves | **Yes, instead of curve** |
 | **Push back** | The last section gets smaller and darker behind the next | 0 to 100% | To 87%, almost black | Same | One full-screen picture after another | Text that people are still reading | **Yes, over pictures** |
 | **Dot** (typography zoom) | A sentence ends, and you go into its full stop. The words grow with it and pass you | Pinned for 1.2 screens. Grows for 6 to 68% of it. The words are gone when they are 14 times as big | One big sentence of 2 to 4 words | Two lines at the most | The most important line of the page | Words people must read again | **Yes, once** |
 | **Takeover** (fullscreen) | A picture grows until it is the screen | Pinned for 1 screen. Grows for 0 to 70% | Starts at 45% | Starts at 60%. Check the crop | A picture worth looking at | A stock photo, or a portrait phone that cuts out the subject | **Yes, once** |
 | **Window** | A shape from the brand opens until the view behind it is the whole screen. The view stays still | Pinned for 1.2 screens. Opens for 4 to 70% | An arch, a third of the screen wide | 60% wide. Choose which side of the photo shows | A place, a room, a view | The shape means nothing to the brand | **Yes, once** |
-| **Panel** | A tab of the next color climbs from the bottom, then opens to the whole screen | Pinned for 1.2 screens. Climbs until 32%, open at 70% | 16% wide | 36% wide | One new thing, a launch | Beside another loud one | **Yes, once** |
-| **Small shapes on the edge** (bubbles, pixels) | A row of shapes rises on the line | | 8 to 12 across, never 20 | 4 or 5 | The shape is in the brand already | Always a little fussy. Ours looked like cake trim | **Usually no** |
-| **Tilt, travel, journey** | An edge that stays leaning. One object that moves to the next section. One object that gains details over three steps | | | | | We built all three. The owner looked at them and said no | **No** |
+| **Panel** | A short message with a tab of the next color right under it. They climb together, then the tab opens to the whole screen | Pinned for 1.2 screens. Climbs until 32%, open at 70% | 16% wide | 38% wide | One new thing, a launch | Beside another loud one. A gap between the message and the tab: 1.25rem is right | **Yes, once** |
+| **Small shapes on the edge** (bubbles, pixels) | A still row of small shapes on the line | | 8 to 12 across | 4 or 5 | Never on its own. Use Curve with `data-edge`, so the shapes lie down | The shape is not in the brand | **Only as a Curve** |
+| **Tilt, travel, journey, grow** | An edge that stays leaning. One object that moves to the next section. One object that gains details over three steps. A section that starts small and comes closer, words and all | | | | | We built all four. The owner looked at them and said no | **No** |
 | **Stacked sheets** | Rounded sheets slide over each other at every line | | | | | The owner of a real site rejected it at once: "the cards fold up into each other" | **No** |
 
 ### What the reel really does
@@ -124,18 +125,27 @@ One brand moment while the page opens is fine when the owner wants it.
 - On our first real page, four transitions cost about 0.1ms of work for each frame at 390px. Measure yours with `smooth.mjs`.
 - Browsers without scroll timelines get a small listener from the same file. Support changes, so look at MDN and never at a blog post.
 
+## The brand's own shape on an edge
+Look at the logo, the icons and the pictures first. A site with round marks can use round shapes, water can use a wave, a paint shop can use paint strokes. A site with none gets the plain hill.
+
+The shape is one filled SVG, wide and low, with a flat bottom and `preserveAspectRatio="none"`. Three examples are in `components/demo/`: `edge-petal.svg`, `edge-wave.svg` and `edge-brush.svg`.
+```html
+<section data-join="curve" data-edge style="--join: #1f5fd1; --join-edge: url(/edge-petal.svg); --join-tile: max(12.5%, 5rem) 100%; --join-rise: clamp(2.5rem, 6vw, 6rem)">
+```
+Give the picture's full address from the root. `--join-tile` is the size of one shape: 4 or 5 across a phone, never more than 12 across a laptop. The server must send it as `image/svg+xml`, or no edge shows.
+
 ## Build it
 ```html
 <link rel="stylesheet" href="/joins.css">
 <section data-join="widen" style="--join: #fff; --join-from: #ffc531">...</section>
 <script type="module">import { joins } from "/joins.js"; joins();</script>
 ```
-`--join` is the color of the section that arrives. The start sizes are `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, takeover, window and panel need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
+`--join` is the color of the section that arrives. The start sizes are `--join-open`, `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, takeover, window and panel need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
 
 ## Ask for it in words
 | They say | They mean |
 | --- | --- |
-| "The next page opens up" | widen, grow |
+| "The next page opens up" | widen, panel |
 | "It zooms into the letter" | dot |
 | "It comes up from below and opens" | panel |
 | "The image takes over" | takeover |
@@ -149,7 +159,7 @@ One brand moment while the page opens is fine when the owner wants it.
 | "They fold into each other", said unhappily | stacked sheets. Remove them |
 
 A prompt that works:
-> Use the transition guide. The lead family of this site is **grows**, the helper is **curve**. Between the prices and the questions, nothing. Between the story and the shelf, a **dot** from "833 products." into aubergine. Same timing as the rest of the site.
+> Use the transition guide. The owner asked for transitions. The lead family of this site is **grows**, the helper is **curve**. Between the prices and the questions, nothing. Between the story and the shelf, a **dot** from "833 products." into aubergine. Same timing as the rest of the site.
 
 ## Write it down
 In `DESIGN.md`, one table: the line, the transition, its loudness, and the reason. The next person follows that table and never adds a new family.
@@ -158,7 +168,7 @@ In `DESIGN.md`, one table: the line, the transition, its loudness, and the reaso
 | --- | --- | --- | --- |
 | Hero to list | Plain, same color | 0 | It is one thought |
 | List to marks | Widen | 2 | The paper becomes the page |
-| Marks to shelves | Dot | 4 | The big number of the page |
+| Marks to shelves | Dot | 3 | The big number of the page |
 | Shelves to new products | Curve | 1 | A rest after the big one |
 
 ## Check

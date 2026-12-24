@@ -65,7 +65,7 @@ When someone asks for a scroll story, or for GSAP, read [gsap.md](references/gsa
 
 ## Between two sections
 
-When someone wants a transition, a cooler scroll, or names an effect such as a zoom, a wipe or a glitch, read [section-transitions.md](references/section-transitions.md) first. It has the names, one decision for each, a budget for the page, times for laptop and phone, and ready code. Never invent a new one for each section.
+Leave the line plain. That is the normal choice, and most good sites need nothing more. **Only when the owner asks** for a transition, a cooler scroll, or names an effect such as a zoom, a wipe or a glitch, read [section-transitions.md](references/section-transitions.md) first. It has the names, one decision for each, a budget for the page, times for laptop and phone, and ready code. Never invent a new one for each section.
 
 ## Sending an email
 
@@ -85,6 +85,10 @@ When a form should answer by email, or someone asks for an email design on any p
 - Fix the shared source, not the one page where you noticed it.
 - "Checked" means you saw it in a browser or in test output. Say what you could not check: usually real phones, Safari and screen readers.
 - Read [mistakes.md](references/mistakes.md) before steps 4, 5, 6 and 11. Each one already cost us time.
+
+## Working in small steps
+
+Make one change, look at it, show it, then make the next. Two skills by other people help, if the owner has them: `ponytail` keeps code small and `ponytail-review` finds code to delete; `i-have-adhd` puts the answer and the next action first. [10-reviews.md](references/10-reviews.md#helpers-for-small-steps) has the links and the limit: **they work on code and on how you report, never on ideas, art, motion or words on the page.**
 
 ## Finding the skills a step names
 

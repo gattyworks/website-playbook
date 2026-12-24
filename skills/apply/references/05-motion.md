@@ -4,7 +4,7 @@
 
 **Smooth first.** Read [speed.md](speed.md) before you design a movement. For one big scroll scene, see [gsap.md](gsap.md).
 
-**Between sections**, and for the names of transitions, read [section-transitions.md](section-transitions.md). It decides which one, how many and how long, so that a site keeps one style.
+**Between sections, a plain line is the normal choice.** When the owner asks for a transition, read [section-transitions.md](section-transitions.md). It decides which one, how many and how long, so that a site keeps one style.
 
 ## Rules
 1. **One thing moves.** Decide what never moves. It is usually the main action.

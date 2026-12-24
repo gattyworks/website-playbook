@@ -111,13 +111,18 @@ try {
     await rest(400);
     if (how === "less motion") assert.equal(await page.run(() => document.getAnimations().length + document.querySelectorAll(".pinned, .join-behind").length), 0, "joins move with less motion asked for");
     else {
-      const grow = await page.run(async () => {
-        const el = document.querySelector('[data-join="grow"]'), wait = () => new Promise((done) => setTimeout(done, 200)), wide = () => Math.round(el.getBoundingClientRect().width), top = el.getBoundingClientRect().top + scrollY;
-        scrollTo(0, top - innerHeight * .8); await wait(); const small = wide();
-        scrollTo(0, top - innerHeight * .1); await wait(); const full = wide();
-        scrollTo(0, top - innerHeight * .8); await wait(); return { small, full, back: wide(), screen: document.documentElement.clientWidth };
+      const wide = await page.run(async () => {
+        const el = document.querySelector('[data-join="widen"]'), wait = () => new Promise((done) => setTimeout(done, 200)), top = el.getBoundingClientRect().top + scrollY;
+        const reaches = async (part) => { scrollTo(0, top - innerHeight * part); await wait(); return el.contains(document.elementFromPoint(3, innerHeight - 4)); };
+        return [await reaches(.8), await reaches(.1), await reaches(.8)];
       });
-      assert.ok(grow.small < grow.screen - 20 && grow.full === grow.screen && Math.abs(grow.back - grow.small) <= 2, `grow with ${how}: ${JSON.stringify(grow)}`);
+      assert.deepEqual(wide, [false, true, false], "widen does not open and close with " + how);
+      const near = await page.run(async () => {
+        const el = document.querySelector('[data-join="panel"]'), top = el.getBoundingClientRect().top + scrollY, out = [];
+        for (const part of [.04, .3]) { scrollTo(0, top + (el.offsetHeight - innerHeight) * part); await new Promise((done) => setTimeout(done, 250)); const words = el.querySelector(".join-before").getBoundingClientRect(); let y = Math.ceil(words.bottom); while (y < innerHeight && !document.elementsFromPoint(innerWidth / 2, y).includes(el.querySelector(".join-view"))) y++; out.push(y - words.bottom); }
+        return out;
+      });
+      assert.ok(near.every((gap) => gap > 8 && gap < 60), `the message is not close to the tab with ${how}: ${near}`);
       const dot = await page.run(async () => {
         const el = document.querySelector('[data-join="dot"]'), top = el.getBoundingClientRect().top + scrollY; scrollTo(0, top + (el.offsetHeight - innerHeight) * .72); await new Promise((done) => setTimeout(done, 250));
         const r = el.querySelector(".join-dot").getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -146,6 +151,10 @@ try {
   await sample.goto(`http://localhost:${server.address().port}/components/demo/page.html?mood=calm`);
   await rest(400);
   assert.deepEqual(await sample.run(`() => (${linesOf})()`), moods.calm.lines);
+  // The brand's own shape on an edge is a picture. A wrong address shows no edge at all, and nobody notices.
+  await sample.goto(`http://localhost:${server.address().port}/components/demo/page.html?mood=play`);
+  await rest(400);
+  assert.equal(await sample.run(async () => { const hill = document.querySelector("[data-edge] > .join-hill"); document.querySelector("[data-edge]").scrollIntoView(); await new Promise((done) => setTimeout(done, 300)); return (await fetch(getComputedStyle(document.querySelector("[data-edge] > .join-hill") ?? hill, "::before").maskImage.slice(5, -2))).headers.get("content-type"); }), "image/svg+xml", "the edge picture was not found");
   const swapped = await sample.run(async () => {
     const frame = document.querySelector(".luma"), button = document.getElementById("swap"), rest = (ms) => new Promise((done) => setTimeout(done, ms)), shown = () => [...frame.querySelectorAll("img")].map((img) => !img.hidden);
     button.click(); await rest(1600); const one = shown(); button.click(); await rest(250); button.click(); button.click(); await rest(1600);

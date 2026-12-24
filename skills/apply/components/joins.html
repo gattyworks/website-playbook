@@ -25,9 +25,9 @@ body { font: 500 1.125rem/1.5 system-ui, sans-serif; color: var(--ink); backgrou
 <!-- One of each, so they can be compared. A real page uses one family. -->
 <main>
 <section class="show" style="background: var(--sand)"><h1 style="font-size: clamp(3rem, 9vw, 8rem); line-height: 1; letter-spacing: -.03em">Section transitions</h1><p>Scroll slowly, then fast, then back. Each name is the word to use when you ask for it.</p></section>
-<section class="show" data-join="widen" style="--join: #fff; --join-from: var(--sand)"><h2>Widen</h2><p>The color opens from the middle to both edges. The words wait for it.</p></section>
-<section class="show on-dark" data-join="grow" style="--join: var(--blue); --join-from: #fff"><h2>Grow</h2><p>The whole section comes closer until it fills the screen.</p></section>
-<section class="show" data-join="curve" style="--join: var(--sand)"><h2>Curve</h2><p>One tall hill that lies down.</p></section>
+<section class="show" data-join="widen" style="--join: #fff; --join-from: var(--sand)"><h2>Widen</h2><p>It opens from the middle to both edges, and uncovers its words.</p></section>
+<section class="show on-dark" data-join="curve" style="--join: var(--blue)"><h2>Curve</h2><p>One tall hill that lies down.</p></section>
+<section class="show" data-join="curve" data-edge style="--join: var(--sand); --join-edge: url(demo/edge-petal.svg); --join-tile: max(12.5%, 5rem) 100%; --join-rise: clamp(2.5rem, 6vw, 6rem)"><h2>Curve, with a brand shape</h2><p>Use a shape the brand already has.</p></section>
 <section class="show on-dark" data-join="slant" style="--join: var(--green)"><h2>Slant</h2><p>The same with a diagonal.</p></section>
 <section class="show" data-join="push" style="--join: #fff"><h2>Push back</h2><p>The last section steps back and gets darker.</p></section>
 <section class="show" data-join="dot" style="--join: var(--ink); padding: 0"><div class="join-stage" style="background: #fff"><h2>One thing ends<i class="join-seat"></i></h2><i class="join-dot" aria-hidden="true"></i><p class="join-after">Another begins.</p></div></section>
@@ -35,7 +35,7 @@ body { font: 500 1.125rem/1.5 system-ui, sans-serif; color: var(--ink); backgrou
 <div class="join-blend" style="--join-from: var(--ink); --join: var(--sand)"></div>
 <section class="show" style="background: var(--sand)"><h2>Blend</h2><p>The color above fades into this one. No script.</p></section>
 <section data-join="takeover"><div class="join-stage"><div class="join-frame"><div class="art"></div></div><p class="join-after">Takeover</p></div></section>
-<section data-join="panel" style="--join: var(--blue); --join-from: #fff"><div class="join-stage"><h2 class="join-before" style="text-align: center; padding-top: 14vh">Panel</h2><div class="join-view"></div><p class="join-after" style="align-self: center; padding: 0 6vw">It opens.</p></div></section>
+<section data-join="panel" style="--join: var(--blue); --join-from: #fff"><div class="join-stage"><h2 class="join-before" style="">Panel</h2><div class="join-view"></div><p class="join-after" style="align-self: center; padding: 0 6vw">It opens.</p></div></section>
 <section data-join="window" style="--join-from: #fff"><div class="join-stage"><h2 class="join-before" style="text-align: center; padding-top: 12vh">Window</h2><div class="join-view"><div class="art"></div></div><p class="join-after" style="align-self: end; padding: 0 6vw 10vh">It opens.</p></div></section>
 <section class="show"><h2>The end</h2><p><button id="last" type="button">A button that must still work</button></p></section>
 </main>

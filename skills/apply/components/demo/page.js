@@ -1,7 +1,7 @@
 // The same made-up shop in several moods. Each mood uses one family of transitions, inside the budget.
 import { joins } from "../joins.js"; import { luma } from "../luma.js"; import { covers } from "../cover.js";
 import { moods } from "./moods.js";
-const asked = new URLSearchParams(location.search), mood = moods[asked.get("mood")] ? asked.get("mood") : "bold", look = { ...moods[mood], ...(asked.get("lines") && { lines: asked.get("lines").split(",") }) };
+const asked = new URLSearchParams(location.search), mood = moods[asked.get("mood")] ? asked.get("mood") : "bold", look = { ...moods[mood], ...(asked.get("lines") && { lines: asked.get("lines").split(",") }), ...(asked.get("edge") && { edge: asked.get("edge") === "none" ? undefined : asked.get("edge").split("|") }) };
 document.documentElement.dataset.mood = mood;
 covers(look.cover);
 
@@ -9,7 +9,7 @@ const c = { paper: "var(--paper)", pale: "var(--pale)", deep: "var(--deep)", war
 const steps = [["Pick", "Hold the card against your wall in the evening, not only at noon."], ["Test", "Paint a square as big as a door. Live with it for two days."], ["Paint", "Two thin coats beat one thick one. Leave four hours between them."]];
 
 // What each section can be. kind is how it arrives.
-const open = (kind, color, from, cls, extra = "") => `<section class="part ${cls}" ${extra} ${kind === "plain" || kind === "blend" ? `style="background:${color}"` : `data-join="${kind}" style="--join:${color};--join-from:${from}"`}>`;
+const open = (kind, color, from, cls, extra = "") => `<section class="part ${cls}" ${extra} ${kind === "plain" || kind === "blend" ? `style="background:${color}"` : `data-join="${kind}" ${kind === "curve" && look.edge ? "data-edge" : ""} style="--join:${color};--join-from:${from}${look.edge && kind === "curve" ? `;--join-edge:url(${new URL(`edge-${look.edge[0]}.svg`, import.meta.url)});--join-tile:${look.edge[1]};--join-rise:clamp(2.5rem,6vw,6rem)` : ""}${asked.get("open") ? ";--join-open:" + asked.get("open") : ""}"`}>`;
 const big = {
   dot: (from) => `<section data-join="dot" style="--join:${c.deep}"><div class="join-stage" style="background:${from}"><h2 class="huge">Good color takes time<i class="join-seat"></i></h2><i class="join-dot" aria-hidden="true"></i><p class="join-after huge">Take two days.</p></div></section>`,
   takeover: (from) => `<section data-join="takeover" style="background:${from}"><div class="join-stage"><div class="join-frame"><img src="wall.webp" alt="A hand painting a wall in warm terracotta"></div><p class="join-after huge">Take two days.</p></div></section>`,

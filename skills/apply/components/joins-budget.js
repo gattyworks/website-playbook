@@ -1,7 +1,7 @@
 // How loud each transition is, and whether a page spends too much. Used by the picker and by scripts/joins.mjs.
-export const loudness = { plain: 0, blend: 1, curve: 1, slant: 1, widen: 2, push: 2, grow: 3, dot: 4, takeover: 4, window: 4, panel: 4 };
-export const family = { blend: "soft", curve: "edge", slant: "edge", widen: "grows", grow: "grows", dot: "grows", takeover: "grows", window: "grows", panel: "grows", push: "depth" };
-const together = [["grows", "edge"]], most = { 1: 3, 2: 2, 3: 1, 4: 1 };
+export const loudness = { plain: 0, blend: 1, curve: 1, slant: 1, widen: 2, push: 2, dot: 3, takeover: 3, window: 3, panel: 3 };
+export const family = { blend: "soft", curve: "edge", slant: "edge", widen: "grows", dot: "grows", takeover: "grows", window: "grows", panel: "grows", push: "depth" };
+const together = [["grows", "edge"]], most = { 1: 3, 2: 2, 3: 1 };
 
 /** Give it the lines of a page from top to bottom, such as ["plain", "widen", "plain", "dot"]. Returns warnings in plain words. */
 export function budget(lines) {

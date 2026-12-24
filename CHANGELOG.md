@@ -4,12 +4,15 @@ Versions follow [semantic versioning](https://semver.org).
 
 ## 1.14.0 - 24 December 2026
 
-- **Transitions have names, and a site keeps one style.** Ten ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
+- **Transitions have names, and a site keeps one style.** Nine ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
 - **A budget for the page:** one lead family, one quiet helper, at least half of the lines plain, and never two loud ones side by side.
-- **Ready code:** `joins.js` and `joins.css` with widen, grow, curve, slant, push back, dot, takeover, window, panel and blend. No library, about 5 KB. `joins.html` shows them all.
+- **Ready code:** `joins.js` and `joins.css` with widen, curve, slant, push back, dot, takeover, window, panel and blend. No library, about 5 KB. `joins.html` shows them all.
 - **New pieces:** window, panel, a luma reveal for before and after photos, and a calm page cover. The dot now takes you into the full stop. `joins-picker.html` shows a sample shop in seven moods with the code to copy.
 - **`joins.mjs`** counts the transitions on a page and warns when it goes over the budget.
 - The times now come from watching the reel and both live examples frame by frame. Push back is stronger. Tested in Chrome, Firefox and Safari's engine.
+- **Only when the owner asks.** A plain line between sections is the normal, finished choice. The audit and the score never ask for a transition.
+- A curve can take a shape the brand already has. Three examples are included.
+- Helpers for working in small steps: `ponytail` for code and `i-have-adhd` for reports, with a clear limit, so they never make a design plainer.
 - Ways out, an opening screen that does not make people wait, a list of what people say and what they mean, and a prompt that works.
 - Three new mistakes, from the first site that used it.
 

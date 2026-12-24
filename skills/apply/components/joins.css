@@ -1,26 +1,25 @@
 /* Joins. Each section says its own color in --join. Everything here is the finished state. */
 [data-join] { position: relative; isolation: isolate; }
 /* Start sizes. A phone starts closer to full, because a narrow sheet there looks like a mistake. */
-[data-join="widen"] { --join-start: .5; }
-[data-join="grow"] { --join-start: .62; }
+/* Widen: the shape it opens from. Any inset with round corners works. For an arch, use round 26vw 26vw 0rem 0rem. */
+[data-join="widen"] { --join-open: inset(0% 24% 0% 24% round 3.5rem 3.5rem 0rem 0rem); }
 [data-join="takeover"] { --join-start: .45; }
-@media (max-width: 48rem) { [data-join="widen"] { --join-start: .6; } [data-join="grow"] { --join-start: .72; } [data-join="takeover"] { --join-start: .6; } }
+@media (max-width: 48rem) { [data-join="widen"] { --join-open: inset(0% 16% 0% 16% round 2.25rem 2.25rem 0rem 0rem); } [data-join="takeover"] { --join-start: .6; } }
 
 .join-line { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
 
-[data-join="widen"] { background: var(--join-from, transparent); }
-[data-join="widen"] > .join-sheet, [data-join="widen"]:not(:has(> .join-sheet))::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--join); transform-origin: 50% 0; }
-
-[data-join="grow"] { background: var(--join); transform-origin: 50% 0; }
-i.join-line:has(+ [data-join="grow"]) { position: relative; display: block; width: 100%; margin-bottom: -1px; }
-/* What shows beside the section while it is small: the color of the section above. */
-i.join-line:has(+ [data-join="grow"])::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; background: var(--join-from, transparent); }
+[data-join="widen"] { background: var(--join); }
+i.join-line:has(+ [data-join="widen"]) { position: relative; display: block; width: 100%; margin-bottom: -1px; }
+/* What shows beside the section while it opens: the color of the section above. */
+i.join-line:has(+ [data-join="widen"])::after { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 100svh; background: var(--join-from, transparent); }
 
 /* --join-rise is how high the curve stands at its middle. The section above gets that much free space at its end. */
 [data-join="curve"] { --join-rise: clamp(5rem, 13vw, 13rem); }
 :is([data-join="curve"], [data-join="slant"]) { --rise: var(--join-rise, clamp(3.5rem, 9vw, 9rem)); background: var(--join); z-index: 1; }
 :is([data-join="curve"], [data-join="slant"]) > .join-hill { position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--rise); overflow: hidden; transform: scaleY(0); transform-origin: 50% 100%; }
 :is([data-join="curve"], [data-join="slant"]) > .join-hill::before { content: ""; position: absolute; left: -12%; right: -12%; top: 0; height: 200%; border-radius: 50%; background: var(--join); }
+/* The brand's own shape on the edge: a filled picture, wide and low, with a flat bottom. --join-tile is the size of one. */
+[data-join="curve"][data-edge] > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; -webkit-mask: var(--join-edge) 50% 100% / var(--join-tile, 100% 100%) repeat-x; mask: var(--join-edge) 50% 100% / var(--join-tile, 100% 100%) repeat-x; }
 [data-join="slant"] > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 [data-join="curve"]:not(:has(> .join-hill)) { z-index: auto; }
 
@@ -46,8 +45,9 @@ i.join-line:has(+ [data-join="grow"])::after { content: ""; position: absolute; 
 :is([data-join="window"], [data-join="panel"]):not(.pinned) .join-before { display: none; }
 :is([data-join="window"], [data-join="panel"]).pinned { height: 220svh; }
 
-[data-join="panel"] { --join-window: inset(82% 42% 0% 42% round 1.5rem 1.5rem 0rem 0rem); --join-window-then: inset(30% 41% 0% 41% round 1.5rem 1.5rem 0rem 0rem); background: var(--join-from, transparent); }
-@media (max-width: 48rem) { [data-join="panel"] { --join-window: inset(84% 32% 0% 32% round 1.25rem 1.25rem 0rem 0rem); --join-window-then: inset(38% 30% 0% 30% round 1.25rem 1.25rem 0rem 0rem); } }
+[data-join="panel"] { --join-low: 62; --join-high: 36; --join-tab: 42%; --join-window: inset(calc(var(--join-low) * 1%) var(--join-tab) 0% var(--join-tab) round 1.5rem 1.5rem 0rem 0rem); --join-window-then: inset(calc(var(--join-high) * 1%) var(--join-tab) 0% var(--join-tab) round 1.5rem 1.5rem 0rem 0rem); background: var(--join-from, transparent); }
+[data-join="panel"] .join-before { place-self: start center; padding: 0 1.25rem; margin: 0; text-align: center; }
+@media (max-width: 48rem) { [data-join="panel"] { --join-tab: 31%; } }
 [data-join="panel"] .join-view { background: var(--join); }
 
 /* A soft change of color. The color does the work, so nothing moves and nothing can stutter. */
