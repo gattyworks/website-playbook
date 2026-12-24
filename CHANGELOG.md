@@ -7,6 +7,9 @@ Versions follow [semantic versioning](https://semver.org).
 - **Transitions have names, and a site keeps one style.** Eleven ways to go from one section to the next and four screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
 - **A budget for the page:** one lead family, one quiet helper, at least half of the lines plain, and never two loud ones side by side.
 - **Ready code:** `joins.js` and `joins.css` with widen, grow, curve, slant, push back, travel, dot, takeover and blend. No library, about 4 KB. `joins.html` shows them all.
+- **Five new pieces to try:** tilt, window, journey, a luma reveal for before and after photos, and a calm page cover. `joins-picker.html` shows a sample shop in seven moods with the code to copy.
+- **`joins.mjs`** counts the transitions on a page and warns when it goes over the budget.
+- The times now come from watching the reel and both live examples frame by frame. Push back is stronger. Tested in Chrome, Firefox and Safari's engine.
 - Ways out, an opening screen that does not make people wait, a list of what people say and what they mean, and a prompt that works.
 - Three new mistakes, from the first site that used it.
 

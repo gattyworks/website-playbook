@@ -1,5 +1,5 @@
 // Joins: what happens on the line between two sections. No library. Read references/section-transitions.md first.
-// Add data-join="widen", "grow", "curve", "slant", "push", "travel", "takeover" or "dot" to the section that arrives.
+// Add data-join="widen", "grow", "curve", "slant", "tilt", "push", "travel", "takeover", "window", "journey" or "dot" to the section that arrives.
 // joins.css draws the finished state, so without this file, or with less motion asked for, every section is simply there.
 //
 // The move is tied to where the line is on the screen: 0 at the bottom edge, 1 at the top.
@@ -61,13 +61,17 @@ const kinds = {
   },
   // The same, with one straight diagonal.
   slant: (section) => kinds.curve(section),
+  // Starts flat and leans as it climbs, then stays leaning. The end of the section above needs free space.
+  tilt(section) {
+    return [tie(add(section, "join-hill"), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { subject: lineOf(section), from: .02, to: .9 })];
+  },
   // The section before stays behind, a little smaller and darker, while this one slides over it.
   push(section) {
     const line = lineOf(section); let last = section.previousElementSibling; while (last && last.matches(".join-line")) last = last.previousElementSibling;
     if (!last) return [];
     last.classList.add("join-behind"); last.style.top = Math.min(0, innerHeight - last.offsetHeight) + "px";
     const shade = add(last, "join-shade");
-    return [tie(last, [{ transform: "none" }, { transform: "scale(.93)" }], { subject: line, from: 0, to: 1 }), tie(shade, [{ opacity: 0 }, { opacity: .5 }], { subject: line, from: 0, to: 1 }), () => { last.classList.remove("join-behind"); last.style.top = ""; }];
+    return [tie(last, [{ transform: "none" }, { transform: "scale(.87)" }], { subject: line, from: 0, to: 1 }), tie(shade, [{ opacity: 0 }, { opacity: .85 }], { subject: line, from: 0, to: 1 }), () => { last.classList.remove("join-behind"); last.style.top = ""; }];
   },
   // One thing leaves its seat in the section before and lands in its place here.
   // Mark the empty seat with data-join-seat="name" and the thing with data-join-lands="name".
@@ -85,6 +89,23 @@ const kinds = {
     if (after) done.push(tie(after, [{ opacity: 0 }, { opacity: 1 }], { subject: section, from: .74, to: .88, pinned: true }));
     return [...done, () => section.classList.remove("pinned")];
   },
+  // A shape from the brand is a window. It opens until the view behind it is the whole screen. The view itself stays still.
+  window(section) {
+    const view = section.querySelector(".join-view"), before = section.querySelector(".join-before"), after = section.querySelector(".join-after"); section.classList.add("pinned");
+    const small = getComputedStyle(section).getPropertyValue("--join-window").trim(), over = { subject: section, pinned: true };
+    const done = [tie(view, [{ clipPath: small }, { clipPath: "inset(0% 0% 0% 0% round 0vmax 0vmax 0vmax 0vmax)" }], { ...over, from: .04, to: .7 })];
+    if (before) done.push(tie(before, [{ opacity: 1 }, { opacity: 0 }], { ...over, from: 0, to: .22 }));
+    if (after) done.push(tie(after, [{ opacity: 0 }, { opacity: 1 }], { ...over, from: .74, to: .88 }));
+    return [...done, () => section.classList.remove("pinned")];
+  },
+  // One object stays in view through a few steps. Each step gives it one more detail.
+  // Steps are the children of .join-steps. The detail for step 2 has data-gains="2".
+  journey(section) {
+    section.classList.add("moving");
+    const steps = [...section.querySelectorAll(".join-steps > *")];
+    const done = [...section.querySelectorAll("[data-gains]")].map((detail) => tie(detail, [{ opacity: 0, transform: "translateY(-12%)" }, { opacity: 1, transform: "none" }], { subject: add(steps[detail.dataset.gains - 1], "join-line"), from: .22, to: .5 }));
+    return [...done, () => section.classList.remove("moving")];
+  },
   // A sentence ends. Its full stop grows until it is the next background.
   dot(section) {
     const dot = section.querySelector(".join-dot"), after = section.querySelector(".join-after"), stage = section.querySelector(".join-stage"), seat = section.querySelector(".join-seat");
@@ -100,7 +121,7 @@ const kinds = {
   },
 };
 
-const tall = (el) => el.dataset.join === "dot" || el.dataset.join === "takeover";
+const tall = (el) => ["dot", "takeover", "window", "journey"].includes(el.dataset.join);
 
 /** Start every join on the page. Only the ones near the screen do any work. */
 export function joins(root = document) {

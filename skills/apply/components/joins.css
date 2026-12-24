@@ -15,10 +15,10 @@
 i.join-line:has(+ [data-join="grow"]) { position: relative; display: block; margin-bottom: -1px; }
 
 /* --join-rise is how high the curve stands at its middle */
-:is([data-join="curve"], [data-join="slant"]) { --rise: var(--join-rise, clamp(3.5rem, 9vw, 9rem)); background: var(--join); z-index: 1; }
-:is([data-join="curve"], [data-join="slant"]) > .join-hill { position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--rise); overflow: hidden; transform-origin: 50% 100%; }
-:is([data-join="curve"], [data-join="slant"]) > .join-hill::before { content: ""; position: absolute; left: -12%; right: -12%; top: 0; height: 200%; border-radius: 50%; background: var(--join); }
-[data-join="slant"] > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+:is([data-join="curve"], [data-join="slant"], [data-join="tilt"]) { --rise: var(--join-rise, clamp(3.5rem, 9vw, 9rem)); background: var(--join); z-index: 1; }
+:is([data-join="curve"], [data-join="slant"], [data-join="tilt"]) > .join-hill { position: absolute; z-index: -1; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--rise); overflow: hidden; transform-origin: 50% 100%; }
+:is([data-join="curve"], [data-join="slant"], [data-join="tilt"]) > .join-hill::before { content: ""; position: absolute; left: -12%; right: -12%; top: 0; height: 200%; border-radius: 50%; background: var(--join); }
+:is([data-join="slant"], [data-join="tilt"]) > .join-hill::before { left: 0; right: 0; height: 100%; border-radius: 0; clip-path: polygon(0 100%, 100% 0, 100% 100%); }
 [data-join="curve"]:not(:has(> .join-hill)) { z-index: auto; }
 
 [data-join="push"] { background: var(--join); z-index: 1; }
@@ -32,6 +32,29 @@ i.join-line:has(+ [data-join="grow"]) { position: relative; display: block; marg
 [data-join="takeover"] .join-frame { width: 100%; height: 100%; min-height: 70svh; overflow: hidden; }
 [data-join="takeover"] .join-frame > * { width: 100%; height: 100%; object-fit: cover; }
 [data-join="takeover"].pinned { height: 200svh; }
+
+/* The window: any clip-path inset with round corners, or a circle turned into one. This one is an arch. */
+[data-join="window"] { --join-window: inset(34% 36% 16% 36% round 30vmax 30vmax 0vmax 0vmax); background: var(--join-from, transparent); }
+@media (max-width: 48rem) { [data-join="window"] { --join-window: inset(42% 20% 10% 20% round 50vmax 50vmax 0vmax 0vmax); } }
+[data-join="window"] .join-stage { position: relative; display: grid; overflow: hidden; min-height: 70svh; }
+[data-join="window"] .join-stage > * { grid-area: 1 / 1; }
+[data-join="window"] .join-view { min-width: 0; min-height: 0; }
+[data-join="window"] .join-view > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-join="window"]:not(.pinned) .join-before { display: none; }
+[data-join="window"].pinned { height: 220svh; }
+
+/* One object, several steps. On a phone it stays in a band at the top and the words pass under the band. */
+[data-join="journey"] { background: var(--join); }
+[data-join="journey"] .join-track { display: grid; grid-template-columns: 1fr 1fr; }
+[data-join="journey"] .join-steps > * { position: relative; }
+[data-join="journey"].moving .join-steps > * { min-height: 86svh; display: grid; align-content: center; }
+[data-join="journey"].moving .join-object { position: sticky; top: 0; height: 100svh; }
+[data-join="journey"] .join-object { display: grid; place-items: center; }
+@media (max-width: 48rem) {
+  [data-join="journey"] .join-track { grid-template-columns: 1fr; }
+  [data-join="journey"].moving .join-object { height: 46svh; z-index: 1; background: var(--join); }
+  [data-join="journey"].moving .join-steps > * { min-height: 54svh; }
+}
 
 /* A soft change of color. The color does the work, so nothing moves and nothing can stutter. */
 .join-blend { height: clamp(10rem, 38vh, 26rem); background: linear-gradient(var(--join-from), var(--join)); background: linear-gradient(in oklab, var(--join-from), var(--join)); }

@@ -2,7 +2,9 @@
 
 **Goal:** someone says "something cool between these two sections", and you can name it, decide if it fits, and build it the same way every time.
 
-See them all working: open `components/joins.html` through a local server. The code is [joins.js](../components/joins.js) and [joins.css](../components/joins.css), about 4 KB compressed, with no library.
+See them all working: open `components/joins.html` through a local server. The code is [joins.js](../components/joins.js) and [joins.css](../components/joins.css), about 5 KB compressed, with no library.
+
+See them on a whole page: open `components/joins-picker.html`. Choose a mood, scroll the sample shop, copy the code.
 
 ## Decide in this order
 1. **Is there a line to cross?** If both sections have the same color, or the next one is a list, a price or a form, use nothing. A plain edge is a choice. On most pages at least half of the lines are plain.
@@ -14,12 +16,12 @@ See them all working: open `components/joins.html` through a local server. The c
 ### The families
 | Family | Says | Members | Fits |
 | --- | --- | --- | --- |
-| **One thing grows** | "Come closer, this is next" | widen, grow, dot, takeover | Bold color, big type, food, products, launches |
+| **One thing grows** | "Come closer, this is next" | widen, grow, dot, takeover, window | Bold color, big type, food, products, launches |
 | **Soft** | "Same story, new chapter" | blend, a color that fades | Photography, travel, wellness, long reading |
 | **Depth** | "Leave that behind" | push back | Dark, cinematic, one product at a time |
-| **Edge** | "Friendly cut" | curve, slant, small shapes on the line | Play, children, sport. The best helper for "grows" |
-| **Same object** | "This is the one you saw" | travel, [the gliding picture](05-motion.md#the-gliding-picture) | Steps, a product story, list to detail |
-| **Screen effect** | "Look what we can do" | luma reveal, noise dissolve, datamosh, ink, glitch | A picture changing inside its frame, or a whole page change. **Never the line between two sections** |
+| **Edge** | "Friendly cut" | curve, slant, tilt, small shapes on the line | Play, children, sport. The best helper for "grows" |
+| **Same object** | "This is the one you saw" | travel, journey, [the gliding picture](05-motion.md#the-gliding-picture) | Steps, a product story, list to detail |
+| **Screen effect** | "Look what we can do" | luma reveal, page cover, line flash, noise dissolve, datamosh, ink, glitch | A picture changing inside its frame, or a whole page change. **Never the line between two sections** |
 
 Families that go together: grows + edge, soft + same object, depth + same object. Do not mix grows with depth, or edge with soft. They push the eye in opposite ways, and the page looks like a sample book.
 
@@ -27,13 +29,14 @@ Families that go together: grows + edge, soft + same object, depth + same object
 | Loudness | Which | How many on a page |
 | --- | --- | --- |
 | 0 | Plain edge | As many as you like. At least half |
-| 1 | Blend, curve, slant | Up to 3 |
+| 1 | Blend, curve, slant, tilt | Up to 3 |
 | 2 | Widen, push back | Up to 2 |
-| 3 | Grow, travel | 1 |
-| 4 | Dot, takeover | 1, at the most important line |
+| 3 | Grow, travel, journey | 1 |
+| 4 | Dot, takeover, window | 1, at the most important line |
 
 - **Never loud on both sides of one section.** After a 3 or a 4, the next line is a 0 or a 1.
 - A section with its own scroll scene gets a 0 or a 1 on each side.
+- Count them with `node scripts/joins.mjs <page address>`. It lists every line and warns when the page is over the budget.
 - Never the same loud one twice in a row. A quiet one may repeat, and should. That is what makes it a style.
 
 ## The transitions
@@ -46,26 +49,46 @@ Families that go together: grows + edge, soft + same object, depth + same object
 | **Grow** | The whole next section starts smaller and fills the screen | 8 to 72% | Starts at 86% | Starts at 86 to 90% | A strong color with white words | Long sections with small text | **Yes** |
 | **Curve** (animated edge) | One wide hill, flat by the time you read | 10 to 85% | 9rem high | 3.5rem high | As the quiet helper | The section above needs free space for the hill, or it covers the last card | **Yes** |
 | **Slant** (animated edge) | One diagonal that lies down | 10 to 85% | Same | Same | Sport, speed | Beside curves | **Yes, instead of curve** |
-| **Push back** | The last section gets smaller and darker behind the next | 0 to 100% | To 93%, half dark | Same | One full-screen picture after another | Text that people are still reading | **With care** |
+| **Tilt** (animated edge) | Starts flat, leans as it climbs and stays leaning | 2 to 90% | 9rem high at the end | 3.5rem | The way the reel does it. More energy than slant | The section above has something near its end | *New. The owner has not decided* |
+| **Push back** | The last section gets smaller and darker behind the next | 0 to 100% | To 87%, almost black | Same | One full-screen picture after another | Text that people are still reading | **With care** |
 | **Travel** (shared element) | One object leaves its place and lands in the next section | 15 to 85% | Any path clear of words | Mostly straight down | It is truly the same item | Two different items. It tells a lie | **Yes, for a story** |
+| **Journey** | One object stays in view through three steps and gains a detail at each | A detail arrives at 22 to 50% of its step | Object left, words right | Object in a band on top, words pass under it | A product that is built, filled or opened | The details are only decoration | *New. The owner has not decided* |
 | **Dot** (typography zoom) | A sentence ends, and its full stop becomes the next background | Pinned for 1.2 screens. Grows for 6 to 68% of it | One big sentence of 2 or 3 words | Two lines at the most | The most important line of the page | Words people must read again | **Yes, once** |
 | **Takeover** (fullscreen) | A picture grows until it is the screen | Pinned for 1 screen. Grows for 0 to 70% | Starts at 45% | Starts at 60%. Check the crop | A picture worth looking at | A stock photo, or a portrait phone that cuts out the subject | **Yes, once** |
+| **Window** | A shape from the brand opens until the view behind it is the whole screen. The view stays still | Pinned for 1.2 screens. Opens for 4 to 70% | An arch, a third of the screen wide | 60% wide. Choose which side of the photo shows | A place, a room, a view | The shape means nothing to the brand | *New. The owner has not decided* |
+| **Panel** | A small block of color grows to the full screen | As takeover | `--join-start: .16`, with a color in place of the picture | Same | One dark scene on a light page | Beside a takeover | *New. The owner has not decided* |
 | **Small shapes on the edge** (bubbles, pixels) | A row of shapes rises on the line | | 8 to 12 across, never 20 | 4 or 5 | The shape is in the brand already | Always a little fussy. Ours looked like cake trim | **Usually no** |
 | **Stacked sheets** | Rounded sheets slide over each other at every line | | | | | The owner of a real site rejected it at once: "the cards fold up into each other" | **No** |
 
-Seven of these ideas come from [a reel by kopp](https://www.instagram.com/reel/DhTjvyRBzd3/), and he says it well: sections do not have to end on a straight line. We read his description. The code, times and opinions are ours.
+### What the reel really does
+Seven of these ideas come from [a reel by kopp](https://www.instagram.com/reel/DhTjvyRBzd3/). We watched it frame by frame and measured the pictures on 24 December 2026. "Line" means the same as above. Everything in it follows the scroll in a straight way, with no easing of its own.
+
+| In the reel | What moves | Measured | Ours |
+| --- | --- | --- | --- |
+| Animated edges, bubbles | Nothing. A still row of half circles sits on the line | | No |
+| Animated edges, pixels | Squares in two blues, closed at the top and more open near the dark side | | No |
+| Animated edges, diagonal | The line starts flat and leans more and more. The section above gets darker | One side is higher by 4% of the screen at 20%, 13% at 60% and 18% at 90%. The light falls to a third | Slant did the opposite. Tilt does this |
+| Fullscreen takeover, pinned | A picture grows from the middle under a still title | From 18% of the width | Ours starts at 45%. It is calmer, and the picture can be seen from the start |
+| Fullscreen takeover, not pinned | A photo grows while it climbs | 46% wide at 61%, 90% wide at 90%, full at 100% | The same idea without a pinned scene |
+| Seamless blend | A pinned photo. Fog rises from the bottom until the screen is white, then the next words fade in | The bottom is white first, the top last | Ours is a strip of color between two sections. Lighter, and quieter |
+| Typography zoom | Two words grow until the inside of one letter is the screen | Each step grows by the same share, as ours does | Dot uses the full stop, so no word is cut |
+| Expanding panel | A dark tab waits at 13 to 15% wide. One starts to grow at 25%, the other only at 70%, and both finish pinned | Full, or 91% with a frame | Panel |
+| Push back | The last section shrinks from the first moment and loses its light | At 65%: 91% of its size and 40% of its light | Ours stopped at 93% and half dark. Now 87% and almost black at the end |
+| Shared elements | Three cards on a pile open into three columns. A phone grows until its screen is the page | | Travel, journey |
 
 ### Screen effects
 These need a canvas or WebGL. They change **what is inside a frame**, or cover the whole screen while the page changes. They cannot work on a line between two sections, because both sections stay on the page as you scroll.
 
 | Name | What you see | Time | Use it when | Our call |
 | --- | --- | --- | --- | --- |
-| **Luma reveal** | The new picture comes through the light parts first, then the dark | 600 to 900ms | Two photos swap in one frame, such as before and after | **Yes, for pictures only.** [Example, MIT](https://21st.dev/@educalvolpz/components/shader-reveal-luma-transition) |
+| **Luma reveal** | The new picture comes through the light parts first, then the dark | 800ms | Two photos swap in one frame, such as before and after | [luma.js](../components/luma.js), 2 KB. *New. The owner has not decided* |
+| **Page cover** | Four to six calm columns in the brand's colors come down, the page changes, and they leave | 480ms to cover and 480ms to clear on a laptop, a little less on a phone | Page changes on a site with strong colors | [cover.js](../components/cover.js), 1.5 KB. *New. The owner has not decided* |
+| **Line flash** | The new content is there at once. Wavy lines in the old colors flash over it | At its strongest after 200 to 300ms, gone at 480ms | A small card or a cover that changes | No reason yet. [Example, MIT](https://21st.dev/@educalvolpz/components/shader-reveal-luma-transition). Its name says luma reveal, but it does not dissolve one picture into another |
 | **Noise dissolve, ink** | The new picture spreads like a stain | 600 to 900ms | Film, music, art | With care |
-| **Datamosh** | Columns of flat color fall over the page and fall away, like a broken video | 400ms to cover, 400ms to clear | Page changes on a music, fashion or event site | **No for shops, health, money and tools.** It looks like a fault. [Example, MIT](https://21st.dev/@rama/components/fancy-datamosh-transition) |
+| **Datamosh** | Columns of flat color, narrow on the left and wide on the right, fall from the top. The right side goes first, both ways | 500ms to cover, 480ms to clear | Page changes on a music, fashion or event site | **No for shops, health, money and tools.** It looks like a fault. [Example, MIT](https://21st.dev/@rama/components/fancy-datamosh-transition) |
 | **Glitch, pixel sort** | The picture breaks up | Under 300ms | One moment, never often | Almost never. No flashing: more than 3 flashes in a second can harm people |
 
-Rules for all of them: load the code only when it is first needed, keep the plain picture in the HTML, use a short fade when someone asks for less motion or has no WebGL, and stop the canvas when it is off screen. We have described these from their authors' pages. We have not built or measured them yet.
+Rules for all of them: load the code only when it is first needed, keep the plain picture in the HTML, use a short fade when someone asks for less motion or has no WebGL, and stop the canvas when it is off screen. The two examples were watched and timed in their live previews. Luma reveal and page cover are our own code. Noise, ink, glitch and pixel sort are not built.
 
 ## Going out
 Coming in gets all the love, and then the way out snaps shut.
@@ -109,7 +132,7 @@ One brand moment while the page opens is fine when the owner wants it.
 <section data-join="widen" style="--join: #fff; --join-from: #ffc531">...</section>
 <script type="module">import { joins } from "/joins.js"; joins();</script>
 ```
-`--join` is the color of the section that arrives. The start sizes are `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, travel and takeover need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
+`--join` is the color of the section that arrives. The start sizes are `--join-start` and `--join-rise`. `joins.html` shows the extra parts that dot, travel, takeover, window and journey need. A section with a sticky header above it needs its own `top` and height for the pinned stage.
 
 ## Ask for it in words
 | They say | They mean |
@@ -122,6 +145,9 @@ One brand moment while the page opens is fine when the owner wants it.
 | "Melts", "fades into" | blend |
 | "Like a wave", "not a straight line" | curve |
 | "Glitchy", "like broken video" | datamosh |
+| "It opens like a door" | window |
+| "The product gets built as I scroll" | journey |
+| "A curtain between pages" | page cover |
 | "The light parts change first" | luma reveal |
 | "They fold into each other", said unhappily | stacked sheets. Remove them |
 
@@ -139,6 +165,6 @@ In `DESIGN.md`, one table: the line, the transition, its loudness, and the reaso
 | Shelves to new products | Curve | 1 | A rest after the big one |
 
 ## Check
-Scroll slowly, stop in the middle, turn back, fling to the end, jump to a link further down. Turn the phone. Ask for less motion. Block the script. Press the last button on the page. Then run `smooth.mjs` against the old version.
+Scroll slowly, stop in the middle, turn back, fling to the end, jump to a link further down. Turn the phone. Ask for less motion. Block the script. Press the last button on the page. Then run `joins.mjs` for the budget and `smooth.mjs` against the old version.
 
 **Done when** the page uses one lead family within the budget, `DESIGN.md` has the table, every stop on the way is readable, and the page is whole with motion off.
