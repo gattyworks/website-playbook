@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.14.0 - 24 December 2026
+
+- **Transitions have names, and a site keeps one style.** Eleven ways to go from one section to the next and four screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
+- **A budget for the page:** one lead family, one quiet helper, at least half of the lines plain, and never two loud ones side by side.
+- **Ready code:** `joins.js` and `joins.css` with widen, grow, curve, slant, push back, travel, dot, takeover and blend. No library, about 4 KB. `joins.html` shows them all.
+- Ways out, an opening screen that does not make people wait, a list of what people say and what they mean, and a prompt that works.
+- Three new mistakes, from the first site that used it.
+
 ## 1.13.0 - 24 December 2026
 
 - **Every state says what it means.** One color for each meaning, the states each control needs, the situations each page can get into, and how to move between them.

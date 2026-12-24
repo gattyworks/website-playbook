@@ -44,6 +44,7 @@ The audit finds uneven stacks on the page at five widths. It can't see what appe
 ## Parts
 | Part | Use it for | Files |
 | --- | --- | --- |
+| `joins()` | Transitions between sections. Read [section-transitions.md](section-transitions.md) first | joins.js, joins.css |
 | `.press` | Any button or card you can press | parts.css |
 | `.choice` | One of two to five options that all fit | parts |
 | `.answer` | Questions. The answer is its own card, tucked in below. `folds()` makes it open and close smoothly in every browser | parts |

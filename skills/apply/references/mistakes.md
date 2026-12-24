@@ -67,6 +67,9 @@ Each one happened to us, or came close enough that the code now guards against i
 | Labels never showed when pointing at an icon | A part with `opacity: 0` lay on top. It was invisible, but it still caught the mouse and the keyboard | Hide it with `visibility: hidden` too. Ask `document.elementsFromPoint` what is on top |
 | A clip never started on some phones | The phone said it could play the first file, and then couldn't | Name the codec in `type`, and switch to the other file on an error or a long wait |
 | A style changed something far away | Two parts shared a short class name, such as `next`, `done` or `tick` | Give each part its own prefix |
+| Every section had its own transition and the page looked like a sample book | Each one was chosen alone | One family for the site and a budget. See [section-transitions.md](section-transitions.md) |
+| After a pop-up closed, no button on the page worked | `overflow-x: clip` on the page's main part confused Chrome's press handling | Never let anything wait outside the screen, and don't clip the whole page |
+| A pinned scene was cut off on phones | It was measured with the backup font, and with a 0.01s transition still running | Measure after `document.fonts.ready`, with `transition: none` |
 | Going back to the top took eight swipes | A long scroll scene had to be passed again | Shorten it once it is out of sight, without moving what people are reading |
 | A slider looked labeled but had no name | Its number sat in an `<output>` before it, and a `<label>` names the first control inside it | Give the slider an `aria-label`, or put the `<output>` after it. Check names in the browser, not in the code |
 | Visitors saw a plain fallback font | One font request asked for two families and the service returned only the first | Ask for each family separately. Check `document.fonts` for every family |

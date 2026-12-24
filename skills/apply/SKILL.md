@@ -63,6 +63,10 @@ For any control, section, pop-up or loader, read [components.md](references/comp
 
 When someone asks for a scroll story, or for GSAP, read [gsap.md](references/gsap.md) first. It says when a library is worth its weight, and how to keep it smooth.
 
+## Between two sections
+
+When someone wants a transition, a cooler scroll, or names an effect such as a zoom, a wipe or a glitch, read [section-transitions.md](references/section-transitions.md) first. It has the names, one decision for each, a budget for the page, times for laptop and phone, and ready code. Never invent a new one for each section.
+
 ## Sending an email
 
 When a form should answer by email, or someone asks for an email design on any project, read [emails.md](references/emails.md) first. One shape for every email, ready code, and the sending rules.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Section transitions</title>
+<link rel="stylesheet" href="joins.css">
+<style>
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #17202e; --paper: #fff; --blue: #2457d6; --sand: #f3ede2; --green: #14584a; }
+body { font: 500 1.125rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+.show { min-height: 100svh; padding: clamp(6rem, 18vh, 11rem) 6vw; }
+.show h2, .join-stage h2, .join-after { font-size: clamp(2.8rem, 8vw, 7rem); line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.show p { max-width: 38ch; margin-top: 1rem; }
+.on-dark { color: #fff; }
+.join-stage { padding: 0 6vw; }
+[data-join="takeover"] .join-stage { padding: 0; }
+.join-after { color: #fff; }
+[data-join="takeover"] .join-after { padding: 0 6vw; }
+.seat, .ball { width: 9rem; height: 9rem; border-radius: 2rem; }
+.seat { margin: 3rem 0 0 auto; }
+.ball { background: var(--blue); margin-bottom: 3rem; width: 14rem; height: 14rem; }
+.art { display: block; background: radial-gradient(circle at 70% 30%, #ffd27a 0 14%, transparent 14.5%), linear-gradient(#8fc3e8 0 58%, #3f7f6c 58%); }
+</style>
+</head>
+<body>
+<!-- One of each, so they can be compared. A real page uses one family. -->
+<main>
+<section class="show" style="background: var(--sand)"><h1 style="font-size: clamp(3rem, 9vw, 8rem); line-height: 1; letter-spacing: -.03em">Section transitions</h1><p>Scroll slowly, then fast, then back. Each name is the word to use when you ask for it.</p></section>
+<section class="show" data-join="widen" style="--join: #fff; --join-from: var(--sand); --join-start: .84"><h2>Widen</h2><p>The next sheet is as wide as the text, then opens to both edges.</p></section>
+<section class="show on-dark" data-join="grow" style="--join: var(--blue)"><h2>Grow</h2><p>The whole section starts smaller and fills the screen. Good when its words are white.</p></section>
+<section class="show" data-join="curve" style="--join: var(--sand)"><h2>Curve</h2><p>One wide hill, flat by the time you read.</p></section>
+<section class="show on-dark" data-join="slant" style="--join: var(--green)"><h2>Slant</h2><p>The same with a diagonal.</p></section>
+<section class="show" data-join="push" style="--join: #fff"><h2>Push back</h2><p>The last section steps back and gets darker.</p></section>
+<section class="show" data-join="dot" style="--join: var(--ink); padding: 0"><div class="join-stage" style="background: #fff"><h2>One thing ends<i class="join-seat"></i></h2><i class="join-dot" aria-hidden="true"></i><p class="join-after">Another begins.</p></div></section>
+<section class="show on-dark" style="background: var(--ink)"><h2>Same color, so no join</h2><p>Most lines should look like this one.</p></section>
+<div class="join-blend" style="--join-from: var(--ink); --join: var(--sand)"></div>
+<section class="show" style="background: var(--sand)"><h2>Blend</h2><p>The color above fades into this one. No script.</p><div class="seat" data-join-seat="ball"></div></section>
+<section class="show" data-join="travel" style="background: var(--sand)"><div class="ball" data-join-lands="ball"></div><h2>Travel</h2><p>The same thing, carried from one section to the next. Its path stays clear of the words.</p></section>
+<section data-join="takeover"><div class="join-stage"><div class="join-frame"><div class="art"></div></div><p class="join-after">Takeover</p></div></section>
+<section class="show"><h2>The end</h2><p><button id="last" type="button">A button that must still work</button></p></section>
+</main>
+<script type="module">import { joins } from "./joins.js"; joins(); document.getElementById("last").onclick = (event) => { event.target.dataset.pressed = "yes"; };</script>
+</body>
+</html>
