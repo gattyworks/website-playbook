@@ -9,6 +9,10 @@ Versions follow [semantic versioning](https://semver.org).
 - The library gives ideas. It holds no rules and no style, so the rules here, the owner's words and the site's own idea always win.
 - **Tested with a benchmark.** Two sites built with it scored 81.1 of 100 on average, and two built with 1.13.0 scored 74.1, with blind judges. The first try lost, 75.9 to 79.8, because the library made drawings flat. That was fixed. One brief only.
 
+## 1.15.1 - 24 December 2026
+
+- **The /design page has no list of changes.** It shows the system as it is now. History stays in the project's record, Git or a changelog file. The starter page, its score check and the prompt match.
+
 ## 1.15.0 - 24 December 2026
 
 - **Transitions have names, and a site keeps one style.** Nine ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.

@@ -21,7 +21,9 @@ Read [two-brands.md](two-brands.md) first, then make the choices in [choices.md]
 ## The /design page
 Order that works: title with **Brand kit** and **Copy prompt** beside it, a big mark, then sections.
 
-Identity, color, type, shape and spacing, icons or shapes, motion, layout, components, voice, tokens, downloads, changes, **design score**, design prompt.
+Identity, color, type, shape and spacing, icons or shapes, motion, layout, components, voice, tokens, downloads, **design score**, design prompt.
+
+**No list of changes.** Visitors come for the system as it is now. Keep the history in `docs/playbook.md`, Git or a changelog file. If a site already shows one on this page, take it out.
 
 - A section list with search stays beside the content. At 920px and below it becomes a sticky bar that opens a bottom sheet.
 - Everything is usable: pick a color to copy its values, check two colors, type in the specimen, replay a movement, copy a shape.
