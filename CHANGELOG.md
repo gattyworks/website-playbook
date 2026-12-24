@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.15.1 - 24 December 2026
+
+- **The /design page has no list of changes.** It shows the system as it is now. History stays in the project's record, Git or a changelog file. The starter page, its score check and the prompt match.
+
 ## 1.15.0 - 24 December 2026
 
 - **Transitions have names, and a site keeps one style.** Nine ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
