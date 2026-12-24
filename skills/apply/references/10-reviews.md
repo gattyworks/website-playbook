@@ -2,7 +2,7 @@
 
 **Goal:** find what is wrong before a visitor does, with evidence for each claim.
 
-With the 16 principles, go through [design-guides.md](design-guides.md) once more.
+For which tool answers which question, see [two-layers.md](two-layers.md). With the 16 principles, go through [design-guides.md](design-guides.md) once more.
 
 ## How much
 | Change | Do |

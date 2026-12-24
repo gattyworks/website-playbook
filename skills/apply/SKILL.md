@@ -1,6 +1,6 @@
 ---
 name: apply
-description: Runs the GattyWorks website playbook on a site, step by step - business, identity and /design guide, core pages, blog, motion, images, policy pages, forms, search, reviews and release. Use when someone says "apply the playbook", starts or relaunches a website, asks what a site still needs, wants a blog, design page, link previews, policy pages, a form, an email to visitors or a launch check done the usual way, asks for a loader, skeleton, spinner or a small component done well, or asks to match the quality of Fidgets or GattyWorks Ads Manager.
+description: Runs the GattyWorks website playbook on a site, step by step - business, identity and /design guide, core pages, blog, motion, images, policy pages, forms, search, reviews and release. Use when someone says "apply the playbook", starts or relaunches a website, asks what a site still needs, wants to know which pages or repository files a site needs (README, AGENTS.md, security, contributing, license), wants a blog, design page, link previews, policy pages, a form, an email to visitors or a launch check done the usual way, asks for a loader, skeleton, spinner or a small component done well, or asks to match the quality of Fidgets or GattyWorks Ads Manager.
 argument-hint: "[site address or project folder] [step number]"
 ---
 
@@ -12,6 +12,8 @@ Work through eleven steps. Each has a reason to skip it, a done-when and a refer
 
 The standard comes from two finished sites, [Fidgets](https://fidgets.abhiigatty.com) and [GattyWorks Ads Manager](https://ads.gattyworks.com). They share a philosophy and look nothing alike. Read [two-brands.md](references/two-brands.md) and [choices.md](references/choices.md) when you reach step 2, not before. **Use the thinking and never the look.** Both sites are protected work. Do not rebuild them or take their text, code, art or marks.
 
+**It has two layers.** Rules that hold for any site, and our own style, which any site may change or drop. The site's own idea beats our style, and the rules test both. Read [two-layers.md](references/two-layers.md) when a site doesn't fit our template, or when you plan what to test.
+
 ## Start here
 
 1. Read the project's own `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` and `docs/playbook.md`. A written decision there beats this playbook. If someone named a step, do only that step and what it needs. **If they asked only to check, change nothing in the project**, skip the record and report.
@@ -21,6 +23,10 @@ The standard comes from two finished sites, [Fidgets](https://fidgets.abhiigatty
    node "${CLAUDE_SKILL_DIR}/scripts/audit.mjs" http://localhost:4173 --project . --shots <scratch folder>
    ```
    It needs Node 22 and Chrome, and installs nothing. It reads pages and opens dialogs. It never sends a form. For a site with no local copy, give it the live address.
+   With a project folder, check the repository too. It covers the README, `AGENTS.md`, license, tests, checks and keys left in git. Add `--public` if strangers can read it, or will:
+   ```sh
+   node "${CLAUDE_SKILL_DIR}/scripts/repo.mjs" <project folder>
+   ```
 4. **Look at the screenshots it saved**, one phone and one desktop size for each page. The script cannot judge looks.
 5. Copy [templates/playbook.md](templates/playbook.md) to `docs/playbook.md` in the project. Mark each step do, check, skip or ask, with the reason. Fill the lines at the top with your best guess and write "not confirmed" beside each. This file is how the next session knows where things stand.
 6. Show the list to the owner in a few plain lines. Ask only what the site cannot tell you, in one message. Wait for the answers to step 1. Work that no answer could change, such as a broken picture, can start now.
@@ -54,6 +60,9 @@ It has no Shots page. Add one with [shots-page.md](references/shots-page.md) whe
 It is plain on purpose. **If the finished site still looks like the starter, step 2 is not done.** `npm test` fails on leftover starter words and color once `site.json` has a real address.
 
 For a site on another stack, keep that stack. Take the pieces you need from the starter and rename them in the project's style.
+
+## The repository
+When you start a project, set up its files for people and AI agents, or someone asks to make a repository public, read [repository.md](references/repository.md) first. It works for any framework and has files to copy. Making a repository public always needs the owner's yes for that exact step.
 
 ## Making or changing a part of a page
 

@@ -2,7 +2,7 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
-## 1.14.0 - 24 December 2026
+## 1.15.0 - 24 December 2026
 
 - **Transitions have names, and a site keeps one style.** Nine ways to go from one section to the next, and the screen effects, each with a clear yes or no, when it fits, and times for laptop and phone.
 - **A budget for the page:** one lead family, one quiet helper, at least half of the lines plain, and never two loud ones side by side.
@@ -15,6 +15,15 @@ Versions follow [semantic versioning](https://semver.org).
 - Helpers for working in small steps: `ponytail` for code and `i-have-adhd` for reports, with a clear limit, so they never make a design plainer.
 - Ways out, an opening screen that does not make people wait, a list of what people say and what they mean, and a prompt that works.
 - Three new mistakes, from the first site that used it.
+
+## 1.14.0 - 24 December 2026
+
+- **Two layers.** The rules every site needs, with the tool and the person that test each one, are now apart from our own style. A site that looks nothing like ours can use the first and drop the second.
+- **Which pages a site needs.** One table: always, only when a fact needs it, and our own habit. The audit prints which ones it found.
+- **A standard for the repository,** for any framework. The files for people, AI agents, security, contributing and licensing, for private and public projects, with short templates to copy.
+- **`repo.mjs`** checks a repository: a README that helps, an `AGENTS.md` that a `CLAUDE.md` hides, commands that no longer exist, missing tests, workflows that may do too much, and keys left in git. With `--public` it reads all of history too. It never prints a key.
+- A list to go through before you make a repository public.
+- The playbook has its own `AGENTS.md` now.
 
 ## 1.13.0 - 24 December 2026
 
