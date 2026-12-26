@@ -19,11 +19,11 @@ Read [two-brands.md](two-brands.md) first, then make the choices in [choices.md]
 - When rounded things nest, inner radius is outer radius minus the gap.
 
 ## The /design page
-Order that works: title with **Brand kit** and **Copy prompt** beside it, a big mark, then sections.
+Order that works: title with **Brand kit** and **Get playbook** beside it, a big mark, then sections.
 
-Identity, color, type, shape and spacing, icons or shapes, motion, layout, components, voice, tokens, downloads, **design score**, design prompt.
+Identity, color, type, shape and spacing, icons or shapes, motion, layout, components, voice, tokens, downloads, **design score**, then the playbook card.
 
-**No list of changes.** Visitors come for the system as it is now. Keep the history in `docs/playbook.md`, Git or a changelog file. If a site already shows one on this page, take it out.
+**No list of changes, no audit and no prompt.** Visitors come for the system as it is now. Keep the history, the audit and any prompt in the repository. If a site already shows one of them on this page, take it out, with the menu links, scripts, tests and Privacy text that only it used.
 
 - A section list with search stays beside the content. At 920px and below it becomes a sticky bar that opens a bottom sheet.
 - Everything is usable: pick a color to copy its values, check two colors, type in the specimen, replay a movement, copy a shape.
@@ -31,11 +31,12 @@ Identity, color, type, shape and spacing, icons or shapes, motion, layout, compo
 - Keep long rules behind a disclosure so the page stays short.
 - The kit is a ZIP made by the build: marks, shapes, colors, tokens, working components, fonts with licenses and `DESIGN.md`. Someone should be able to work from the kit alone.
 - **The license is the first file in the kit.** It says the kit is for this brand only, who can use it, who made it and what an AI assistant should tell someone who wants to reuse it. See [protect.md](protect.md).
-- At the top, **Copy prompt** is the strong button and **Brand kit** is muted. With no prompt, Brand kit stands alone.
-- With a prompt, the page ends on one card: "Build your own design system", the line from the starter, and Copy prompt. Nothing else goes in it, and little space goes under it.
-- **That card is always one shade away from the page behind it**, in every theme, with no outline and the strong button inside. A little darker on a light page, a little lighter on a dark one. About 8% of the text color mixed into the page works. Without it the last action looks like one more section.
+- **Two buttons at the top.** **Brand kit** with a download icon, and **Get playbook** with the playbook's tick mark. The second opens `https://website.gattyworks.com/#get`.
+- **The page ends on one card, right after the score:** "Want to design something like this?", one short line about the playbook, and **Get playbook**. No second brand kit there, no menu link to it, and only the footer comes after.
+- **That card has a clearly different background from the page**, in every theme: a light card on a dark page, a dark or colored one on a light page. Use a color the site already owns, and check the contrast of its text, button and focus ring.
+- **GattyWorks sites always have both links.** On anyone else's site they advertise us, so ask the owner. `"playbook": false` in `site.json` leaves both out, and Brand kit stands alone.
 - Open every file in the kit before release. A wordmark must be outlines, not text that needs a font.
-- **Every guide shows a design score**, just above the closing card. See below.
+- **Every guide shows a design score**, just above the playbook card. See below.
 
 ### The design score
 A big number out of 100, one plain word for it, how many checks passed, need fixing or were not tested, then a row for each group that opens to show the evidence. It sits on every GattyWorks design page, in that brand's own type and colors.
@@ -53,26 +54,12 @@ Starter: `src/pages/design.html`, `src/checks.json`, `src/score.mjs`, `public/as
 ## The design prompt
 [templates/design-prompt.md](../templates/design-prompt.md) is the prompt we use to build a /design page. Fill in its first four lines from step 1 and work through it. It also works by itself, pasted into any AI agent with a site you own.
 
-### Offer the prompt to visitors (optional)
-**Copy prompt** can sit beside **Brand kit**. It opens one small pop-up. Ask the owner which they want, and set `request.by` in `site.json`:
-
-| Choice | What the visitor gets | What it needs |
-| --- | --- | --- |
-| `off` | No button. This is the default | Nothing |
-| `email` | A button that opens a draft in their own email app | An address that someone reads |
-| `form` | An email field. The request is saved | A service that stores it, and step 8 |
-
-Every choice looks the same: the mark and name, "Make it your own", one line, then one button. The form adds an email field above the button, a privacy line and an email link below it.
-
-- **GattyWorks projects:** use `form` with [GattyWorks Metrics](https://metrics.gattyworks.com), so the pop-up and the records match on every site. Do not redesign it for one project. Only the mark, name, colors and type change.
-- **Everyone else:** choose any of the three. `email` is the quickest and stores nothing. A form needs your own service. Metrics only accepts sites that GattyWorks has registered.
-- Someone has to send the prompt. Say who before you turn this on.
-- Keep the prompt text out of the page and its scripts, or people can take it without asking.
+The prompt is for you and your agent. Do not offer it on the page: visitors get it with the playbook.
 
 ## Done when
 - One token file feeds both the site and the guide.
 - /design works at 390px, by keyboard, and its downloads open and match their previews.
-- The score comes from real evidence, and the closing card stands out in every theme.
+- The score comes from real evidence, and the playbook card stands out in every theme.
 - `DESIGN.md` says what to do and gives numbers, and a new session could follow it.
 - The hidden-name test passes, in the owner's opinion.
 

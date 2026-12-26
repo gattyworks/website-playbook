@@ -19,13 +19,13 @@
     { "label": "I have a question", "subject": "A question", "message": "Hi, I found your site and I have a question." }
   ],
   "protect": { "on": true, "show": false, "holder": "Your Business", "email": "hello@example.com", "links": [["Website", "https://example.com"]] },
+  "playbook": true,
   "request": {
     "by": "off",
-    "button": "Copy prompt",
-    "title": "Make it your own",
-    "text": "We’ll email you the full prompt to use with your AI agent and a site you like.",
-    "send": "Send me the prompt",
-    "step": "design_prompt",
+    "title": "Hear from us",
+    "text": "Leave your email address and we’ll write back.",
+    "send": "Send",
+    "step": "contact_request",
     "savedIn": "our records",
     "endpoint": "",
     "sitekey": "",

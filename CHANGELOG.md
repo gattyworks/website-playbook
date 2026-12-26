@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.17.0 - 26 December 2026
+
+- **The /design page leads to the playbook.** Two buttons at the top, Brand kit and Get playbook, and one card after the score: "Want to design something like this?". The card has a clearly different background from the page.
+- **No prompt and no audit on the page.** Copy prompt, its card and its button are gone from the starter. The pop-up for a form stays for step 8, with plain words.
+- `"playbook": false` in `site.json` leaves both links out. Ask the owner on a site that is not ours.
+
 ## 1.16.1 - 25 December 2026
 
 - **A safer glide between list and article.** The rule that allows it now stands in the page itself and not in a stylesheet. On one live site it ran 1 time in 9 before and 9 times in 9 after, although every local test had passed. If you built a blog with the starter, move the rule the same way. The guide shows how.

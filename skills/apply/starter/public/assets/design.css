@@ -64,6 +64,10 @@
 .guide-checks [data-status="fail"] i { background: var(--action); color: var(--on-action); }
 .guide-checks :is(b, small) { display: block; }
 /* The page ends on one card, one shade away from the page behind it, so the button is easy to find. Keep the space below it small. */
-.guide-chapters .guide-prompt { display: grid; justify-items: start; gap: 14px; margin-top: 24px; padding: clamp(24px, 4vw, 40px); }
-.guide-chapters .guide-prompt > * { margin: 0; }
-.guide-chapters section:has(+ .guide-prompt) { padding-bottom: 16px; }
+.guide-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: 40px; padding: clamp(24px, 5vw, 56px); border-radius: var(--radius-panel); background: var(--heading); color: var(--canvas); }
+.guide-next div { flex: 1 1 320px; min-width: 0; }
+.guide-next h2 { max-width: 16em; color: inherit; text-wrap: balance; }
+.guide-next p { max-width: 34em; margin-top: 12px; color: inherit; text-wrap: balance; }
+.guide-next .button { background: var(--canvas); color: var(--heading); }
+.guide-next .button:focus-visible { outline-color: var(--canvas); }
+.tick { flex: none; width: 1.1em; height: 1.1em; }

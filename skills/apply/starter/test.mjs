@@ -94,9 +94,15 @@ test("the site stores nothing on the device", () => {
   for (const name of readdirSync("public/assets").filter((n) => n.endsWith(".js")))
     assert.doesNotMatch(file("assets/" + name), /localStorage|sessionStorage|document\.cookie|indexedDB|sendBeacon/, name);
 });
+test("the design page ends on the playbook card, unless site.json turns it off", () => {
+  const page = readFileSync("dist/design.html", "utf8"), card = page.indexOf('class="guide-next"');
+  assert.equal(page.split("https://website.gattyworks.com/#get").length - 1, site.playbook ? 2 : 0);
+  assert.equal(card > page.indexOf('id="score"'), Boolean(site.playbook));
+  assert.ok(!page.slice(card).includes("brand-kit.zip"));
+});
+
 test("the request pop-up is off, an email draft or a form, as site.json says", () => {
   const { by, endpoint } = site.request, page = readFileSync("dist/design.html", "utf8");
-  assert.equal(page.includes('aria-controls="request"'), by !== "off");
   assert.equal(page.includes('id="request"'), by !== "off");
   assert.equal(page.includes("/assets/request.js"), by === "form");
   if (by === "form") assert.doesNotMatch(readFileSync("dist/privacy.html", "utf8"), /records nothing/, "Privacy must say what the form records");
@@ -120,7 +126,7 @@ test("the design score is worked out from evidence", () => {
 test("the closing card is a different shade from the page", () => {
   const { primitive, semantic } = JSON.parse(readFileSync("src/tokens.json", "utf8"));
   const value = (name) => { const v = semantic[name].$value; return v.startsWith("{") ? primitive[v.slice(11, -1)].$value : v; };
-  assert.notEqual(value("surface").toLowerCase(), value("canvas").toLowerCase());
+  assert.notEqual(value("heading").toLowerCase(), value("canvas").toLowerCase());
 });
 test("the starter was made yours before release", { skip: site.origin === "https://example.com" && "still the starter" }, () => {
   assert.doesNotMatch(html.map(file).join(""), /Sample|hello@example\.com/);
