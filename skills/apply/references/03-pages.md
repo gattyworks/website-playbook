@@ -55,6 +55,11 @@ Check 320, 390, 768, 1024, 1440 and 2560px, plus 844 by 390. No sideways scroll.
 
 Give every component its own class prefix. See [mistakes.md](mistakes.md) for why.
 
+## Make the main task easy to find
+Use realistic lengths and enough sample items to fill the page. On a phone, can someone see where to start? Give frequent actions more space than account controls. Keep an exit easy to recognise and away from repeat taps. If it uses a warning colour, check whether it competes with the main action.
+
+Use the same shape for the same action. For example, a chevron can show that a row opens. Check the project’s icon rules. Keep text for unfamiliar actions and give every icon button an accessible name.
+
 ## Done when
 The audit shows nothing high for step 3, you have pressed every control yourself with a mouse and a keyboard, and long words, no results, slow loading and failed loading all look intended.
 

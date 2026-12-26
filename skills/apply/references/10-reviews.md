@@ -4,6 +4,11 @@
 
 For which tool answers which question, see [two-layers.md](two-layers.md). With the 16 principles, go through [design-guides.md](design-guides.md) once more.
 
+## Check the first screen and the last choice
+Compare the same task before and after at the same phone size, text size and scroll position. Record the first useful item and the taps to start. Check that pinned tools leave room to work in landscape. Keep targets at least 44px as you save space.
+
+A page can fit while choices inside a row stay hidden. Fill each strip until it overflows. Can someone discover and reach the last choice without swiping? Try a pointer, touch and keyboard. For a pair of scroll buttons, check both ends and the middle. Show which direction is available. Moving the view must keep the selection. Resize until everything fits, then shrink it again. Check focus, selection and reduced motion. Repeat with enlarged text.
+
 ## How much
 | Change | Do |
 | --- | --- |

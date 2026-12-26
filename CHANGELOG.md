@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.17.1 - Unreleased
+
+- Check what people can do on the first phone screen and how they reach hidden choices. The audit now flags scrollable regions with controls outside the visible area for manual review.
+
 ## 1.17.0 - 26 December 2026
 
 - **The /design page leads to the playbook.** Two buttons at the top, Brand kit and Get playbook, and one card after the score: "Want to design something like this?". The card has a clearly different background from the page.
