@@ -91,6 +91,10 @@ const scoreCard = `<p class="guide-score"><strong>${result.total}<span> / 100</s
   <div class="guide-checks">${result.rows.map((g) => `<details><summary>${escape(g.name)} <span>${g.points} / ${g.weight}</span></summary><ul>${g.checks.map((c) =>
     `<li data-status="${c.status}"><i aria-hidden="true">${signs[c.status][0]}</i><div><b>${escape(c.what)}</b><small>${signs[c.status][1]}.${c.evidence ? " " + escape(c.evidence) + "." : ""}</small></div></li>`).join("")}</ul></details>`).join("")}</div>`;
 
+// Leads visitors of /design to the playbook. "playbook": false in site.json leaves both links out.
+const tick = '<svg class="tick" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 0H76A24 24 0 0 1 100 24V76A24 24 0 0 1 76 100H24A24 24 0 0 1 0 76V24A24 24 0 0 1 24 0ZM24 54L44 74L80 32L70 22L43 54L34 44Z"/></svg>';
+const playbookLink = (style) => `<a class="${style}" href="https://website.gattyworks.com/#get">Get playbook ${tick}</a>`;
+
 const shared = {
   scoreCard,
   ...Object.fromEntries(["name", "tagline", "owner", "email", "footerLine"].map((key) => [key, escape(site[key])])),
@@ -105,9 +109,8 @@ const shared = {
     `<a class="button" data-route="email" href="mailto:${site.email}">Email</a>`,
   requestDialog: requestDialog(),
   kitTerms: guard ? `<p><b>For ${escape(site.name)} only.</b> The kit is not licensed for any other product. ${site.protect.show ? '<a href="/copying">See what is fine</a>.' : "Ask us first."}</p>` : "",
-  promptLink: site.request.by === "off" ? "" : '<a href="#prompt">Design prompt</a>',
-  promptCard: site.request.by === "off" ? "" : `<section id="prompt" class="guide-panel guide-prompt"><h2>Build your own design system</h2><p>Give your AI agent a landing page, a screenshot or a site you like. This prompt walks it through the colors, type, components and motion, then asks it to build a working guide and test it on different screens.</p><button class="button" type="button" aria-haspopup="dialog" aria-controls="request">${escape(site.request.button)} ${icons.copy}</button></section>`,
-  requestButton: site.request.by === "off" ? "" : `<button class="button" type="button" aria-haspopup="dialog" aria-controls="request">${escape(site.request.button)} ${icons.copy}</button>`,
+  playbookButton: site.playbook ? playbookLink("button quiet") : "",
+  playbookCard: site.playbook ? `<section class="guide-next" aria-labelledby="next-title"><div><h2 id="next-title">Want to design something like this?</h2><p>The Website Playbook is free. It gives your AI agent the steps behind this page.</p></div>${playbookLink("button")}</section>` : "",
   latest: posts.map((p) => hold(p, `<li><a href="/blog/${p.slug}">${escape(p.title)}</a><span>${date(p)}</span></li>`)).join(""),
   stories: posts.map((p) => hold(p, `<article class="story" style="--art:art-${p.slug};--title:title-${p.slug};--copy:copy-${p.slug}">
     <a href="/blog/${p.slug}" aria-labelledby="story-${p.slug}"><img src="/assets/art/${p.slug}.svg" width="1200" height="480" alt="" />
