@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.1.0 - 28 December 2026
+
+- Trace a request with [Explain a flow](skills/explain-flow/SKILL.md). The diagram works offline and respects reduced motion.
+- The mobile audit flags scrollable rows with controls outside the visible area. Check that people can reach the last choice without swiping.
+
 ## 3.0.0 - 28 December 2026
 
 - The playbook now uses the [MIT License](LICENSE). You can modify, redistribute and sell copies. Include the copyright and permission notices in copies or substantial portions. Earlier releases retain their original terms.
