@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.2.0 - 28 December 2026
+
+- **The playbook no longer sends agents to the Design references library.** `references.md` is gone, and so are the places that led to it. Our benchmark did not show that the library itself helped: the winning sites also used a newer playbook. The library costs reading time, so it needs better proof than that.
+- One idea from it stays, in step 2: sketch three answers from the trade's own objects, and keep the one only this owner could show.
+
 ## 3.1.0 - 28 December 2026
 
 - Trace a request with [Explain a flow](skills/explain-flow/SKILL.md). The diagram works offline and respects reduced motion.
