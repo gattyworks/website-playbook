@@ -39,7 +39,8 @@ if (process.argv[2] === "--prompts") {
     for (const plugin of plugins) assert.equal(plugin.license, "LicenseRef-GattyWorks-Website-Playbook-1.0");
     assert.match(read("../LICENSE"), /personal, business and paid client websites/);
     assert.match(read("../LICENSE"), /prior written permission from GattyWorks/);
-    assert.doesNotMatch(read("../README.md"), /Commons Clause|remix our steps/i);
+    assert.match(read("../README.md"), /Please don’t resell the playbook/);
+    assert.doesNotMatch(read("../README.md"), /Commons Clause|remix our steps|## Credits|by_permission/i);
   });
   test("the guides retain the decisions used in the scenarios", () => {
     assert.match(skill, /asked only to check, change nothing/i);
