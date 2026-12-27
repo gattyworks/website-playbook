@@ -10,12 +10,15 @@
 **Build websites the way we do at [GattyWorks](https://gattyworks.com).**<br>
 A set of skills for Claude Code, Codex and other AI agents.
 
+[![License terms](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-blue)](LICENSE)
 [![Tests](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-2463eb)](CONTRIBUTING.md)
 
 [Quick start](#quick-start) · [Install](#install) · [Use](#use) · [The steps](#the-steps) · [The skills](#the-skills) · [Tools](#tools) · [Starter site](#starter-site) · [Limits](#limits)
 
 </div>
+
+Anyone can use and remix our steps for a personal site or a client project. You can share your changes for free. The [current license](LICENSE) prohibits selling the playbook. Check the [separate terms](NOTICE.md) before you redistribute the bundled skills.
 
 Open a website project and say **"apply the playbook"**. Your agent looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
 
