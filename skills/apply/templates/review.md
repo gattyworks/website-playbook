@@ -2,6 +2,8 @@
 
 - Version: <commit>. Date: <date>. Browser: <name and version>. Emulated or real device: <which>.
 - Task tested: <what a visitor was trying to do>.
+- First useful item and taps to start, before and after at the same size:
+- Overflowing choices, both ends and after resize (pointer, touch, keyboard):
 - Not tested, and why:
 
 Result is pass, fail, blocked or does not apply. No evidence means it is not a pass.

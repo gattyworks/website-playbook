@@ -170,6 +170,7 @@ $('play').onclick = () => {
   $('play').textContent = 'Pause';
   timer = setInterval(() => (step === STEPS.length - 1 ? stop() : show(step + 1)), 9000);
 };
+still.addEventListener("change", () => { stop(); show(step); });
 show(0);
 </script>
 </body>

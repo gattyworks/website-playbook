@@ -18,7 +18,7 @@ A set of skills for Claude Code, Codex and other AI agents.
 
 </div>
 
-Website Playbook is open source under the [MIT License](LICENSE). Use it for personal projects or paid client work. You can modify, share and sell copies. Include the copyright and permission notices in copies or substantial portions. See [third-party credits](NOTICE.md).
+Website Playbook is open source under the [MIT License](LICENSE). Use it for personal projects or paid client work. You can modify, share and sell copies. Include the copyright and permission notices in copies or substantial portions. See [third-party notices](NOTICE.md).
 
 Open a website project and say **"apply the playbook"**. Your agent looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
 
@@ -128,6 +128,7 @@ Say any of these in a website project:
 | "Is this repository ready for others?" | A check of its files, tests and keys, for people and AI agents |
 | "Check the optical alignment of our buttons." | Compare visible shapes and spacing across states. Explain any proposed correction |
 | "What looks off on this page?" | Design feedback, while you are still designing |
+| "Show me where this request stops." | A step-by-step diagram of the request and the fault |
 | "Review this page with the 16 principles." | A tested review, before release |
 | "Make our Shots page." | Pictures in 18 styles and three shapes, with carousels, to save and share |
 | "This page needs a loader." | The right one for the job: a placeholder, a spinner, a bar or nothing |
@@ -165,7 +166,10 @@ Only want a design page? Paste the [design prompt](skills/apply/templates/design
 | --- | --- |
 | [Website playbook](skills/apply/SKILL.md) | The eleven steps |
 | [Sixteen principles](skills/sixteen-principles/SKILL.md) | Our tests for 16 design principles, with evidence for each. In Claude Code it can also run as a separate reviewer |
-| [App store screenshots](skills/app-store-screenshots/SKILL.md) | ASO Shots by ceorkm. Copy, 18 styles and exact store sizes |
+| [Explain a flow](skills/explain-flow/SKILL.md) | Trace a request through a system and see where it stops |
+| [App store screenshots](skills/app-store-screenshots/SKILL.md) | Prepare copy and screenshots in 18 styles at the correct store sizes |
+
+If you use `/nudge`, [install it separately](https://shiftnudge.com/skill). The built-in review works without it.
 
 ## Tools
 
@@ -227,11 +231,3 @@ It is plain on purpose. Its tests fail if you give it a real address and leave t
 ## Help and contributing
 
 Found a mistake that could happen on any site? That is the best thing to send. See [CONTRIBUTING.md](CONTRIBUTING.md), [open an issue](https://github.com/gattyworks/website-playbook/issues), or read the [changelog](CHANGELOG.md). Report security problems [privately](https://github.com/gattyworks/website-playbook/security/policy).
-
-## Credits
-
-- [App store screenshots](skills/app-store-screenshots) is a full copy of the skill in [aso-shots](https://github.com/ceorkm/aso-shots) by ceorkm, kept under its [MIT license](skills/app-store-screenshots/LICENSE). Our picture step follows its process.
-- As of version 3, [Shift Nudge](https://shiftnudge.com/skill) is an optional separate download from Studio MDS under its own terms. If you use `/nudge`, install it separately. Our built-in review works independently.
-- Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
-
-[MIT License](LICENSE) · [Third-party terms](NOTICE.md) · © 2026 [GattyWorks](https://gattyworks.com)

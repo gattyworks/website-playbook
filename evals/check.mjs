@@ -33,6 +33,15 @@ if (process.argv[2] === "--prompts") {
   score(JSON.parse(readFileSync(process.argv[2], "utf8")));
   console.log(cases.length, "decisions matched");
 } else {
+  test("the README links the standalone diagram and keeps notices separate", () => {
+    const home = read("../README.md");
+    assert.doesNotMatch(home, /^## Credits/m);
+    assert.ok(home.includes("(NOTICE.md)") && home.includes("(skills/explain-flow/SKILL.md)"));
+    assert.ok(read("../skills/explain-flow/SKILL.md").includes("(template.html)"));
+    const html = read("../skills/explain-flow/template.html");
+    assert.match(html, /prefers-reduced-motion/);
+    assert.doesNotMatch(html, /<(script|link|img)\b[^>]*(src|href)=/i);
+  });
   test("both plugins point to the same playbook terms", () => {
     const plugins = ["claude", "codex"].map(name => JSON.parse(read(`../.${name}-plugin/plugin.json`)));
     assert.equal(plugins[0].version, plugins[1].version);

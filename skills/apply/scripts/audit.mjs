@@ -56,6 +56,17 @@ function inspect() {
   const over = document.documentElement.scrollWidth - width;
   const wide = over > 1 ? [...document.body.querySelectorAll("*")].filter((el) => shown(el) && el.getBoundingClientRect().right > width + 1 && !clips(el)).slice(-3).map(name) : [];
   const controls = [...document.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, [role=button]")].filter(shown);
+  // Page width alone misses choices hidden inside a horizontal strip.
+  // A separate control may already exist. Ask for a review without failing the build.
+  const strips = new Set();
+  for (const control of controls) {
+    for (let row = control.parentElement; row && row !== document.body; row = row.parentElement) {
+      if (row.scrollWidth <= row.clientWidth + 1 || !/^(auto|scroll)$/.test(getComputedStyle(row).overflowX)) continue;
+      const box = row.getBoundingClientRect(), item = control.getBoundingClientRect();
+      if (item.left < box.left - 1 || item.right > box.right + 1) strips.add(row);
+      break;
+    }
+  }
   const small = controls.filter((el) => {
     if (el.matches("p a, li a, small a, dd a, td a, input[type=radio], input[type=checkbox]") && !el.matches("nav a")) return false; // Links in a sentence are allowed to be small.
     const box = el.getBoundingClientRect();
@@ -110,7 +121,7 @@ function inspect() {
   const ids = [...document.querySelectorAll("[id]")].map((n) => n.id);
   const schema = [...document.querySelectorAll('script[type="application/ld+json"]')].map((n) => { try { JSON.parse(n.textContent); return "ok"; } catch { return "broken"; } });
   return {
-    over, wide, small, uneven, covered, faint, unmeasured,
+    over, wide, strips: strips.size, small, uneven, covered, faint, unmeasured,
     unnamed: controls.filter((el) => !label(el) && !el.placeholder).map(name),
     h1: document.querySelectorAll("h1").length, title: document.title, description: meta("description"),
     canonical: document.querySelector("link[rel=canonical]")?.href ?? "", image: meta("og:image"), imageAlt: meta("og:image:alt"), robots: meta("robots"),
@@ -170,6 +181,7 @@ try {
           const d = await page.run(inspect), at = `${path} at ${width}`;
           if (d.over > 1) add("high", 3, "The page is wider than the screen", at, `${d.over}px over. Look at ${d.wide.join(", ") || "a hidden element"}`);
           for (const one of d.covered) add("high", 3, "Something is painted over words", at, one);
+          if (d.strips) add("low", 3, "Check that offscreen controls can be reached without swiping", at, String(d.strips) + " scrollable region(s)");
           if (width === 390) for (const one of d.small) add("medium", 3, "Touch targets under 44px high", at, one);
           for (const one of d.uneven) add("medium", 3, "Stacked buttons have different widths", at, one);
           if (width === 1440) for (const one of d.faint) add("high", 2, "Text contrast is too low", at, one);
