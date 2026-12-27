@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -36,11 +36,20 @@ if (process.argv[2] === "--prompts") {
   test("both plugins point to the same playbook terms", () => {
     const plugins = ["claude", "codex"].map(name => JSON.parse(read(`../.${name}-plugin/plugin.json`)));
     assert.equal(plugins[0].version, plugins[1].version);
-    for (const plugin of plugins) assert.equal(plugin.license, "LicenseRef-GattyWorks-Website-Playbook-1.0");
-    assert.match(read("../LICENSE"), /personal, business and paid client websites/);
-    assert.match(read("../LICENSE"), /prior written permission from GattyWorks/);
-    assert.match(read("../README.md"), /Please don’t resell the playbook/);
-    assert.doesNotMatch(read("../README.md"), /Commons Clause|remix our steps|## Credits|by_permission/i);
+    for (const plugin of plugins) assert.equal(plugin.license, "MIT");
+    const license = read("../LICENSE").replaceAll("\r\n", "\n");
+    const upstream = read("../skills/app-store-screenshots/LICENSE").replaceAll("\r\n", "\n");
+    assert.match(license, /^MIT License\n\nCopyright \(c\) 2026 GattyWorks\n/);
+    assert.match(upstream, /Copyright \(c\) 2026 ceorkm/);
+    assert.equal(license, upstream.replace("2026 ceorkm", "2026 GattyWorks"));
+    assert.match(read("../README.md"), /\[MIT License\]\(LICENSE\)/);
+    assert.doesNotMatch(read("../CONTRIBUTING.md"), /ask for written permission/i);
+  });
+  test("Shift Nudge stays external and the built-in review works independently", () => {
+    assert.equal(existsSync(new URL("../skills/nudge", import.meta.url)), false);
+    assert.match(steps.get(10), /https:\/\/shiftnudge\.com\/skill/);
+    assert.ok(read("../skills/sixteen-principles/SKILL.md").length > 0);
+    assert.doesNotMatch(read("../README.md"), /\]\(skills\/nudge/);
   });
   test("the guides retain the decisions used in the scenarios", () => {
     assert.match(skill, /asked only to check, change nothing/i);
