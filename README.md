@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="design/banner-dark.png">
-  <img src="design/banner-light.png" alt="Website playbook. Eleven steps from idea to live." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://website.gattyworks.com/assets/github/v1/banner-dark.png">
+  <img src="https://website.gattyworks.com/assets/github/v1/banner-light.png" alt="Website playbook. Eleven steps from idea to live." width="100%">
 </picture>
 
 <br>
@@ -46,17 +46,17 @@ git clone --depth 1 https://github.com/gattyworks/website-playbook.git
 We made these for the playbook’s own site, following its rules. Your agent can make a set like this for yours, in every shape and with carousels.
 
 <p align="center">
-  <img src="design/shots/irresistible-landscape.webp" alt="Make your site irresistible. A phone with a finished page on a blue glow." width="49%">
-  <img src="design/shots/eleven-landscape.webp" alt="A great website in eleven steps. The step names float around a phone." width="49%">
-  <img src="design/shots/written-down-landscape.webp" alt="Your brand, on every page. Cards with colors, type, shapes and spacing." width="49%">
-  <img src="design/shots/details-landscape.webp" alt="Big clients notice small details. Solid blue and white shapes on black." width="49%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/irresistible-landscape.webp" alt="Make your site irresistible. A phone with a finished page on a blue glow." width="49%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/eleven-landscape.webp" alt="A great website in eleven steps. The step names float around a phone." width="49%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/written-down-landscape.webp" alt="Your brand, on every page. Cards with colors, type, shapes and spacing." width="49%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/details-landscape.webp" alt="Big clients notice small details. Solid blue and white shapes on black." width="49%">
 </p>
 
 <p align="center">
-  <img src="design/shots/three-words-portrait.webp" alt="One AI skill. A better website. A speech bubble says: Apply the playbook." width="24%">
-  <img src="design/shots/launch-portrait.webp" alt="Launching a site? Check this first. A list of five checks." width="24%">
-  <img src="design/shots/motion-portrait.webp" alt="Website motion that means something. Shapes inside glass panels." width="24%">
-  <img src="design/shots/free-portrait.webp" alt="A free playbook for better websites. A pile of shape stickers." width="24%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/three-words-portrait.webp" alt="One AI skill. A better website. A speech bubble says: Apply the playbook." width="24%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/launch-portrait.webp" alt="Launching a site? Check this first. A list of five checks." width="24%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/motion-portrait.webp" alt="Website motion that means something. Shapes inside glass panels." width="24%">
+  <img src="https://website.gattyworks.com/assets/github/v1/shots/free-portrait.webp" alt="A free playbook for better websites. A pile of shape stickers." width="24%">
 </p>
 
 [See all of them](https://website.gattyworks.com/shots), in landscape, portrait and square.
@@ -66,7 +66,7 @@ We made these for the playbook’s own site, following its rules. Your agent can
 When a form answers by email, the playbook has one shape for it and ready code. Each email looks like its own website. These four are live.
 
 <p align="center">
-  <img src="design/emails.webp" alt="Four emails side by side on a phone, in blue, yellow, black and green. Each has a huge headline, a picture of the product and one message to copy or read." width="100%">
+  <img src="https://website.gattyworks.com/assets/github/v1/emails.webp" alt="Four emails side by side on a phone, in blue, yellow, black and green. Each has a huge headline, a picture of the product and one message to copy or read." width="100%">
 </p>
 
 ## Install
@@ -203,13 +203,13 @@ Part of the result for a small test bakery with faults added on purpose:
 | `states.mjs` | Puts each control through its states, saves one picture of all of them, and reports states that look alike |
 | `words.mjs` | Suggests simpler English for policies, help and blog posts. It never fails, and a project's own style wins |
 
-<img src="design/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
+<img src="https://website.gattyworks.com/assets/github/v1/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
 
 A carousel made by `shots.mjs`. One line and one glow run through every slide.
 
 ## Starter site
 
-<img src="design/starter.png" alt="The starter site's blog on a computer, and an article on a phone" width="100%">
+<img src="https://website.gattyworks.com/assets/github/v1/starter.png" alt="The starter site's blog on a computer, and an article on a phone" width="100%">
 
 A small working site to copy, in plain HTML, CSS and JavaScript. It has a blog with search, a design guide, contact choices, size downloads, an email form and scheduled posts that stay private until their time. It can also tell AI tools that your site [is not for copying](skills/apply/references/protect.md).
 
