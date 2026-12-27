@@ -10,6 +10,18 @@ Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.g
 
 For a new [optical alignment study](skills/apply/optics/teaching.md), include a working comparison and a case where the change would fail.
 
+## Check agent decisions
+
+Run `node evals/check.mjs` from the repository root with Node 22 or later. CI checks the eleven guides and the scorer without a model, network access or API keys.
+
+When instructions change, try them with any coding agent.
+
+1. Run `node evals/check.mjs --prompts`. Give its output to a fresh session with the proposed skill and its references. Keep the answer key out of that session.
+2. Save the raw JSON reply outside the repository. Run `node evals/check.mjs path/to/reply.json`.
+3. Report the agent, version if known, revision and any missed cases. Inspect the actual diff and test output separately. A correct plan alone cannot prove a fix.
+
+For a regression, add the smallest failing example to the relevant tool test or to [the cases](evals/cases.json). Each case gives a prompt, step number and exact set of actions. Show the failure before the change and the result after it.
+
 ## Try your change
 
 You need Node 22 or later and Chrome.
