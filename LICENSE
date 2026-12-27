@@ -1,55 +1,45 @@
-Website playbook license: MIT with the Commons Clause
+GattyWorks Website Playbook License 1.0
+Copyright (c) 2026 GattyWorks. All rights reserved except as stated below.
 
-In plain words: everyone can use, change and share this for free, including for
-client work. Nobody may sell it. The license text below is what counts.
+This license covers the GattyWorks material in this version of the Website
+Playbook, including the instructions, guides, tools, and artwork. Third-party
+material keeps its own terms. See NOTICE.md. Earlier versions keep the terms
+that accompanied them.
 
-Websites and other work you make with the playbook are yours. Selling them, or
-charging for your time to make them, is not selling the Software, even when they
-contain code from its starter site or components.
+Using the playbook
 
---------------------------------------------------------------------------------
+You may read, download, install, and run the unchanged playbook for free
+for personal, business and paid client websites. You may charge for building,
+maintaining, hosting or selling those websites. You may make necessary copies,
+including in a private cloud workspace or coding agent. Keep the notices
+intact. You may select individual steps, skip steps, and give your project
+its own instructions without editing the playbook. You may share the link
+to the official repository.
 
-"Commons Clause" License Condition v1.0
+Building a website
 
-The Software is provided to you by the Licensor under the License, as defined
-below, subject to the following condition.
+For a website allowed above, you may copy, change, and publish the supplied
+starter, components, templates, and examples marked for copying as part of
+that website or its project files. You may deliver them to the client as part
+of that work. The client may maintain and modify that website. This does
+not allow distributing them as a separate kit. GattyWorks claims no ownership of your original work.
 
-Without limiting other conditions in the License, the grant of rights under the
-License will not include, and the License does not grant to you, the right to
-Sell the Software.
+Permission required
 
-For purposes of the foregoing, "Sell" means practicing any or all of the rights
-granted to you under the License to provide to third parties, for a fee or other
-consideration (including without limitation fees for hosting or consulting/
-support services related to the Software), a product or service whose value
-derives, entirely or substantially, from the functionality of the Software. Any
-license notice or attribution required by the License must also include this
-Commons Clause License Condition notice.
+Unless expressly allowed above, get prior written permission from GattyWorks
+before you modify, translate, rebrand, redistribute, sublicense, rent, sell,
+or bundle the playbook or any part of it, or offer access to it as a service.
+This applies even if you charge nothing or give credit. Do not present the
+playbook as your own or imply that GattyWorks endorses your work.
 
-Software: Website playbook
-License: MIT
-Licensor: GattyWorks
+Ask hello@gattyworks.com for permission. GattyWorks decides which changes
+enter the official playbook. Nothing here limits rights you have under
+applicable law or GitHub's terms for public repositories.
 
---------------------------------------------------------------------------------
-
-MIT License
-
-Copyright (c) 2026 GattyWorks
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE PLAYBOOK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+OUT OF OR IN CONNECTION WITH THE PLAYBOOK OR THE USE OR OTHER DEALINGS IN THE
+PLAYBOOK.

@@ -10,6 +10,8 @@ Work through eleven steps. Each has a reason to skip it, a done-when and a refer
 
 `${CLAUDE_SKILL_DIR}` below means **the folder that holds this file**. Claude Code fills it in. In Codex or another agent, use the real path of that folder.
 
+When reading by URL, resolve links relative to the current file. Fetch only what the task needs. Use a local checkout for scripts. If files or tools are unavailable, say what you could not check. A public URL alone gives you no permission to edit, submit or publish.
+
 The standard comes from two finished sites, [Fidgets](https://fidgets.abhiigatty.com) and [GattyWorks Ads Manager](https://ads.gattyworks.com). They share a philosophy and look nothing alike. Read [two-brands.md](references/two-brands.md) and [choices.md](references/choices.md) when you reach step 2, not before. **Use the thinking and never the look.** Both sites are protected work. Do not rebuild them or take their text, code, art or marks.
 
 **It has two layers.** Rules that hold for any site, and our own style, which any site may change or drop. The site's own idea beats our style, and the rules test both. Read [two-layers.md](references/two-layers.md) when a site doesn't fit our template, or when you plan what to test.

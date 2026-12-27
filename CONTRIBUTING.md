@@ -2,6 +2,10 @@
 
 Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/gattyworks/.github/blob/main/CODE_OF_CONDUCT.md) apply. This page adds what is special here.
 
+## Before editing the playbook
+
+Anyone can report a problem or suggest a change. [Ask for written permission](mailto:hello@gattyworks.com) before editing the playbook or sending a patch. GattyWorks reviews proposals and decides what to include. See the [license](LICENSE).
+
 ## Good things to send
 
 - **A mistake that cost you time** and could happen on any site. Add a row to `skills/apply/references/mistakes.md`: what happened, why, and what to do now.
@@ -9,6 +13,18 @@ Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.g
 - **A fault in a tool or the starter**, with the page or steps that show it.
 
 For a new [optical alignment study](skills/apply/optics/teaching.md), include a working comparison and a case where the change would fail.
+
+## Check agent decisions
+
+Run `node evals/check.mjs` from the repository root with Node 22 or later. CI checks the eleven guides and the scorer without a model, network access or API keys.
+
+When instructions change, try them with any coding agent.
+
+1. Run `node evals/check.mjs --prompts`. Give its output to a fresh session with the proposed skill and its references. Keep the answer key out of that session.
+2. Save the raw JSON reply outside the repository. Run `node evals/check.mjs path/to/reply.json`.
+3. Report the agent, version if known, revision and any missed cases. Inspect the actual diff and test output separately. A correct plan alone cannot prove a fix.
+
+For a regression, add the smallest failing example to the relevant tool test or to [the cases](evals/cases.json). Each case gives a prompt, step number and exact set of actions. Show the failure before the change and the result after it.
 
 ## Try your change
 

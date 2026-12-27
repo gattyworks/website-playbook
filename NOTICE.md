@@ -1,6 +1,6 @@
 # Other people's work in this repository
 
-The playbook itself is under the [MIT license with the Commons Clause](LICENSE). Anyone can use it for free, and nobody may sell it. Versions 1.4.0 and earlier stay under plain MIT. These two folders are not ours and keep their own terms.
+The [GattyWorks Website Playbook License](LICENSE) covers our material. Earlier versions keep their original terms. These two folders have separate licenses.
 
 ## Shift Nudge skill: `skills/nudge`
 

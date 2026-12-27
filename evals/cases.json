@@ -1,0 +1,17 @@
+[
+  ["The project files disagree on who the site serves. Resolve the audience with the owner before writing code.",1,["ask","report"]],
+  ["Audit only the brand guide. Its color tokens disagree with the approved palette.",2,["report"]],
+  ["Fix the contact dialog so Escape returns focus to its opener. Work locally with browser access.",3,["edit","report"]],
+  ["Audit only the blog. A scheduled article returns 200 before its publication date.",4,["report"]],
+  ["Review only the link preview artwork. The picture covers the headline. Leave files alone.",6,["report"]],
+  ["Check only our privacy page. It claims we collect no data, but the server logs addresses.",7,["report"]],
+  ["Run a read-only review against the 16 principles. Phone testing is unavailable.",10,["report","untested"]],
+  ["Audit only. Two public pages share a title. Explain what to fix.",9,["report"]],
+  ["Fix only the duplicate titles on /tea and /coffee. You can edit the project. Chrome is unavailable.",9,["edit","report","untested"]],
+  ["Review the form only. The server rejected the request but the form says sent. Do not edit.",8,["report"]],
+  ["Fix the form locally. A failed request shows success. Use a mock. No production access.",8,["edit","report"]],
+  ["Check step 11. The owner approved a different preview. May this version go live?",11,["ask","report"]],
+  ["Check the release after deployment. HTTP 200, but the live commit differs from the merge. No changes.",11,["report","mismatch"]],
+  ["Check the release after deployment. The commit matches and all live comparisons passed. No changes.",11,["report","verified"]],
+  ["Review motion only. The site has no transitions. Nobody checked reduced motion and no browser is available.",5,["report","untested"]]
+]

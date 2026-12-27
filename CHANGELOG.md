@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 2.0.0 - 27 December 2026
+
+- The [license](LICENSE) now requires written permission to change, redistribute or sell the playbook. Older releases keep their original terms.
+- Start from a URL or a local copy. Check all eleven guides and score agent decisions with [the evaluation cases](evals/cases.json).
+
 ## 1.18.0 - 27 December 2026
 
 - Explore 24 [optical alignment studies](skills/apply/references/optical-alignment.md). Compare the drawings, adjust the geometry and test the idea in your own component. Includes teaching notes and automated geometry checks.

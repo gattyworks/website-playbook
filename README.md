@@ -10,9 +10,15 @@
 **Build websites the way we do at [GattyWorks](https://gattyworks.com).**<br>
 A set of skills for Claude Code, Codex and other AI agents.
 
-[Install](#install) · [Use](#use) · [The steps](#the-steps) · [The skills](#the-skills) · [Tools](#tools) · [Starter site](#starter-site) · [Limits](#limits)
+[![Source available](https://img.shields.io/badge/source-available-blue)](LICENSE) [![Permission required for changes](https://img.shields.io/badge/changes-by_permission-555)](LICENSE)
+[![Tests](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml)
+[![Contributions welcome](https://img.shields.io/badge/contributions-welcome-2463eb)](CONTRIBUTING.md)
+
+[Quick start](#quick-start) · [Install](#install) · [Use](#use) · [The steps](#the-steps) · [The skills](#the-skills) · [Tools](#tools) · [Starter site](#starter-site) · [Limits](#limits)
 
 </div>
+
+Use the unchanged playbook for free on personal, business and paid client websites. Adapt the starter and components inside your site. Share the GitHub link. [Ask GattyWorks](mailto:hello@gattyworks.com) before changing, rebranding, distributing or selling the playbook itself. See the [license](LICENSE) and [third-party terms](NOTICE.md).
 
 Open a website project and say **"apply the playbook"**. Your agent looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
 
@@ -20,6 +26,20 @@ It comes from two sites we finished: [Fidgets](https://fidgets.abhiigatty.com), 
 
 > [!NOTE]
 > The playbook and its starter are free to use. Those two sites are not. Please learn from them and don't copy them. If you want something like them, [ask us to build it](mailto:hello@gattyworks.com).
+
+## Quick start
+
+Open your project in a local or cloud coding agent. Give it this prompt and replace the task with yours.
+
+> Read https://raw.githubusercontent.com/gattyworks/website-playbook/main/skills/apply/SKILL.md and follow my project rules. Fix duplicate page titles in this project. Read only step 9 and the files it needs. Test the fix, show the diff and list any checks you could not run. Do not publish.
+
+Resolve relative links against the file you read. For a review, say “check only” to keep the project unchanged. An agent with only a public site URL can report problems. It needs project access to edit files.
+
+For offline use, clone once beside your project. Point the agent at [skills/apply/SKILL.md](skills/apply/SKILL.md) in that copy. The browser tools need Node 22 or later and Chrome.
+
+```sh
+git clone --depth 1 https://github.com/gattyworks/website-playbook.git
+```
 
 ## What it can make
 
@@ -215,4 +235,4 @@ Found a mistake that could happen on any site? That is the best thing to send. S
 - [Nudge](skills/nudge) is the original skill from [shiftnudge.com/skill](https://shiftnudge.com/skill), © 2026 Studio MDS, LLC, shared unchanged. It has its own terms and can't be sold. Our sixteen principles review uses the same names with our own tests.
 - Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
 
-Free for everyone to use, change and share, and not for sale. The websites you make with it are yours to sell. [MIT with the Commons Clause](LICENSE), except the two folders in [NOTICE](NOTICE.md). © 2026 [GattyWorks](https://gattyworks.com)
+[GattyWorks Website Playbook License](LICENSE) · [Third-party terms](NOTICE.md) · © 2026 [GattyWorks](https://gattyworks.com)
