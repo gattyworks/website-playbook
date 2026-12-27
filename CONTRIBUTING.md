@@ -2,6 +2,10 @@
 
 Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.github/blob/main/CONTRIBUTING.md) and [Code of Conduct](https://github.com/gattyworks/.github/blob/main/CODE_OF_CONDUCT.md) apply. This page adds what is special here.
 
+## Before editing the playbook
+
+Anyone can report a problem or suggest a change. [Ask for written permission](mailto:hello@gattyworks.com) before editing the playbook or sending a patch. GattyWorks reviews proposals and decides what to include. See the [license](LICENSE).
+
 ## Good things to send
 
 - **A mistake that cost you time** and could happen on any site. Add a row to `skills/apply/references/mistakes.md`: what happened, why, and what to do now.

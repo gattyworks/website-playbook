@@ -10,7 +10,7 @@
 **Build websites the way we do at [GattyWorks](https://gattyworks.com).**<br>
 A set of skills for Claude Code, Codex and other AI agents.
 
-[![License terms](https://img.shields.io/badge/license-MIT%20%2B%20Commons%20Clause-blue)](LICENSE)
+[![Source available](https://img.shields.io/badge/source-available-blue)](LICENSE) [![Permission required for changes](https://img.shields.io/badge/changes-by_permission-555)](LICENSE)
 [![Tests](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/gattyworks/website-playbook/actions/workflows/test.yml)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-2463eb)](CONTRIBUTING.md)
 
@@ -18,7 +18,7 @@ A set of skills for Claude Code, Codex and other AI agents.
 
 </div>
 
-Anyone can use and remix our steps for a personal site or a client project. You can share your changes for free. The [current license](LICENSE) prohibits selling the playbook. Check the [separate terms](NOTICE.md) before you redistribute the bundled skills.
+Use the unchanged playbook for free on personal, business and paid client websites. Adapt the starter and components inside your site. Share the GitHub link. [Ask GattyWorks](mailto:hello@gattyworks.com) before changing, rebranding, distributing or selling the playbook itself. See the [license](LICENSE) and [third-party terms](NOTICE.md).
 
 Open a website project and say **"apply the playbook"**. Your agent looks at the site, lists what it needs with a reason for each step, and asks only what it can't find out. Then it works through the list and shows you before anything goes public.
 
@@ -235,4 +235,4 @@ Found a mistake that could happen on any site? That is the best thing to send. S
 - [Nudge](skills/nudge) is the original skill from [shiftnudge.com/skill](https://shiftnudge.com/skill), © 2026 Studio MDS, LLC, shared unchanged. It has its own terms and can't be sold. Our sixteen principles review uses the same names with our own tests.
 - Some steps suggest skills by other people, such as [jakubkrehel/skills](https://github.com/jakubkrehel/skills). They are optional.
 
-Free for everyone to use, change and share, and not for sale. The websites you make with it are yours to sell. [MIT with the Commons Clause](LICENSE), except the two folders in [NOTICE](NOTICE.md). © 2026 [GattyWorks](https://gattyworks.com)
+[GattyWorks Website Playbook License](LICENSE) · [Third-party terms](NOTICE.md) · © 2026 [GattyWorks](https://gattyworks.com)

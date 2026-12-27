@@ -33,6 +33,14 @@ if (process.argv[2] === "--prompts") {
   score(JSON.parse(readFileSync(process.argv[2], "utf8")));
   console.log(cases.length, "decisions matched");
 } else {
+  test("both plugins point to the same playbook terms", () => {
+    const plugins = ["claude", "codex"].map(name => JSON.parse(read(`../.${name}-plugin/plugin.json`)));
+    assert.equal(plugins[0].version, plugins[1].version);
+    for (const plugin of plugins) assert.equal(plugin.license, "LicenseRef-GattyWorks-Website-Playbook-1.0");
+    assert.match(read("../LICENSE"), /personal, business and paid client websites/);
+    assert.match(read("../LICENSE"), /prior written permission from GattyWorks/);
+    assert.doesNotMatch(read("../README.md"), /Commons Clause|remix our steps/i);
+  });
   test("the guides retain the decisions used in the scenarios", () => {
     assert.match(skill, /asked only to check, change nothing/i);
     assert.match(steps.get(5), /reduced.motion/i);
