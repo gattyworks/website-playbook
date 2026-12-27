@@ -20,7 +20,7 @@ Never report "it is not done our way" as a fault. Report what a visitor would lo
 | **In order.** Edges line up, pairs are the same size, space repeats | `audit.mjs` finds uneven buttons, small targets and sideways scroll | Look at 390 and 1440px, and squint |
 | **For everyone.** Contrast, focus, large text, less movement | `audit.mjs` | Use it with a screen reader |
 | **Honest.** Claims are true, and policies match what the site does | Nothing can prove this | Trace each claim to a source |
-| **Beautiful, and its own.** You would know it without the name | Nothing can prove this | `nudge` early, `sixteen-principles` before release, and the owner's eye |
+| **Beautiful, and its own.** You would know it without the name | Nothing can prove this | Early visual review, `sixteen-principles` before release, and the owner's eye |
 | **Safe to keep working on.** The next person or agent can run it and change it | `repo.mjs` | A fresh session follows only the README |
 
 A tool that passes means "no fault of this kind was found". It never means "good". No tool here can judge balance, taste or truth. Write what nobody looked at as **not tested**.

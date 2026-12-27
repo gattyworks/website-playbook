@@ -16,9 +16,9 @@ For which tool answers which question, see [two-layers.md](two-layers.md). With 
 Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).
 
 ## The 16 principles
-Two skills that come with this playbook use the same 16 principles for different jobs. Use both, in this order:
+Review the design twice. The first pass needs only a screenshot and the project brief.
 
-1. **`nudge` while designing.** The original Shift Nudge skill. It says what looks off and asks the questions that make the next version better. Do it on a screenshot, early, and again after a big change. Never edit its files.
+1. **While designing.** Look at a screenshot early and after each big change. Identify the first thing you notice, what competes with the main task and one change to try. If the owner has [Shift Nudge](https://shiftnudge.com/skill) installed separately, you can use `nudge` here.
 2. **`sixteen-principles` before release.** Ours. It tests each principle and records what was seen, at which size, and the result after a fix.
 
 Taste and proof are different. A page can pass every test and still look wrong, so do not skip the first.

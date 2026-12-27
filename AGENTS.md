@@ -17,7 +17,7 @@ A set of skills that other people's AI agents install. What you write here is in
 
 ## Keep
 
-- `skills/nudge` and `skills/app-store-screenshots` are other people's work, copied unchanged. Never edit them.
+- Keep `skills/app-store-screenshots` unchanged with its own MIT notice. Link to Shift Nudge separately. Its terms differ from MIT, so keep it out of the distribution.
 - No packages in the starter or the tools.
 - The starter stays plain.
 - `SKILL.md` stays short. Detail goes in `references/`, and each step keeps its **Done when**.

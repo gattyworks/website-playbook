@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.0.0 - 28 December 2026
+
+- The playbook now uses the [MIT License](LICENSE). You can modify, redistribute and sell copies. Include the copyright and permission notices in copies or substantial portions. Earlier releases retain their original terms.
+- **Upgrade note.** The plugin no longer bundles Shift Nudge. If you use `/nudge`, get it separately from [Studio MDS](https://shiftnudge.com/skill) under its own terms. The built-in sixteen-principles review and ASO Shots remain available.
+
 ## 2.0.0 - 27 December 2026
 
 - The [license](LICENSE) now requires written permission to change, redistribute or sell the playbook. Older releases keep their original terms.

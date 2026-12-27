@@ -1,12 +1,10 @@
 # Other people's work in this repository
 
-The [GattyWorks Website Playbook License](LICENSE) covers our material. Earlier versions keep their original terms. These two folders have separate licenses.
+The [MIT License](LICENSE) covers GattyWorks material in this release. Earlier releases retain the terms distributed with them. Keep the separate ASO Shots copyright and license notice with copies of that material.
 
-## Shift Nudge skill: `skills/nudge`
+## Optional external skill
 
-© 2026 Studio MDS, LLC. Free to use. Share it unchanged, with this notice and a link to [shiftnudge.com/skill](https://shiftnudge.com/skill). Don't sell it or include it in any paid product. Shift Nudge® is a registered trademark of Studio MDS, LLC.
-
-**It is not under the playbook's license.** The files are exactly as they were in `nudge.zip`, downloaded on 23 December 2026. GattyWorks is not connected with Shift Nudge.
+[Shift Nudge](https://shiftnudge.com/skill) is available separately from Studio MDS, LLC under its own terms. It is outside this distribution. Shift Nudge® is a registered trademark of Studio MDS, LLC. Our sixteen-principles review uses the public principle names with our own tests. GattyWorks is independent of Studio MDS.
 
 ## ASO Shots: `skills/app-store-screenshots`
 
