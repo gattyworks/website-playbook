@@ -31,7 +31,7 @@ Taste and proof are different. A page can pass every test and still look wrong, 
 4. **Communication.** Each label makes sense by itself. Errors say how to recover.
 5. **Proportion.** The task gets more room than the decoration.
 6. **Clarity.** The main action and current state are clear without hovering.
-7. **Precision.** Icons, baselines, borders and focus rings line up.
+7. **Precision.** Icons, baselines, borders and focus rings line up. When equal boxes look uneven, check [optical alignment](optical-alignment.md) with guides on and off. Record what stayed fixed across states.
 8. **Order.** Reading order, visual order and Tab order agree.
 9. **Affordance.** Buttons look pressable, with hover, focus, pressed and disabled states. On looks like yes. 44px for touch. Run `states.mjs` and look at its picture. See [states.md](states.md).
 10. **Motion.** It has a reason, can be interrupted and respects reduced motion.

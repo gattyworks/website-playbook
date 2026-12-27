@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.18.0 - Unreleased
+
+- Explore 24 [optical alignment studies](skills/apply/references/optical-alignment.md). Compare the drawings, adjust the geometry and test the idea in your own component. Includes teaching notes and automated geometry checks.
+
 ## 1.17.0 - 26 December 2026
 
 - **The /design page leads to the playbook.** Two buttons at the top, Brand kit and Get playbook, and one card after the score: "Want to design something like this?". The card has a clearly different background from the page.
