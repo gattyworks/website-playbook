@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.17.1 - 27 December 2026
+
+- **Every design page links to the playbook, on every site.** The agent adds Get playbook at the top and the card below the score without asking first, and mentions them when it shows the page. `"playbook": false` in `site.json` still removes both if the owner wants that.
+
 ## 1.17.0 - 26 December 2026
 
 - **The /design page leads to the playbook.** Two buttons at the top, Brand kit and Get playbook, and one card after the score: "Want to design something like this?". The card has a clearly different background from the page.
