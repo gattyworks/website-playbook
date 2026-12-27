@@ -64,4 +64,4 @@ The prompt is for you and your agent. Do not offer it on the page: visitors get 
 - `DESIGN.md` says what to do and gives numbers, and a new session could follow it.
 - The hidden-name test passes, in the owner's opinion.
 
-**Skills:** `nudge` (included) on each direction before you show it, `frontend-design`, `better-colors`, `better-typography`, `anti-ai-slop-ui`, `design-systems:design-token`.
+**Skills:** Review each direction before showing it. Use `nudge` if installed, or the [visual review](10-reviews.md#the-16-principles). Other options include `frontend-design`, `better-colors`, `better-typography`, `anti-ai-slop-ui` and `design-systems:design-token`.

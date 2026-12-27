@@ -4,7 +4,7 @@ Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.g
 
 ## Before editing the playbook
 
-Anyone can report a problem or suggest a change. [Ask for written permission](mailto:hello@gattyworks.com) before editing the playbook or sending a patch. GattyWorks reviews proposals and decides what to include. See the [license](LICENSE).
+You can fork the playbook and send a patch under the [MIT License](LICENSE). Only submit material you have the right to contribute under those terms. Preserve copyright and permission notices. GattyWorks reviews proposals and decides what to include in the official release.
 
 ## Good things to send
 
@@ -50,7 +50,7 @@ node ../optics/test.cjs
 - Keep `SKILL.md` short. Detail belongs in a reference file.
 - No packages in the starter or the tools.
 - The starter stays plain. It is a base and not a style.
-- `skills/nudge` and `skills/app-store-screenshots` are unchanged copies. Never edit them. Send fixes to their authors.
+- Keep the MIT-licensed copy in `skills/app-store-screenshots` unchanged. Send fixes upstream. Shift Nudge is available separately under its own terms. See [credits](NOTICE.md).
 - No client names, keys, private addresses or invented results.
 - Say what you tested, and in which browser.
 
