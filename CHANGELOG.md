@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 1.18.0 - 27 December 2026
+
+- Explore 24 [optical alignment studies](skills/apply/references/optical-alignment.md). Compare the drawings, adjust the geometry and test the idea in your own component. Includes teaching notes and automated geometry checks.
+
 ## 1.17.1 - 27 December 2026
 
 - **Every design page links to the playbook, on every site.** The agent adds Get playbook at the top and the card below the score without asking first, and mentions them when it shows the page. `"playbook": false` in `site.json` still removes both if the owner wants that.

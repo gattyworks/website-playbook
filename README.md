@@ -96,6 +96,8 @@ claude --plugin-dir path/to/website-playbook
 
 ## Use
 
+Explore [optical alignment](skills/apply/references/optical-alignment.md). Open [the interactive studies](skills/apply/optics/index.html) in a local checkout. No build or packages required. Each example includes an adjustment, guides and a check for your own project.
+
 Say any of these in a website project:
 
 | Say | What happens |
@@ -104,6 +106,7 @@ Say any of these in a website project:
 | "What does this site still need?" | A check and a list |
 | "Apply the playbook, step 4 only." | Only the blog |
 | "Is this repository ready for others?" | A check of its files, tests and keys, for people and AI agents |
+| "Check the optical alignment of our buttons." | Compare visible shapes and spacing across states. Explain any proposed correction |
 | "What looks off on this page?" | Design feedback, while you are still designing |
 | "Review this page with the 16 principles." | A tested review, before release |
 | "Make our Shots page." | Pictures in 18 styles and three shapes, with carousels, to save and share |

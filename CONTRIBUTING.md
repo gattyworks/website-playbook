@@ -8,6 +8,8 @@ Thanks for helping. The [GattyWorks guidelines](https://github.com/gattyworks/.g
 - **A sentence that confused you or your agent.** Quote it and say what you expected.
 - **A fault in a tool or the starter**, with the page or steps that show it.
 
+For a new [optical alignment study](skills/apply/optics/teaching.md), include a working comparison and a case where the change would fail.
+
 ## Try your change
 
 You need Node 22 or later and Chrome.
@@ -23,6 +25,7 @@ npm start                      # then, from another terminal:
 node ../scripts/audit.mjs http://localhost:4173 --project .
 node ../scripts/blog.mjs http://localhost:4173/blog
 node ../scripts/repo.test.mjs
+node ../optics/test.cjs
 ```
 
 ## House rules

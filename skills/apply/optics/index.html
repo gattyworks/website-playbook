@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical alignment · Website Playbook</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>Website Playbook</strong><span>Design studies</span></header>
+<main>
+<nav aria-label="Studies"><label for="pick">Optical alignment</label><select aria-label="Choose an optical alignment study" id="pick"></select><div id="library"></div></nav>
+<article>
+<div class="bar"><span id="position"></span><div><button id="prev" aria-label="Previous study">←</button> <button id="next" aria-label="Next study">→</button></div></div>
+<h1 id="title" aria-live="polite"></h1>
+<div class="pair">
+<figure><figcaption>Original</figcaption><div id="before"></div></figure>
+<figure><figcaption>Adjustment <output for="amount" id="value"></output></figcaption><div id="after"></div></figure>
+</div>
+<div class="controls">
+<label>Change <input id="amount" type="range" min="0" max="100" value="100"></label>
+<label><input id="guides" type="checkbox"> Guides</label>
+<label id="other"><input id="state" type="checkbox"> <span id="action"></span></label>
+</div>
+<section><h2>Why it happens</h2><p id="why"></p>
+<h2>Try it</h2><p id="tryIt"></p>
+<h2>Check it</h2><p id="check"></p></section>
+<details><summary>Implementation notes</summary><pre id="code"></pre>
+<p>These drawings illustrate the geometry. Test the change in your own component with its real text, states and target sizes.</p></details>
+<footer><a href="../references/optical-alignment.md">Read the field guide</a> · <a href="teaching.md">Teach a study</a></footer>
+</article>
+</main>
+<script src="lessons.js"></script><script src="draw.js"></script><script src="viewer.js"></script>
+</html>

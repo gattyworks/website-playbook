@@ -27,6 +27,9 @@ Ready parts in [`components/`](../components). Plain CSS and JavaScript, no libr
 
 For what each state must look like, read [states.md](states.md).
 
+## Optical alignment
+When a centred control still looks uneven, find the matching [study](optical-alignment.md). Check the visible shape inside its box. Keep the hit area stable. Compare [the drawings](../optics/index.html) with the project’s real states.
+
 ## Two buttons together
 Two choices such as WhatsApp and Email, or Save and Cancel, are one group. Different widths look like nobody checked.
 

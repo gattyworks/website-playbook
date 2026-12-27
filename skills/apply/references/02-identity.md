@@ -16,6 +16,7 @@ Read [two-brands.md](two-brands.md) first, then make the choices in [choices.md]
 - Give each color a sentence with its job and what never goes on it. Measure contrast on the real background: 4.5 to 1 for text, 3 to 1 for large text and control edges.
 - Keep brand colors apart from meaning colors such as error and success. Add a second cue to every status.
 - Host fonts yourself, keep the license file beside them and use `font-display: swap`.
+- Compare the actual mark and type together. Use [optical alignment](optical-alignment.md) to test a local correction before making a shared token.
 - When rounded things nest, inner radius is outer radius minus the gap.
 
 ## The /design page

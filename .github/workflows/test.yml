@@ -23,6 +23,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node ../components/email.test.mjs
+      - run: node ../optics/test.cjs
       - run: node ../scripts/repo.test.mjs
   browser:
     runs-on: ubuntu-latest
