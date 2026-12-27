@@ -61,7 +61,7 @@ Keep the slots equal. Stop if the disc crowds adjacent marks. An outline changes
 
 The two strokes can sit off centre inside an apparently centred SVG.
 
-Measure the visible left and right edges including the stroke. Here the path spans x = 9 to 21 in a 24 unit box.
+Measure the visible left and right edges including the stroke. With round caps and joins, the path centreline spans x = 9 to 21 in a 24 unit box.
 
 Move the path centre from 15 to 12. Mirror the entire corrected icon for the previous action. Keep the button still.
 
@@ -127,7 +127,7 @@ Compare one digit with two. Check clipping, direction and the accessible count. 
 
 A tooltip can move sideways to avoid the viewport edge. Its pointer needs a separate anchor.
 
-Subtract the bubble’s left edge from the trigger centre. Clamp the result clear of each rounded corner.
+Subtract the bubble’s left edge from the trigger centre. Leave 26 px on each side for a 12 px corner and half the 28 px pointer base.
 
 Move the trigger to the opposite edge. If the pointer cannot reach the trigger, reposition the bubble or omit the pointer.
 
@@ -135,7 +135,7 @@ Move the trigger to the opposite edge. If the pointer cannot reach the trigger, 
 
 ### [Icon and capitals](../optics/index.html#cap)
 
-The text line includes room for descenders. The visible capitals can sit above its centre.
+An inline icon sits on the baseline by default. A tall icon can extend above the capitals beside it.
 
 Compare the icon centre with the midpoint between the baseline and cap height. An inline 1em icon needs its bottom at 0.5cap − 0.5em.
 

@@ -24,9 +24,9 @@ function draw(id, t, alt, guides) {
       v(120); break;
     }
     case 'pill': {
-      const inset=mix(16,10), end=mix(16,21), width=inset+28+10+72+end;
+      const inset=mix(16,10), end=mix(16,21), width=inset+28+10+67+end;
       const left=120-width/2, cx=alt?left+width-inset-14:left+inset+14;
-      art=rect(left,40,width,48,24)+dot(cx,64,14,mint)+line(`M${cx-7} 64l5 5 9 -10`)+txt(alt?left+end+36:cx+60,70,'Approve',18,paper);
+      art=rect(left,40,width,48,24)+dot(cx,64,14,mint)+line(`M${cx-7} 64l5 5 9 -10`)+txt(alt?left+end+33.5:cx+57.5,70,'Approve',18,paper);
       const center=alt?left+width-24:left+24;
       grid+=`<circle cx="${center}" cy="64" r="23" fill="none" stroke="${red}"/>`;
       v(center);cross(cx,64);break;
@@ -36,9 +36,10 @@ function draw(id, t, alt, guides) {
     case 'chevron':
       art=dot(120,64,40)+line(`M${114-6*t} 46l24 18 -24 18`,paper,6);
       if(alt) art=dot(120,64,40)+line(`M${126+6*t} 46l-24 18 24 18`,paper,6);
+      art=art.replace("<path ", '<path stroke-linecap="round" stroke-linejoin="round" ');
       v(120);break;
     case 'stroke':
-      art=line('M42 64l24 -24 24 24v23H42Z','currentColor',4)+line('M148 44h44v40h-44ZM148 44l22 18 22 -18',ink,mix(8,4));h(42);h(86);break;
+      art=line('M44 64L66 45L88 64V84H44Z',ink,4)+line('M148 44h44v40h-44ZM148 44l22 18 22 -18',ink,mix(8,4));h(42);h(86);break;
     case 'logo': {
       const a=mix(64,36),b=mix(64,100);
       art=rect(64-a/2,64-a/2,a,a,a/4)+dot(64,64,a/4,mint)+`<g transform="translate(168 64) scale(${b/100})">${txt(0,8,'RADIAL',24)}</g>`;
@@ -59,7 +60,7 @@ function draw(id, t, alt, guides) {
       for(const x of [90,150]) { art+=rect(x-2+t,42,4-2*t,44);v(x); }
       for(const [i,s] of ['S','M','L'].entries()) art+=txt(60+i*60,70,s);break;
     case 'badge': {
-      const x=mix(164,alt?140:144), y=mix(22,49);
+      const x=mix(164,alt?148:144), y=mix(22,49);
       art=rect(92,46,56,36,5)+line('M94 50l26 19 26 -19',paper)+rect(x-(alt?16:12),y-12,alt?32:24,24,12,'#a5321d')+txt(x,y+5,alt?'12':'3',14,paper);
       v(148);h(46);break;
     }
@@ -68,12 +69,12 @@ function draw(id, t, alt, guides) {
       art=rect(38,14,164,48,12)+txt(120,44,'Details',18,paper)+`<path fill="${ink}" d="M${mix(120,x)} 74l-14 -14h28Z"/>`+dot(x,97,12);v(x);break;
     }
     case 'cap':
-      art=txt(100,75,alt?'Flag':'FLAG',32,ink,'start')+dot(73,69-5*t,12);h(52);h(75);break;
+      art=txt(100,75,alt?'Flag':'FLAG',32,ink,'start')+dot(73,59+4.5*t,16);h(52);h(75);break;
     case 'overshoot':
       art=rect(56,36,9,56)+rect(94,36,9,56)+rect(65,60,29,8)+`<ellipse cx="156" cy="64" rx="23" ry="${24+2*t}" stroke="${ink}" stroke-width="8" fill="none"/>`;h(36);h(92);break;
     case 'numbers': {
       const d=alt?'8':'1',w=mix(alt?23:16,23);
-      art=txt(120-w,76,d,36)+txt(120,76,d,36)+txt(120+w/2+8,74,'min',22,ink,'start');v(139.5);break;
+      art=txt(120-w,76,d,36)+txt(120,76,d,36)+txt(120+w/2+8,74,'min',22,ink,'start');v(131.5);break;
     }
     case 'quote':
       art=txt(48-10*t,58,'“Start here.',25,ink,'start','Georgia')+txt(48,87,'Take a seat.”',25,ink,'start','Georgia');v(48);break;
@@ -81,8 +82,8 @@ function draw(id, t, alt, guides) {
       ['9.5','12.08','2.125'].forEach((s,i)=>{art+=txt(162-14.4*(2-i)*t,43+29*i,s,24,ink,'end','Courier New');});v(111.6);break;
     case 'wrap': {
       const y=alt?43:54;
-      art=rect(34,y-14+(alt?22:11)*(1-t),18,18,4);
-      ['Send updates','about events','near me'].slice(0,alt?3:2).forEach((s,i)=>{art+=txt(64,y+i*22,s,18,ink,'start');});h(y-5);break;
+      art=rect(34,y-15.2+(alt?22:11)*(1-t),18,18,4);
+      ['Send updates','about events','near me'].slice(0,alt?3:2).forEach((s,i)=>{art+=txt(64,y+i*22,s,18,ink,'start');});h(y-6.2);break;
     }
     case 'progress': {
       const w=alt?0:5.4;
@@ -95,11 +96,11 @@ function draw(id, t, alt, guides) {
     case 'dropdown':
       art=rect(22,39,196,50,10)+txt(38,70,alt?'All locations':'City',18,paper,'start')+line(`M${mix(alt?149:83,186)} 60l8 8 8 -8`,mint);v(194);break;
     case 'tabs': {
-      const x=alt?170:70,w=mix(100,alt?50:38);
-      art=txt(70,64,'Files')+txt(170,64,'Notes')+rect(x-w/2,76,w,4,2);v(x-50);v(x+50);break;
+      const x=alt?170:70,w=mix(100,alt?47:38);
+      art=txt(70,64,'Files')+txt(170,64,'Notes')+rect(x-w/2,72,w,3,1.5);v(x-50);v(x+50);break;
     }
     case 'slider':
-      art=rect(30,61,180,6,3,'#99b7ad')+`<svg x="30" width="180" height="128" overflow="hidden">${dot(alt?180-12*t:12*t,64,12)}</svg>`;v(30);v(210);break;
+      art=rect(30+12*t,61,180-24*t,6,3,'#99b7ad')+`<svg x="30" width="180" height="128" overflow="hidden">${dot(alt?180-12*t:12*t,64,12)}</svg>`;v(30);v(210);break;
     default: throw Error('Missing illustration: '+id);
   }
   return `<svg viewBox="0 0 240 128" aria-hidden="true">${art}${guides?'<g stroke-dasharray="3 2">'+grid+'</g>':''}</svg>`;

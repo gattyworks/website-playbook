@@ -32,3 +32,12 @@ for(const state of [true,false]){
   assert.match(draw('switch',1,state,false),state?/x="124" y="44"/:/x="76" y="44"/);
 }
 console.log(lessons.length+' studies, '+count+' drawing variants, geometry and guide checks passed');
+
+for (const alt of [false,true]) {
+  assert.match(draw('badge',1,alt,false), /x="132" y="37"/);
+  assert.match(draw('chevron',1,alt,false), /stroke-linejoin="round"/);
+  assert.match(draw('slider',1,alt,false), /x="42" y="61" width="156"/);
+}
+assert.match(draw('cap',1,false,false), /x="57" y="47.5" width="32"/);
+const pointer = lessons.find(item=>item.id==='tail');
+assert.ok(pointer.code.includes('clamp(26px, var(--anchor-x), calc(100% - 26px))'));

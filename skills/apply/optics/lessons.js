@@ -21,9 +21,9 @@ add("circle", "Circle and square", "Which tile looks smaller at equal width?",
   ".slot { display: grid; place-items: center; inline-size: 60px; }\n.disc { inline-size: 52px; aspect-ratio: 1; }");
 add("chevron", "Chevron button", "Why does the arrow seem to hug one side?",
   "The two strokes can sit off centre inside an apparently centred SVG.",
-  "Measure the visible left and right edges including the stroke. Here the path spans x = 9 to 21 in a 24 unit box.",
+  "Measure the visible left and right edges including the stroke. With round caps and joins, the path centreline spans x = 9 to 21 in a 24 unit box.",
   "Move the path centre from 15 to 12. Mirror the entire corrected icon for the previous action. Keep the button still.",
-  '<svg viewBox="0 0 24 24"><path transform="translate(-3 0)" d="M9 3L21 12L9 21" fill="none" stroke="currentColor"/></svg>', "Previous");
+  '<svg viewBox="0 0 24 24"><path transform="translate(-3 0)" d="M9 3L21 12L9 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>', "Previous");
 add("stroke", "Icon strokes", "Why does one toolbar icon shout?",
   "Two paths can use the same stroke value in different coordinate systems. Scaling the drawings also scales the strokes.",
   "Compare strokes at rendered size. Match the effective widths before adjusting more complex icons by eye.",
@@ -33,7 +33,7 @@ add("logo", "Partner logos", "Why does a wide wordmark disappear in a logo row?"
   "Fitting every mark to the same width can leave a wide mark with very little height.",
   "Give each mark a shared slot. Compare the occupied area and adjust limits for wide and compact marks separately.",
   "Respect each brand’s clear space. Test the longest mark on a phone and keep the original proportions.",
-  ".logo { width: auto; height: auto; max-width: 100%; max-height: 40px; }\n.logo.compact { max-width: 36px; }");
+  ".logo-slot { display: grid; place-items: center; inline-size: 108px; block-size: 64px; }\n.logo { width: auto; height: auto; max-width: 100%; max-height: 40px; }\n.logo.compact { max-width: 36px; }\n.logo.wide { max-height: 20px; }");
 group = "Edges and spacing";
 add("corners", "Nested corners", "Where does the band get thicker?",
   "Two equal radii put the centres of the arcs in different places. The gap changes as the line turns.",
@@ -44,7 +44,7 @@ add("switch", "Switch thumb", "Does the thumb settle into both ends?",
   "The thumb needs the same clearance beside the curve as it has above and below.",
   "Use a 40 px thumb in a 52 px track. Inset it 6 px at either end. The travel is track width minus track height.",
   "Try both states and both writing directions. Keep the accessible name and checked state on the switch.",
-  ".track { display: flex; box-sizing: border-box; width: 100px; height: 52px; padding: 6px; }\n[aria-checked=true] .track { justify-content: flex-end; }", "Switch on");
+  ".track { display: flex; box-sizing: border-box; width: 100px; height: 52px; padding: 6px; border-radius: 26px; }\n.thumb { width: 40px; height: 40px; border-radius: 50%; }\n[aria-checked=true] .track { justify-content: flex-end; }", "Switch on");
 add("ring", "Focus ring", "Why does the focus ring pinch at the corners?",
   "An outer parallel curve needs a larger radius. Using the control radius for both curves changes the gap.",
   "Add the gap and ring thickness to the button radius. Here 14 + 5 + 3 gives 22 px.",
@@ -59,15 +59,15 @@ add("badge", "Notification badge", "What should a count attach to?",
   "A spacious touch target may extend well beyond the envelope. A badge on that target can appear detached.",
   "Anchor the badge to a wrapper around the visible envelope. Let extra digits grow away from the centre.",
   "Compare one digit with two. Check clipping, direction and the accessible count. Keep the full hit area.",
-  ".mark { position: relative; display: inline-flex; }\n.count { position: absolute; inset-block-start: -8px; inset-inline-end: -10px; }", "Two digits");
+  ".mark { position: relative; display: inline-flex; }\n.count { position: absolute; inset-block-start: -9px; inset-inline-start: calc(100% - 16px); min-inline-size: 24px; inline-size: max-content; }", "Two digits");
 add("tail", "Speech bubble", "Why does a centred tooltip point at empty space?",
   "A tooltip can move sideways to avoid the viewport edge. Its pointer needs a separate anchor.",
-  "Subtract the bubble’s left edge from the trigger centre. Clamp the result clear of each rounded corner.",
+  "Subtract the bubble’s left edge from the trigger centre. Leave 26 px on each side for a 12 px corner and half the 28 px pointer base.",
   "Move the trigger to the opposite edge. If the pointer cannot reach the trigger, reposition the bubble or omit the pointer.",
-  ".tip::after { left: clamp(18px, var(--anchor-x), calc(100% - 18px)); translate: -50% 0; }", "Other edge");
+  ".tip::after { left: clamp(26px, var(--anchor-x), calc(100% - 26px)); translate: -50% 0; }", "Other edge");
 group = "Type and rhythm";
 add("cap", "Icon and capitals", "Does the icon line up with the word?",
-  "The text line includes room for descenders. The visible capitals can sit above its centre.",
+  "An inline icon sits on the baseline by default. A tall icon can extend above the capitals beside it.",
   "Compare the icon centre with the midpoint between the baseline and cap height. An inline 1em icon needs its bottom at 0.5cap − 0.5em.",
   "Try mixed case and scripts without capitals. Use the loaded font and check fallback text before keeping the shift.",
   ".label svg { height: 1em; width: 1em; vertical-align: calc(.5cap - .5em); }", "Mixed case");
@@ -95,7 +95,7 @@ add("wrap", "Multiline labels", "Which line does the checkbox belong to?",
   "A control centred against an entire paragraph moves down each time the label wraps.",
   "Align the box with the first line. Subtract its height from one line and divide the remaining space equally.",
   "Add another line and increase text size. Keep the whole label clickable. Centre against the group only when it describes the whole group.",
-  "label { display: flex; align-items: flex-start; }\nlabel input { block-size: 1em; margin-block: calc((1lh - 1em) / 2) 0; font: inherit; }", "Add a line");
+  "label { display: flex; align-items: flex-start; }\nlabel input { inline-size: 1em; block-size: 1em; margin-block: calc((1lh - 1em) / 2) 0; font: inherit; }", "Add a line");
 group = "Controls in motion";
 add("progress", "Progress at low values", "How much work does a round cap imply?",
   "A minimum fill as wide as the track height can exaggerate small values. At zero it may still show a dot.",
