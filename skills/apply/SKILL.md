@@ -18,6 +18,8 @@ The standard comes from two finished sites, [Fidgets](https://fidgets.abhiigatty
 
 ## Start here
 
+**Use the newest copy.** An installed plugin doesn't always update itself. Compare `version` in this copy's `.claude-plugin/plugin.json` with [the public one](https://raw.githubusercontent.com/gattyworks/website-playbook/main/.claude-plugin/plugin.json). If yours is older, tell the owner, give the update command from the README, and read the newer files by URL meanwhile.
+
 1. Read the project's own `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` and `docs/playbook.md`. A written decision there beats this playbook. If someone named a step, do only that step and what it needs. **If they asked only to check, change nothing in the project**, skip the record and report.
 2. Check for other work in the folder: `git status`, open branches and worktrees. Use a branch of your own. If the folder is not a git repository, say so and offer to start one.
 3. If a site exists, run it locally and audit it:

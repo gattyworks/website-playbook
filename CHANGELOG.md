@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.2.0 - 28 December 2026
+
+- **The audit checks the design page.** It says when the page has no Get playbook button beside its title, or does not end on the "Want to design something like this?" card. `"playbook": false` still turns this off.
+- **No gap under the header.** The audit measures a second sticky bar, such as the section list on a phone, and reports the slit where the page shows through. The starter had one too. Its bar now touches the header.
+- **An old copy says so.** The audit compares its version with the public one and prints the update command. `SKILL.md` asks agents to check first. It reads one public file and sends nothing about your project.
+
 ## 3.1.0 - 28 December 2026
 
 - Trace a request with [Explain a flow](skills/explain-flow/SKILL.md). The diagram works offline and respects reduced motion.

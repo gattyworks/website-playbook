@@ -20,6 +20,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | A button's words vanished on hover, twice, on two sites | A hover color meant for one background was used on another | Every version of a button has its own hover. `states.mjs` measures the words in each state |
 | A menu button never answered a press | Only the main buttons had hover and pressed styles | One rule for everything people can press. `states.mjs` lists the silent ones |
 | A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |
+| The page flickered through a thin gap under the header | A second sticky bar stopped 2px below the first | Tuck it 1 or 2px under the header. `audit.mjs` measures it at four widths |
+| A new design page ended on a brand kit card | The agent followed an installed copy that was many versions old | Update the playbook first. `audit.mjs` says when a copy is old |
 | One wheel step bounced back to the same screen | Scroll snapping judged only the position | Respect the direction, act after scrolling stops, and leave reading pages alone |
 
 ## Pictures
