@@ -46,7 +46,8 @@
 @media (max-width: 920px) {
   .guide-book { grid-template-columns: minmax(0, 1fr); }
   .guide-book aside { display: none; }
-  .guide-bar { display: block; position: sticky; top: 72px; z-index: 2; margin-bottom: 24px; }
+  /* Tucked one pixel under the 69px header, so the page never shows between them. */
+  .guide-bar { display: block; position: sticky; top: 68px; z-index: 2; margin: 0 calc(50% - 50vw) 24px; padding: 8px calc(50vw - 50%); background: var(--canvas); border-bottom: 1px solid var(--surface); }
   html:has(.guide) { scroll-padding-top: 140px; }
 }
 @media (prefers-reduced-motion: no-preference) { .size-menu:popover-open { animation: size-menu-in 160ms cubic-bezier(.2, .8, .3, 1); } @keyframes size-menu-in { from { opacity: 0; transform: scale(.96); } } }

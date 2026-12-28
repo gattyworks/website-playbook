@@ -13,6 +13,8 @@ const project = option("project"), limit = Number(option("pages") ?? 8), shots =
 if (!args[0]) { console.error("Usage: node audit.mjs <address> [--project <folder>] [--pages 8] [--shots <folder>] [--json <file>]"); process.exit(2); }
 const start = new URL(args[0]), origin = start.origin;
 const widths = [320, 390, 768, 1440, 2560];
+// The owner can leave the playbook links out with "playbook": false in site.json.
+const declined = project && ["site.json", "src/site.json"].some((file) => { try { return JSON.parse(readFileSync(join(project, file), "utf8")).playbook === false; } catch { return false; } });
 const findings = new Map();
 // The same problem on several pages or widths is one finding.
 function add(level, step, what, where, detail = "") {
@@ -23,6 +25,13 @@ function add(level, step, what, where, detail = "") {
 }
 const get = (path) => fetch(new URL(path, origin), { redirect: "follow", signal: AbortSignal.timeout(15000) }).catch(() => null);
 const text = async (path) => { const r = await get(path); return r?.ok ? { type: r.headers.get("content-type") ?? "", body: await r.text() } : null; };
+
+// An old copy gives old advice. This reads one public file and sends nothing about the project.
+const versionOf = (source) => { try { return JSON.parse(source).version; } catch {} };
+const ownFile = new URL("../../../.claude-plugin/plugin.json", import.meta.url);
+const own = existsSync(ownFile) && versionOf(readFileSync(ownFile, "utf8"));
+const newest = own && versionOf(await fetch("https://raw.githubusercontent.com/gattyworks/website-playbook/main/.claude-plugin/plugin.json", { signal: AbortSignal.timeout(4000) }).then((r) => r.ok ? r.text() : "").catch(() => ""));
+const old = newest && newest.localeCompare(own, "en", { numeric: true }) > 0;
 
 // 1. Find the pages worth reading. A sitemap may name the live address, so keep only paths.
 const [home, sitemap, robots, llms, version, strange] = await Promise.all([get(start), text("/sitemap.xml"), text("/robots.txt"), text("/llms.txt"), text("/version.json"), get("/playbook-no-such-page")]);
@@ -41,6 +50,28 @@ const articles = all.filter((p) => /^\/(blog|notes|journal|articles|news|writing
 const guide = all.find((p) => /^\/(design|brand|design-system|style-?guide)$/.test(p));
 const policies = all.filter((p) => /privacy|terms|cookie|refund|security|accessibility|credits/.test(p));
 const chosen = [...new Set([tidy(start.pathname), blogIndex, articles[0], guide, ...policies, ...all].filter(Boolean))].slice(0, limit);
+
+// A second bar that sticks under the header has to touch it, or the page shows through the slit.
+async function slits() {
+  const wide = (el) => el.checkVisibility() && el.getBoundingClientRect().width >= innerWidth * 0.9 && el.getBoundingClientRect().height < 160;
+  const style = (el) => getComputedStyle(el), found = [], from = scrollY;
+  const kept = [...document.querySelectorAll("body *")].filter((el) => /sticky|fixed/.test(style(el).position) && wide(el));
+  for (const bar of kept.filter((el) => style(el).position === "sticky" && parseFloat(style(el).top) > 1 && !/, 0\)|transparent/.test(style(el).backgroundColor))) {
+    scrollTo({ top: scrollY + bar.getBoundingClientRect().top + 60, behavior: "instant" });
+    await new Promise((r) => setTimeout(r, 350));
+    const top = bar.getBoundingClientRect().top, stuck = Math.abs(top - parseFloat(style(bar).top)) < 1;
+    const header = kept.find((el) => el !== bar && !el.contains(bar) && Math.abs(el.getBoundingClientRect().top) < 1);
+    const gap = header && top - header.getBoundingClientRect().bottom;
+    if (stuck && gap > 0.5 && gap < 40) found.push(`${gap.toFixed(1)}px above ${bar.tagName.toLowerCase()}${bar.id ? "#" + bar.id : bar.classList[0] ? "." + bar.classList[0] : ""}`);
+  }
+  scrollTo({ top: from, behavior: "instant" });
+  return found;
+}
+// The design page leads to the playbook twice: near the title, and as the last link before the footer.
+function leads() {
+  const links = [...(document.querySelector("main") ?? document.body).querySelectorAll("a[href]")], to = (a) => a?.href.startsWith("https://website.gattyworks.com");
+  return { top: links.slice(0, 4).some(to), last: to(links.at(-1)) };
+}
 
 // 2. What the page function measures. This runs inside the browser.
 function inspect() {
@@ -182,6 +213,7 @@ try {
           if (d.over > 1) add("high", 3, "The page is wider than the screen", at, `${d.over}px over. Look at ${d.wide.join(", ") || "a hidden element"}`);
           for (const one of d.covered) add("high", 3, "Something is painted over words", at, one);
           if (d.strips) add("low", 3, "Check that offscreen controls can be reached without swiping", at, String(d.strips) + " scrollable region(s)");
+          if (width !== 320) for (const one of await page.run(slits)) add("high", 3, "The page shows through a gap under the header", at, one);
           if (width === 390) for (const one of d.small) add("medium", 3, "Touch targets under 44px high", at, one);
           for (const one of d.uneven) add("medium", 3, "Stacked buttons have different widths", at, one);
           if (width === 1440) for (const one of d.faint) add("high", 2, "Text contrast is too low", at, one);
@@ -203,6 +235,11 @@ try {
           first ??= d;
         }
         const d = first;
+        if (path === guide && !declined) {
+          const { top, last } = await page.run(leads);
+          if (!top) add("medium", 2, "The design page has no Get playbook button beside its title", path, "See step 2");
+          if (!last) add("medium", 2, "The design page does not end on the playbook card", path, "The last card asks “Want to design something like this?” and leads to https://website.gattyworks.com/#get. See step 2");
+        }
         seen.push([path, d]);
         for (const one of d.unnamed) add("high", 3, "A control has no name", path, one);
         for (const one of d.repeated) add("medium", 3, "The same id is used twice", path, one);
@@ -339,6 +376,7 @@ const steps = [
 ];
 const order = { high: 0, medium: 1, low: 2 };
 const list = [...findings.values()].sort((a, b) => order[a.level] - order[b.level] || b.where.size - a.where.size).map((f) => ({ ...f, where: [...f.where], detail: [...f.detail] }));
+if (old) console.log(`\nThis copy of the playbook is ${own}. The newest is ${newest}, so update before you follow it:\n  claude plugin marketplace update website-playbook && claude plugin update website-playbook@website-playbook\n  codex plugin marketplace upgrade website-playbook`);
 console.log(`\nPlaybook audit of ${start.href}\nRead ${seen.length} of ${known.size} pages at ${widths.join(", ")}px in Chrome: ${chosen.join(" ")}\n\nSTEPS  do = work to do, check = looks done, confirm it, ask = the owner decides, skip = not needed`);
 for (const [n, name, verdict, why] of steps) console.log(`${String(n).padStart(2)}. ${name.padEnd(27)} ${verdict.padEnd(6)} ${why}`);
 // Which pages of our standard are there. Missing is not a fault: 03-pages.md says when each is needed.
