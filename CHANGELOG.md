@@ -2,6 +2,16 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.3.0 - 30 December 2026
+
+- **Hover never looks switched off.** `states.mjs` reports a hover that is paler, greyer or closer to the page than rest. It now tries menu links too. The starter had this fault, and its buttons now turn to the brand color.
+- **A blog is done only when every part exists.** Step 4 has a list to tick. `blog.mjs` now fails on a missing part, and checks that each story has its own art and link preview.
+- **Colors for categories.** A [short guide](skills/apply/references/category-colors.md) and `colors.mjs`, which measures every pair, also as color blind people see it.
+- In the starter's blog, quick presses on List and Blocks now always end on the last one.
+- `states.mjs` skips a control that the page takes away, names it and carries on.
+- `audit.mjs` reports a link preview without a full address. Before, it stopped with an error.
+- `audit.mjs` no longer guesses the contrast of words on a separate moving part, such as a sliding switch. It counts them as not checked.
+
 ## 3.2.0 - 28 December 2026
 
 - **The audit checks the design page.** It says when the page has no Get playbook button beside its title, or does not end on the "Want to design something like this?" card. `"playbook": false` still turns this off.

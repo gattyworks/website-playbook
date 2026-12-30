@@ -133,17 +133,25 @@ function inspect() {
   const rgba = (value) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = value; canvas.fillRect(0, 0, 1, 1); return [...canvas.getImageData(0, 0, 1, 1).data]; };
   const light = (c) => c.slice(0, 3).map((v) => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
   const faint = [];
+  // A chosen tab can sit on a separate part that slides behind the words. The parents of the words don't show it.
+  const plates = [...document.body.querySelectorAll("*")].filter((n) => (getComputedStyle(n).backgroundImage !== "none" || rgba(getComputedStyle(n).backgroundColor)[3] > 0) && shown(n)).map((n) => [n, n.getBoundingClientRect()]);
+  const onPlate = (el, base) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const box = range.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+    return plates.some(([n, b]) => b.left < x && b.right > x && b.top < y && b.bottom > y && !n.contains(el) && base.contains(n));
+  };
   let unmeasured = 0;
   for (const el of [...document.body.querySelectorAll("*")].filter((n) => [...n.childNodes].some((t) => t.nodeType === 3 && t.data.trim()) && shown(n)).slice(0, 400)) {
     const style = getComputedStyle(el), ink = rgba(style.color);
-    let back, solid = ink[3] === 255;
+    let back, base = document.body, solid = ink[3] === 255;
     for (let p = el; p && solid && !back; p = p.parentElement) {
       const s = getComputedStyle(p), c = rgba(s.backgroundColor);
       const painted = ["::before", "::after"].some((part) => { const q = getComputedStyle(p, part); return q.content !== "none" && (q.backgroundImage !== "none" || rgba(q.backgroundColor)[3] > 0); });
       if (painted || s.backgroundImage !== "none" || Number(s.opacity) < 1 || (c[3] > 0 && c[3] < 255)) solid = false;
-      else if (c[3] === 255) back = c;
+      else if (c[3] === 255) { back = c; base = p; }
     }
-    if (!solid) { unmeasured++; continue; }
+    if (!solid || onPlate(el, base)) { unmeasured++; continue; }
     const [a, b] = [light(ink), light(back ?? [255, 255, 255])].sort((x, y) => y - x), ratio = (a + .05) / (b + .05);
     const size = parseFloat(style.fontSize), large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
     if (ratio < (large ? 3 : 4.5) && !el.closest(":disabled, [aria-hidden=true]")) faint.push(`${name(el)} “${el.textContent.trim().slice(0, 24)}” ${ratio.toFixed(2)} to 1`);
@@ -326,8 +334,11 @@ for (const key of ["title", "description"]) {
   for (const group of same) add("medium", 9, `Pages share one ${key}`, group.map(([path]) => path).join(", "), group[0][1][key].slice(0, 80));
 }
 await Promise.all([...facts.images].map(async ([url, path]) => {
+  // Apps read the preview without knowing the page, so half an address leads nowhere.
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) add("high", 6, "A link preview is not a full address, so most apps show no picture", path, url + " should start with https://");
+  if (!URL.canParse(url, origin + path)) return;
   // A preview uses the live address. Check the same file here instead.
-  const response = await get(new URL(url).pathname);
+  const response = await get(new URL(url, origin + path).pathname);
   if (!response?.ok || !/^image\/(jpeg|png|webp|gif)/.test(response.headers.get("content-type") ?? "")) return add("high", 6, "A link preview does not load as a picture", path, url);
   if (Number((await response.arrayBuffer()).byteLength) > 600000) add("low", 6, "A link preview is over 600KB, so some apps skip it", path, url);
 }));
@@ -390,6 +401,6 @@ for (const f of list) {
   if (f.detail.length > 4) console.log(`        - and ${f.detail.length - 4} more`);
 }
 console.log(`\nNOT CHECKED  How it looks, whether the words are true, screen readers, real phones, Safari and Firefox, reduced motion after a press, real form delivery, load speed.
-Contrast was skipped for ${unmeasured} pieces of text on pictures, gradients or see-through layers.${known.size > seen.length ? ` ${known.size - seen.length} pages were not read. Raise --pages.` : ""}${project ? "" : " No --project was given, so the code was not read."}`);
+Contrast was skipped for ${unmeasured} pieces of text on pictures, gradients, see-through layers or a separate part behind the words, such as a sliding switch. Look at those yourself.${known.size > seen.length ? ` ${known.size - seen.length} pages were not read. Raise --pages.` : ""}${project ? "" : " No --project was given, so the code was not read."}`);
 if (json) writeFileSync(json, JSON.stringify({ address: start.href, at: new Date().toISOString(), pages: seen.map(([path]) => path), steps: steps.map(([step, name, verdict, why]) => ({ step, name, verdict, why })), findings: list }, null, 2));
 if (strict && list.some((f) => f.level === "high")) process.exitCode = 1;

@@ -39,7 +39,9 @@ cd skills/apply/starter
 npm test
 npm start                      # then, from another terminal:
 node ../scripts/audit.mjs http://localhost:4173 --project .
+node ../scripts/shots.mjs shots.config.mjs --site http://localhost:4173 && node build.mjs   # makes the link previews
 node ../scripts/blog.mjs http://localhost:4173/blog
+node ../scripts/checks.test.mjs
 node ../scripts/repo.test.mjs
 node ../optics/test.cjs
 ```

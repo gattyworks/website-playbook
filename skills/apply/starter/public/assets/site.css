@@ -51,7 +51,8 @@ button { color: inherit; }
 .button.quiet { min-height: 44px; padding-inline: 18px; background: var(--surface); color: var(--heading); }
 .button:disabled { opacity: .55; cursor: default; }
 .field { width: 100%; min-height: 48px; padding: 0 16px; border: 1px solid #7d8086; border-radius: var(--radius-control); background: var(--canvas); color: var(--heading); font-size: 1rem; }
-@media (hover: hover) { .button:enabled:hover, a.button:hover { background: color-mix(in srgb, var(--action) 84%, white); } .button.quiet:enabled:hover, a.button.quiet:hover { background: color-mix(in srgb, var(--surface) 88%, black); } }
+/* Pointing brings the brand color in, on light and dark panels. A paler button looks switched off. */
+@media (hover: hover) { .button:enabled:hover, a.button:hover { background: var(--accent); color: white; } .button.quiet:enabled:hover, a.button.quiet:hover { color: var(--heading); background: color-mix(in srgb, var(--surface) 88%, black); } }
 
 .site-footer { background: var(--action); color: var(--on-action); padding: clamp(36px, 5vw, 64px) 5% calc(20px + env(safe-area-inset-bottom)); }
 .footer-inner { max-width: 1120px; margin: auto; display: grid; gap: 20px; justify-items: start; }
@@ -59,7 +60,6 @@ button { color: inherit; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .site-footer a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .site-footer .button { background: var(--on-action); color: var(--action); }
-@media (hover: hover) { .site-footer .button:enabled:hover, .site-footer a.button:hover { background: color-mix(in srgb, var(--on-action) 84%, var(--action)); } }
 .site-footer :focus-visible { outline-color: var(--on-action); }
 .footer-slim { font-size: 0.9375rem; }
 

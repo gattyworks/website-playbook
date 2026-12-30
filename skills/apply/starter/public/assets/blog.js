@@ -35,10 +35,12 @@
       remember();
     };
     const moves = matchMedia("(prefers-reduced-motion: no-preference)");
-    let transition;
+    // The page changes a moment after the press, so compare with the last press and not with the page.
+    let transition, wanted = stories.dataset.layout;
     for (const button of views.querySelectorAll("button"))
       button.onclick = () => {
-        if (stories.dataset.layout === button.dataset.view) return;
+        if (wanted === button.dataset.view) return;
+        wanted = button.dataset.view;
         const apply = () => {
           show(button.dataset.view);
           remember();

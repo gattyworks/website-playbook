@@ -195,12 +195,13 @@ Part of the result for a small test bakery with faults added on purpose:
 | --- | --- |
 | `audit.mjs` | Checks a site at five widths and says which steps apply |
 | `repo.mjs` | Checks a repository: README, `AGENTS.md`, license, tests, workflows and keys left in git. `--public` reads all of history before you share it |
-| `blog.mjs` | Uses a blog like a reader: search, layouts, Back and section links |
+| `blog.mjs` | Uses a blog like a reader: search, layouts, Back and section links. Fails when a part, a story's art or its link preview is missing |
 | `shots.mjs` | Makes pictures from the real site: glowing backgrounds, and carousels with one line running through every slide. Reports anything that covers a word |
 | `live.mjs` | Compares the live site with the approved build, page by page |
 | `speed.mjs` | Loads a page like a cheap phone and checks its weight and its slowest frames |
 | `smooth.mjs` | Counts the work for each frame while a page scrolls, compares two versions, and names the function that slows it down |
-| `states.mjs` | Puts each control through its states, saves one picture of all of them, and reports states that look alike |
+| `states.mjs` | Puts each control through its states, saves one picture of all of them, and reports states that look alike and a hover that looks switched off |
+| `colors.mjs` | Measures whether people can tell your category colors apart, color blind people too |
 | `words.mjs` | Suggests simpler English for policies, help and blog posts. It never fails, and a project's own style wins |
 
 <img src="https://website.gattyworks.com/assets/github/v1/carousel.png" alt="Five carousel slides side by side. One white line and one band of blue light run through all of them." width="100%">
