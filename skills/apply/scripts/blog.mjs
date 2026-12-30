@@ -28,6 +28,22 @@ await attempt("the list opens", async () => {
   const page = await open(list);
   article = process.argv[3] ? new URL(process.argv[3], list).href : await page.run(() => [...document.querySelectorAll("main a[href]")].find((a) => a.origin === location.origin && a.pathname.startsWith(location.pathname.replace(/\/$/, "") + "/"))?.href);
   if (!article) throw Error("no article link in main");
+  // Each story needs its own picture on the list, and its own link preview in the page that apps read.
+  const stories = await page.run(async () => {
+    const base = location.pathname.replace(/\/$/, "") + "/", seen = new Map(), cards = document.querySelectorAll("main article a[href]");
+    // Cards first, so a link to a topic or an older page is not taken for a story.
+    for (const a of cards.length ? cards : document.querySelectorAll("main a[href]")) if (a.origin === location.origin && a.pathname.startsWith(base) && !seen.has(a.pathname)) seen.set(a.pathname, a);
+    return Promise.all([...seen].map(async ([path, a]) => {
+      const picture = (a.closest("article, li") ?? a).querySelector("img, svg, video, canvas");
+      const there = await fetch(a.href).then((r) => r.text()).catch(() => ""), sent = new DOMParser().parseFromString(there, "text/html");
+      return { path, art: picture ? picture.currentSrc || picture.src || picture.outerHTML : "", preview: sent.querySelector('meta[property="og:image"]')?.content ?? "" };
+    }));
+  });
+  for (const [key, name] of [["art", "art"], ["preview", "a link preview"]]) {
+    const without = stories.filter((s) => !s[key]), same = stories.filter((s) => s[key] && stories.some((o) => o !== s && o[key] === s[key]));
+    if (without.length) say("MISSING", `${name} for each story`, without.slice(0, 4).map((s) => s.path).join(", "));
+    else say(same.length ? "FAIL" : "pass", `each story has its own ${key === "art" ? "art" : "link preview"}`, same.length ? "shared by " + same.slice(0, 4).map((s) => s.path).join(", ") : stories.length + " stories");
+  }
   const search = await page.run(() => {
     const field = document.querySelector('main input[type="search"]');
     if (!field) return null;
@@ -37,10 +53,10 @@ await attempt("the list opens", async () => {
     field.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
     return { all, none, words, cleared: field.value === "" && cards() === all };
   });
-  if (!search) say("none", "search field");
+  if (!search) say("MISSING", "search field");
   else say(search.none === 0 && search.words.includes("zzqqzz") && search.cleared ? "pass" : "FAIL", "search hides stories, repeats the query and clears with Escape", `${search.all} stories, then ${search.none}`);
   const layouts = await page.run(() => document.querySelectorAll("main [data-view]").length);
-  if (!layouts) say("none", "List and Blocks");
+  if (!layouts) say("MISSING", "List and Blocks");
   else {
     const last = await page.run(async () => {
       const all = [...document.querySelectorAll("main [data-view]")];
@@ -64,8 +80,9 @@ if (article) {
     }, article);
     await go(page);
     await wait(1800);
-    const glide = await page.run(() => window.glide ?? "no");
-    say(/^(no|skipped|page changed.*)$/.test(glide) ? "look" : "pass", "the picture travels from list to article", glide === "skipped" ? "skipped here, which can happen on a busy computer. Run again, then watch it in a front tab" : glide);
+    const glide = await page.run(() => window.glide ?? "the page did not reload, so watch it yourself");
+    if (glide === "no") say("MISSING", "the picture travels from list to article", "nothing moved between the two pages");
+    else say(/^(the page|skipped|page changed.*)$/.test(glide) ? "look" : "pass", "the picture travels from list to article", glide === "skipped" ? "skipped here, which can happen on a busy computer. Run again, then watch it in a front tab" : glide);
     const back = await page.run(() => { const link = [...document.querySelectorAll("main a")].find((a) => /^\W*back\b/i.test(a.textContent.trim())); link?.click(); return Boolean(link); });
     if (!back) say("FAIL", "the article has a Back link");
     else if (word) {
@@ -106,11 +123,13 @@ if (article) {
       });
       return { links: links.length, wrong, longest: Math.max(0, ...lines) };
     });
-    if (!seen.links) say("none", `On this page at ${width}px`);
+    if (!seen.links) say("MISSING", `On this page at ${width}px`);
     else say(seen.wrong.length ? "FAIL" : "pass", `On this page links land below the header at ${width}px`, seen.wrong.join(", ") || `${seen.links} links`);
     if (width === 1440 && seen.longest) say(seen.longest > 76 ? "FAIL" : "pass", "lines are 76 characters or shorter", "longest " + seen.longest);
   });
 }
 await browser.close();
 console.log("Not checked: how the glide looks, scheduled posts (npm test in the starter covers its own), Safari, real phones.");
-process.exitCode = results.some((line) => line.startsWith("FAIL")) ? 1 : 0;
+const missing = results.some((line) => line.startsWith("MISSING"));
+if (missing) console.log("This blog is not done. Build each missing part, or write the owner's reason for leaving it out in docs/playbook.md.");
+process.exitCode = missing || results.some((line) => line.startsWith("FAIL")) ? 1 : 0;

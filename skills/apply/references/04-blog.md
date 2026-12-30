@@ -45,9 +45,21 @@ Starter: `worker.mjs`, `test.mjs`. It needs a host that runs code. On a static-o
 ```sh
 node "${CLAUDE_SKILL_DIR}/scripts/blog.mjs" http://localhost:4173/blog
 ```
-It searches, switches layouts, opens an article, goes back, follows every section link and counts letters in a line. `look` means watch it yourself. `none` means the part was not found. Then break one picture on purpose and see that the space holds.
+It searches, switches layouts, opens an article, goes back, follows every section link and counts letters in a line. It also checks that each story has its own art and its own link preview. `look` means watch it yourself. `MISSING` means the part is not there, and the blog is not done. Then break one picture on purpose and see that the space holds.
 
 ## Done when
+**A list of posts is not a blog yet.** Every line here is true, and you saw it in the browser:
+- [ ] Each story has its own art, on the list and at the top of the article.
+- [ ] Each story has its own link preview. If step 6 comes later, this step stays open until then.
+- [ ] Search works.
+- [ ] List and Blocks both work.
+- [ ] The Back pill is on every article.
+- [ ] On this page is on every article with headings.
+- [ ] The picture glides from the list to the article, and stays still with reduced motion.
+- [ ] `blog.mjs` passes, with no `FAIL` and no `MISSING`.
+
+One part missing means the step is **not done**. Write "do" in `docs/playbook.md` and name the part. Only the owner can leave a part out. Then write their reason there.
+
 Everything above works at 390 and 1440px. The Back pill and the browser's Back both keep a search. Every "On this page" link lands below the header. If posts are scheduled, a test proves a held post is 404 one millisecond early and 200 on time.
 
 **Skills:** `better-typography`, `accessible-content:heading-structure`, the project's writing skill.

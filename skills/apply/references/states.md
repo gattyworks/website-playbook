@@ -18,6 +18,12 @@ Give each meaning a token in `tokens.css`, and never use it for anything else.
 | **Not possible now** | Paler, no shadow, `not-allowed` or no pointer, and a reason nearby | The same as ready. Also never too faint to read when the words matter |
 | **Busy** | Same size, same place, moving a little, with a word such as "Sending" | A frozen button |
 
+**Hover looks more alive than rest.** Never paler, greyer or see-through, because that is how "switched off" looks. A black button turns to the brand color, not to mid grey. A colored one gets deeper. A quiet one gets a tint. A white one on a dark panel can take the brand color or a ring. The words stay as easy to read as before.
+
+**Pointing at something and being on that page are two different colors.** In a menu, give "you are here" its own color and a second sign such as a line or a dot. With one color for both, nobody can tell where they are while the pointer is on the menu.
+
+Colors for kinds of things, such as chart lines and tags, have their own rules in [category-colors.md](category-colors.md).
+
 Color is never the only sign. Add a shape, an icon, a word or a weight. A brand whose leading color is red or green needs a second sign even more.
 
 ## Every control, every state
@@ -48,9 +54,11 @@ The page has states too. Look for each one: **first visit, loading, slow, empty,
 node "${CLAUDE_SKILL_DIR}/scripts/states.mjs" http://localhost:4173 --out <scratch folder>
 node "${CLAUDE_SKILL_DIR}/scripts/states.mjs" http://localhost:4173 --out <scratch folder> --open "<menu or pop-up button>"
 ```
-It puts one of each kind of control through its states and saves `states.png`. It reports focus you can't see, on and off that look alike, a wrong field that looks fine, words that vanish on hover, and buttons that never answer.
+It puts one of each kind of control through its states and saves `states.png`. It reports focus you can't see, on and off that look alike, a wrong field that looks fine, words that vanish on hover, a hover that is weaker than rest, and buttons that never answer. If the page takes a control away while the tool looks at it, the tool lists it under `SKIPPED` and carries on. Try those by hand.
+
+It can't tell whether hover and "you are here" have different colors. Point at another menu item and look.
 
 **Then look at the picture.** Cover the words and ask of each one: is this on? Is this wrong? Did it hear me? Last, use the page on a phone and reach the situations by hand: send the form wrong, then right, search for nonsense, and turn the network off.
 
 ## Done when
-`states.mjs --strict` passes on the pages with controls, each meaning has one color, and someone has seen every situation that this site can get into.
+`states.mjs --strict` passes on the pages with controls, each meaning has one color, hover and "you are here" look different, and someone has seen every situation that this site can get into.

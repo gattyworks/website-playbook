@@ -7,6 +7,7 @@ A set of skills that other people's AI agents install. What you write here is in
 - Check the step guides and evaluation cases: `node evals/check.mjs` (see CONTRIBUTING.md for agent runs).
 - Test the starter: `cd skills/apply/starter && npm test`
 - Test the tools: `node skills/apply/scripts/repo.test.mjs` and `node skills/apply/components/email.test.mjs`
+- Test the browser tools on small faulty pages: `node skills/apply/scripts/checks.test.mjs`. Needs Chrome and takes about two minutes.
 - The browser checks are in `.github/workflows/test.yml`. They need Chrome.
 
 ## What is unusual here

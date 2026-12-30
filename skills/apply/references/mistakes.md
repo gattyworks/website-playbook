@@ -18,6 +18,8 @@ Each one happened to us, or came close enough that the code now guards against i
 | A floating button covered the footer's buttons | It left only when the article was almost gone | It leaves when the last links arrive |
 | A ticked box looked the same as an empty one | It was white on or off, with the browser's grey tick | On is solid and in the brand's color. `states.mjs` compares the two |
 | A button's words vanished on hover, twice, on two sites | A hover color meant for one background was used on another | Every version of a button has its own hover. `states.mjs` measures the words in each state |
+| A black button turned mid grey on hover, and menu links faded | Hover was made by mixing in white or lowering the opacity | Hover adds color or depth. `states.mjs` reports one that is weaker than rest |
+| A blog was called done with no art, search or layouts | The list of posts worked, and the check only noted what was missing | `blog.mjs` fails on a missing part. See the list in [step 4](04-blog.md) |
 | A menu button never answered a press | Only the main buttons had hover and pressed styles | One rule for everything people can press. `states.mjs` lists the silent ones |
 | A section heading hid behind the sticky header | Links land at the very top | `scroll-padding-top`, larger where there is a second bar |
 | The page flickered through a thin gap under the header | A second sticky bar stopped 2px below the first | Tuck it 1 or 2px under the header. `audit.mjs` measures it at four widths |

@@ -22,6 +22,7 @@ The process follows [aso-shots](https://github.com/ceorkm/aso-shots) (MIT, by ce
 For a page where people can save pictures, follow [shots-page.md](shots-page.md). It has the tabs, sizes, styles and carousels every site should have.
 
 ## Rules
+- The preview address in the page is a full one, starting with `https://`. Apps show no picture for `/og/home.jpg`. `audit.mjs` reports it.
 - One idea and one colored line in each picture. Three to five words, benefit first.
 - Claims are true. No invented ratings, users or logos.
 - The object may touch a letter only when the word still reads at a glance. **The script reports every overlap. A person decides.**

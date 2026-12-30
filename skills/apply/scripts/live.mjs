@@ -35,7 +35,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
       check(clean(a) === clean(b), `${path} has the same words and markup`);
       for (const [, file] of a.matchAll(/(?:href|src)="(\/[^"]+\.(?:css|m?js|svg|jpg|png|webp|woff2)(?:\?[^"]*)?)"/g)) files.add(file);
       const preview = b.match(/property="og:image" content="([^"]+)"/)?.[1];
-      if (preview) files.add(new URL(preview).pathname);
+      if (preview) files.add(new URL(preview, live).pathname);
     } catch (error) { problems.push(`${path} could not be compared: ${error.message}`); }
   }
 }));
