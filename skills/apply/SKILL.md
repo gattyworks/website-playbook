@@ -76,7 +76,7 @@ For any control, section, pop-up or loader, read [components.md](references/comp
 
 ## Why people miss it
 
-When something looks fine and people still get it wrong, or someone names a law such as closure or Hick, read one group in [laws.md](references/laws.md). It has 42 laws with how sure each one is, how it gets misused and how to test it. `laws.mjs` measures five of them.
+When something looks fine and people still get it wrong, or someone names a law such as closure or Hick, read one group in [laws.md](references/laws.md). It has 40 laws with how sure each one is, how it gets misused and how to test it. `laws.mjs` measures five of them.
 
 ## One big moving scene
 

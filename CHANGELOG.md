@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.4.1 - 31 December 2026
+
+- The [interface laws](skills/apply/references/laws.md) are now 40. Social proof and showing the real work are out. The rule against made-up reviews and progress that isn't true stays.
+
 ## 3.4.0 - 31 December 2026
 
 - **42 interface laws, with how sure each one is.** A [new guide](skills/apply/references/laws.md) covers how people see, choose and remember, what keeps a page clear and what keeps it honest. Each law says where it goes wrong, what a tool can test and what only a person can tell you. Try them on the [Interface Laws page](https://website.gattyworks.com/laws).
