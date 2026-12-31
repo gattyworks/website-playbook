@@ -16,6 +16,7 @@ A page can fit while choices inside a row stay hidden. Fill each strip until it 
 | A component or page | Audit script, plus the 16 principles on the affected task |
 | Checking a part that already exists | The step's own check, plus the 16 principles on that part's main task. Report, and change nothing unless asked |
 | Anything people press or fill in | `states.mjs`, and the situations in [states.md](states.md) by hand |
+| Forms, menus, prices and offers | `laws.mjs`, and the matching group in [laws.md](laws.md) |
 | New site or redesign | All of the above, plus the skills below, the 15 criteria and the five viewpoints |
 
 Compare the same task, state and screen size before and after. Put results in [templates/review.md](../templates/review.md).

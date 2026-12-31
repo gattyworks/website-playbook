@@ -27,6 +27,8 @@ Test each affected flow before and after changes at 390 by 844 and 1440 by 900. 
 15. **Accessibility**. Check names, roles, state, keyboard escape and visible focus. Require contrast of 4.5:1 for normal text, 3:1 for large text and essential graphics. Check accessible names in the browser tree.
 16. **Responsibility**. Check privacy, consent, reversibility and truthful status. Never perform a destructive action on production to test it.
 
+To say why something fails, use the matching group in the [interface laws](../apply/references/laws.md), with its evidence label. Copy the label. Never call a craft rule science.
+
 Record one row per principle with route, state, dimensions, observed evidence, result and retest. Use pass, fail, blocked or inapplicable with reasons. Missing evidence cannot pass. A successful build alone proves no visual result.
 
 When changes are requested, fix reproducible issues at the shared source. For a review alone, report findings without editing or publishing. Run project checks and repeat the affected tasks. When release is authorized, verify the deployed revision or changed asset and repeat mobile and desktop tests on production. Report remaining gaps and rollback options.
