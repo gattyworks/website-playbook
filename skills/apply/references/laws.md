@@ -1,6 +1,6 @@
 # Interface laws
 
-Forty-two findings and craft rules about how people see, choose and remember. Use them to explain a problem you can see, to pick between two designs and to decide what to test. **They guide a design. They don't replace looking at it.** The [live version](https://website.gattyworks.com/laws) has a working screen for each one, with sources.
+Forty findings and craft rules about how people see, choose and remember. Use them to explain a problem you can see, to pick between two designs and to decide what to test. **They guide a design. They don't replace looking at it.** The [live version](https://website.gattyworks.com/laws) has a working screen for each one, with sources.
 
 Read only the group you need.
 
@@ -79,9 +79,7 @@ It measures label spacing, small targets that sit too close, swipe rows that loo
 | --- | --- | --- | --- | --- |
 | **Defaults**<br>Mixed, **script** | Most people keep what is already chosen, so choose what is good for them. | A default isn’t consent. A pre-ticked paid extra is a trick. | List every box that is ticked when the page opens. | Would most visitors choose this if you asked them plainly? |
 | **Full price early**<br>Strong | Show the whole price from the start. | Honest prices can cost sales in the short term. Say so to the owner, and don’t promise that they sell better. | Go to the last step before payment and compare the total with the first price. | Would a buyer feel tricked? |
-| **Social proof**<br>Strong | We follow other people, so what you show must be real. | It shows what is popular, not what is good. The exact sales numbers people quote are weak. Fake reviews are banned in the US. | Find praise with no name or link. Reload, and see whether “12 people viewing” changes at random. | Is it true, and is it from someone like the visitor? |
 | **Scarcity**<br>Mixed, **script** | Say it’s running out only when it is. | Any fake timer or stock number is a trick, and one reload can reveal it. | Open the page twice in fresh browsers. Flag timers that restart and stock that jumps. | Can the owner prove it? |
-| **Show the real work**<br>Mixed | People value a wait more when they see true effort. | It was tested on pretend sites. It’s no reason to be slow, and a fake “Analyzing…” is a lie. | Find loaders that run for a fixed time while nothing is being fetched. | Is every step shown true? |
 
 ## When two laws disagree
 - **Group with space first.** Then make different things look different. Add a box only if space can't do it, and a line only for a real link or order. Movement comes last and never alone.
