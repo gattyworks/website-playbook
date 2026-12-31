@@ -1,6 +1,6 @@
 ---
 name: apply
-description: Runs the GattyWorks website playbook on a site, step by step - business, identity and /design guide, core pages, blog, motion, images, policy pages, forms, search, reviews and release. Use when someone says "apply the playbook", starts or relaunches a website, asks what a site still needs, wants to know which pages or repository files a site needs (README, AGENTS.md, security, contributing, license), wants a blog, design page, link previews, policy pages, a form, an email to visitors or a launch check done the usual way, asks about optical alignment or visual symmetry, asks for a loader, skeleton, spinner or a small component done well, or asks to match the quality of Fidgets or GattyWorks Ads Manager.
+description: Runs the GattyWorks website playbook on a site, step by step - business, identity and /design guide, core pages, blog, motion, images, policy pages, forms, search, reviews and release. Use when someone says "apply the playbook", starts or relaunches a website, asks what a site still needs, wants to know which pages or repository files a site needs (README, AGENTS.md, security, contributing, license), wants a blog, design page, link previews, policy pages, a form, an email to visitors or a launch check done the usual way, asks about optical alignment or visual symmetry, asks which interface laws apply (closure, Hick, Fitts, Zeigarnik and others), asks for a loader, skeleton, spinner or a small component done well, or asks to match the quality of Fidgets or GattyWorks Ads Manager.
 argument-hint: "[site address or project folder] [step number]"
 ---
 
@@ -73,6 +73,10 @@ When you start a project, set up its files for people and AI agents, or someone 
 For optical alignment, visual symmetry or uneven spacing, read the matching [study](references/optical-alignment.md). Offer the [interactive viewer](optics/index.html) for teaching.
 
 For any control, section, pop-up or loader, read [components.md](references/components.md) first. This also applies when someone asks only for that, on any project: "add a loader", "we need skeletons", "make this smoother". It has ready parts, one shared feel and a table that picks the right loader. If the site already has its own parts, keep them and bring over the rules.
+
+## Why people miss it
+
+When something looks fine and people still get it wrong, or someone names a law such as closure or Hick, read one group in [laws.md](references/laws.md). It has 42 laws with how sure each one is, how it gets misused and how to test it. `laws.mjs` measures five of them.
 
 ## One big moving scene
 

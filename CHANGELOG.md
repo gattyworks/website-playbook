@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org).
 
+## 3.4.0 - 31 December 2026
+
+- **42 interface laws, with how sure each one is.** A [new guide](skills/apply/references/laws.md) covers how people see, choose and remember, what keeps a page clear and what keeps it honest. Each law says where it goes wrong, what a tool can test and what only a person can tell you. Try them on the [Interface Laws page](https://website.gattyworks.com/laws).
+- **`laws.mjs` measures five of them.** Label spacing, small targets that sit too close, swipe rows that look finished, countdowns that start again and boxes that are already ticked. It only warns, unless you add `--strict`. Each check is tested on a broken page and a good one.
+- The 16-point review and step 10 now point to the matching laws.
+
 ## 3.3.0 - 30 December 2026
 
 - **Hover never looks switched off.** `states.mjs` reports a hover that is paler, greyer or closer to the page than rest. It now tries menu links too. The starter had this fault, and its buttons now turn to the brand color.
