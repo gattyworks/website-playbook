@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://website.gattyworks.com/assets/github/v1/banner-dark.png">
-  <img src="https://website.gattyworks.com/assets/github/v1/banner-light.png" alt="Website playbook. Eleven steps from idea to live." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://website.gattyworks.com/assets/github/v2/banner-dark.png">
+  <img src="https://website.gattyworks.com/assets/github/v2/banner-light.png" alt="Pip holding Website Playbook beside the eleven step symbols. Eleven steps from idea to live." width="100%">
 </picture>
 
 <br>
